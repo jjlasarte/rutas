@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Visor 3D de Rutas GPX - MapLibre & Mapbox</title>
+  <title>Visor 3D de Rutas GPX - MapLibre, Mapbox & Cesium</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- MapLibre GL JS -->
@@ -13,16 +13,20 @@
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet" />
 
+  <!-- CesiumJS -->
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+
   <!-- Conversor GPX a GeoJSON -->
   <script src="https://unpkg.com/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
 
   <style>
     body { margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     .mapa-contenedor { position: absolute; top: 0; bottom: 0; width: 100%; }
-    #map-mapbox { display: none; }
+    #map-mapbox, #map-cesium { display: none; }
 
     #panel {
-      position: absolute; top: 12px; left: 12px; z-index: 10;
+      position: absolute; top: 12px; left: 12px; z-index: 20;
       background: rgba(255, 255, 255, 0.96); padding: 12px 14px; border-radius: 10px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.25);
       display: flex; flex-direction: column; gap: 8px; max-width: 290px;
@@ -40,10 +44,11 @@
       <select id="selector-motor">
         <option value="maplibre">MapLibre GL JS (libre)</option>
         <option value="mapbox">Mapbox GL JS</option>
+        <option value="cesium">CesiumJS (Globo 3D)</option>
       </select>
     </div>
 
-    <!-- Opciones de mapa base para MapLibre -->
+    <!-- Mapa base para MapLibre -->
     <div class="fila" id="grupo-base-maplibre">
       <label for="base-maplibre"><strong>Mapa base (MapLibre):</strong></label>
       <select id="base-maplibre">
@@ -52,13 +57,23 @@
       </select>
     </div>
 
-    <!-- Opciones de mapa base para Mapbox -->
+    <!-- Mapa base para Mapbox -->
     <div class="fila" id="grupo-base-mapbox" style="display: none;">
       <label for="base-mapbox"><strong>Mapa base (Mapbox):</strong></label>
       <select id="base-mapbox">
         <option value="mapbox://styles/mapbox/outdoors-v12">Montaña / Outdoors</option>
         <option value="mapbox://styles/mapbox/satellite-streets-v12">Satélite + Calles/Rutas</option>
         <option value="mapbox://styles/mapbox/satellite-v9">Satélite puro</option>
+      </select>
+    </div>
+
+    <!-- Mapa base para Cesium -->
+    <div class="fila" id="grupo-base-cesium" style="display: none;">
+      <label for="base-cesium"><strong>Mapa base (Cesium):</strong></label>
+      <select id="base-cesium">
+        <option value="bing-aerial">Bing Maps Aerial (Satélite)</option>
+        <option value="ign-pnoa">Satélite / Ortofoto (IGN PNOA)</option>
+        <option value="opentopomap">Topográfico (OpenTopoMap)</option>
       </select>
     </div>
 
@@ -75,16 +90,18 @@
     </div>
 
     <div class="aviso">
-      Arrastra o usa clic derecho / Ctrl + arrastrar para inclinar y rotar el relieve 3D.
+      Arrastra para mover y usa clic derecho / Ctrl + arrastrar para inclinar y rotar la vista.
     </div>
   </div>
 
   <div id="map-maplibre" class="mapa-contenedor"></div>
   <div id="map-mapbox" class="mapa-contenedor"></div>
+  <div id="map-cesium" class="mapa-contenedor"></div>
 
   <script>
-    // 1. TU TOKEN PÚBLICO DE MAPBOX
+    // 1. TOKENS PÚBLICOS
     const MAPBOX_TOKEN = 'pk.eyJ1IjoiampsYXNhcnRlIiwiYSI6ImNteHFqMDB4eTA2dGYyeXNjcjc3eGtqNngifQ.IIg5n_gmF2ti0ZegUKbulA';
+    const CESIUM_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6InU0ajdmVmpqZldSMm1Nb0IiLCJqdGkiOiIwZGY3Yzk2ZS0yODg1LTRhZDgtYWFiYy03NGFmYWE5NGU5ZGQiLCJpZCI6NTEwNTc3LCJzdWIiOiJqamxhc2FydGUiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoicnV0YXMzZCIsImlhdCI6MTc5NzQ1MjQzM30.ZwMo-geUMpsPZOaummG2BYj2AfkpNemqsEnEeoqa530';
 
     // 2. LISTA DE ARCHIVOS .GPX SUBIDOS A TU REPOSITORIO
     const rutasRepo = [
@@ -97,7 +114,7 @@
     let mapLibreListo = false;
     let mapBoxListo = false;
 
-    // --- INICIALIZAR MAPLIBRE ---
+    // --- 1) MAPLIBRE ---
     const mlMap = new maplibregl.Map({
       container: 'map-maplibre',
       center: [-0.526, 42.788],
@@ -139,13 +156,13 @@
     });
     mlMap.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
 
-    // --- INICIALIZAR MAPBOX (se crea cuando se selecciona o si hay token) ---
+    // --- 2) MAPBOX ---
     let mbMap = null;
 
     function crearMapboxSiNoExiste() {
       if (mbMap) return mbMap;
       if (!MAPBOX_TOKEN || MAPBOX_TOKEN.startsWith('PEGA_AQUI')) {
-        alert('Añade primero tu Access Token de Mapbox en la variable MAPBOX_TOKEN dentro de index.html.');
+        alert('Añade primero tu Access Token de Mapbox en MAPBOX_TOKEN.');
         return null;
       }
       mapboxgl.accessToken = MAPBOX_TOKEN;
@@ -159,11 +176,7 @@
         maxPitch: 85
       });
       mbMap.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }));
-
-      mbMap.on('style.load', () => {
-        activarTerrenoYPintarMapbox();
-      });
-
+      mbMap.on('style.load', () => activarTerrenoYPintarMapbox());
       return mbMap;
     }
 
@@ -179,10 +192,63 @@
       }
       mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: 1.2 });
       mapBoxListo = true;
+      if (ultimoGpxTexto) pintarEnMapbox(ultimoGpxTexto);
+    }
+
+    // --- 3) CESIUM ---
+    let csViewer = null;
+    let csDataSource = null;
+
+    function aplicarCapaBaseCesium(tipo) {
+      if (!csViewer) return;
+      const layers = csViewer.imageryLayers;
+      layers.removeAll();
+
+      if (tipo === 'ign-pnoa') {
+        layers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+          url: 'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+          credit: '© IGN España - PNOA'
+        }));
+      } else if (tipo === 'opentopomap') {
+        layers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+          url: 'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',
+          credit: '© OpenTopoMap'
+        }));
+      } else {
+        Cesium.IonImageryProvider.fromAssetId(2).then(provider => {
+          if (csViewer) layers.addImageryProvider(provider);
+        });
+      }
+    }
+
+    async function crearCesiumSiNoExiste() {
+      if (csViewer) return csViewer;
+      if (!CESIUM_TOKEN || CESIUM_TOKEN.startsWith('PEGA_AQUI')) {
+        alert('Añade primero tu Access Token de Cesium ion en CESIUM_TOKEN.');
+        return null;
+      }
+
+      Cesium.Ion.defaultAccessToken = CESIUM_TOKEN;
+      const terrainProvider = await Cesium.createWorldTerrainAsync();
+
+      csViewer = new Cesium.Viewer('map-cesium', {
+        terrainProvider: terrainProvider,
+        baseLayer: false,
+        timeline: false,
+        animation: false,
+        geocoder: false,
+        homeButton: false,
+        sceneModePicker: false,
+        navigationHelpButton: false,
+        fullscreenButton: false
+      });
+
+      aplicarCapaBaseCesium(document.getElementById('base-cesium').value);
 
       if (ultimoGpxTexto) {
-        pintarEnMapbox(ultimoGpxTexto);
+        await pintarEnCesium(ultimoGpxTexto);
       }
+      return csViewer;
     }
 
     // --- CONVERSIÓN GPX -> GEOJSON ---
@@ -192,7 +258,7 @@
     }
 
     function obtenerBounds(geojson) {
-      const boundsMapLibre = new maplibregl.LngLatBounds();
+      const bounds = new maplibregl.LngLatBounds();
       geojson.features.forEach(f => {
         const geom = f.geometry;
         if (!geom) return;
@@ -201,9 +267,9 @@
           : geom.type === 'MultiLineString'
             ? geom.coordinates.flat()
             : [];
-        puntos.forEach(c => boundsMapLibre.extend([c[0], c[1]]));
+        puntos.forEach(c => bounds.extend([c[0], c[1]]));
       });
-      return boundsMapLibre;
+      return bounds;
     }
 
     function pintarEnMapLibre(gpxText) {
@@ -256,47 +322,99 @@
       }
     }
 
+    async function pintarEnCesium(gpxText) {
+      if (!csViewer) return;
+      const geojson = gpxToGeoJson(gpxText);
+
+      if (csDataSource) {
+        csViewer.dataSources.remove(csDataSource, true);
+        csDataSource = null;
+      }
+
+      csDataSource = await Cesium.GeoJsonDataSource.load(geojson, {
+        stroke: Cesium.Color.fromCssColorString('#ff2a3c'),
+        strokeWidth: 5,
+        clampToGround: true
+      });
+
+      await csViewer.dataSources.add(csDataSource);
+      await csViewer.flyTo(csDataSource, {
+        duration: 1.5,
+        offset: new Cesium.HeadingPitchRange(
+          Cesium.Math.toRadians(-20),
+          Cesium.Math.toRadians(-35),
+          6000
+        )
+      });
+    }
+
     function mostrarRutaActiva(gpxText) {
       ultimoGpxTexto = gpxText;
       if (motorActual === 'maplibre') {
         pintarEnMapLibre(gpxText);
-      } else if (mbMap && mapBoxListo) {
+      } else if (motorActual === 'mapbox' && mbMap && mapBoxListo) {
         pintarEnMapbox(gpxText);
+      } else if (motorActual === 'cesium' && csViewer) {
+        pintarEnCesium(gpxText);
       }
     }
 
-    // --- EVENTOS DE INTERFAZ ---
-    document.getElementById('selector-motor').addEventListener('change', (e) => {
+    // --- CAMBIO DE MOTOR ---
+    document.getElementById('selector-motor').addEventListener('change', async (e) => {
       const elegido = e.target.value;
 
       if (elegido === 'mapbox') {
         const instancia = crearMapboxSiNoExiste();
         if (!instancia) {
-          e.target.value = 'maplibre';
+          e.target.value = motorActual;
           return;
         }
         motorActual = 'mapbox';
         document.getElementById('map-maplibre').style.display = 'none';
+        document.getElementById('map-cesium').style.display = 'none';
         document.getElementById('map-mapbox').style.display = 'block';
+
         document.getElementById('grupo-base-maplibre').style.display = 'none';
+        document.getElementById('grupo-base-cesium').style.display = 'none';
         document.getElementById('grupo-base-mapbox').style.display = 'flex';
+
         mbMap.resize();
-        if (ultimoGpxTexto && mapBoxListo) {
-          pintarEnMapbox(ultimoGpxTexto);
+        if (ultimoGpxTexto && mapBoxListo) pintarEnMapbox(ultimoGpxTexto);
+
+      } else if (elegido === 'cesium') {
+        const instancia = await crearCesiumSiNoExiste();
+        if (!instancia) {
+          e.target.value = motorActual;
+          return;
         }
+        motorActual = 'cesium';
+        document.getElementById('map-maplibre').style.display = 'none';
+        document.getElementById('map-mapbox').style.display = 'none';
+        document.getElementById('map-cesium').style.display = 'block';
+
+        document.getElementById('grupo-base-maplibre').style.display = 'none';
+        document.getElementById('grupo-base-mapbox').style.display = 'none';
+        document.getElementById('grupo-base-cesium').style.display = 'flex';
+
+        csViewer.resize();
+        if (ultimoGpxTexto) await pintarEnCesium(ultimoGpxTexto);
+
       } else {
         motorActual = 'maplibre';
         document.getElementById('map-mapbox').style.display = 'none';
+        document.getElementById('map-cesium').style.display = 'none';
         document.getElementById('map-maplibre').style.display = 'block';
+
         document.getElementById('grupo-base-mapbox').style.display = 'none';
+        document.getElementById('grupo-base-cesium').style.display = 'none';
         document.getElementById('grupo-base-maplibre').style.display = 'flex';
+
         mlMap.resize();
-        if (ultimoGpxTexto) {
-          pintarEnMapLibre(ultimoGpxTexto);
-        }
+        if (ultimoGpxTexto) pintarEnMapLibre(ultimoGpxTexto);
       }
     });
 
+    // --- CAMBIO DE MAPA BASE ---
     document.getElementById('base-maplibre').addEventListener('change', (e) => {
       const esIgn = e.target.value === 'ign';
       mlMap.setLayoutProperty('capa-topo', 'visibility', esIgn ? 'none' : 'visible');
@@ -309,6 +427,11 @@
       mbMap.setStyle(e.target.value);
     });
 
+    document.getElementById('base-cesium').addEventListener('change', (e) => {
+      aplicarCapaBaseCesium(e.target.value);
+    });
+
+    // --- CARGA DE RUTAS ---
     const selectorRuta = document.getElementById('selector-ruta');
     rutasRepo.forEach(r => {
       const opt = document.createElement('option');
@@ -320,6 +443,7 @@
     async function cargarRutaDelRepo(archivo) {
       try {
         const resp = await fetch(archivo);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const texto = await resp.text();
         mostrarRutaActiva(texto);
       } catch (err) {
