@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Visor 3D de Ruta GPX - MapLibre</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Librería MapLibre GL JS -->
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <!-- Librería para convertir GPX a GeoJSON en el navegador -->
+  <script src="https://unpkg.com/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
+  <style>
+    body { margin: 0; padding: 0; }
+    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    const map = new maplibregl.Map({
+      container: 'map',
+      center: [-0.526, 42.788], // Coordenadas iniciales (ej. zona Candanchú)
+      zoom: 13,
+      pitch: 65,               // Inclinación inicial para ver el 3D
+      bearing: -20,
+      maxPitch: 85,
+      style: {
+        version: 8,
+        sources: {
+          // Capa visual de mapa topográfico
+          osm: {
+            type: 'raster',
+            tiles: ['https://a.tile.opentopomap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© OpenStreetMap, SRTM | OpenTopoMap'
+          },
+          // Fuente de elevación 3D gratuita (Terrarium)
+          terrainSource: {
+            type: 'raster-dem',
+            tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+            encoding: 'terrarium',
+            tileSize: 256,
+            maxzoom: 15
+          }
+        },
+        layers: [
+          { id: 'osm-layer', type: 'raster', source: 'osm' }
+        ],
+        // Activa el relieve 3D con una ligera exageración vertical (1.2x)
+        terrain: {
+          source: 'terrainSource',
+          exaggeration: 1.2
+        }
+      }
+    });
+
+    // Controles de navegación (zoom, brújula e inclinación)
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
+
+    // Cargar y dibujar el archivo ruta.gpx al iniciar el mapa
+    map.on('load', async () => {
+      try {
+        const response = await fetch('ruta.gpx');
+        const gpxText = await response.text();
+        const gpxXml = new DOMParser().parseFromString(gpxText, 'text/xml');
+        const geojson = toGeoJSON.gpx(gpxXml);
+
+        map.addSource('mi-ruta', {
+          type: 'geojson',
+          data: geojson
+        });
+
+        map.addLayer({
+          id: 'linea-ruta',
+          type: 'line',
+          source: 'mi-ruta',
+          paint: {
+            'line-color': '#e63946',
+            'line-width': 4
+          }
+        });
+
+        // Centrar la cámara automáticamente en el inicio de tu ruta
+        const coords = geojson.features[0]?.geometry?.coordinates;
+        if (coords && coords.length > 0) {
+          const primerPunto = Array.isArray(coords[0][0]) ? coords[0][0] : coords[0];
+          map.flyTo({ center: [primerPunto[0], primerPunto[1]], zoom: 13.5 });
+        }
+      } catch (error) {
+        console.error('No se pudo cargar ruta.gpx:', error);
+      }
+    });
+  </script>
+</body>
+</html>
