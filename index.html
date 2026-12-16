@@ -62,8 +62,8 @@
       <label for="base-mapbox"><strong>Mapa base (Mapbox):</strong></label>
       <select id="base-mapbox">
         <option value="mapbox://styles/mapbox/outdoors-v12">Montaña / Outdoors</option>
-        <option value="mapbox://styles/mapbox/satellite-streets-v12">Satélite + Calles/Rutas</option>
-        <option value="mapbox://styles/mapbox/satellite-v9">Satélite puro</option>
+        <option value="mapbox://styles/mapbox/standard-satellite">Satélite + Calles/Rutas (Standard)</option>
+        <option value="ign-pnoa-mb">Satélite / Ortofoto (IGN PNOA)</option>
       </select>
     </div>
 
@@ -217,6 +217,8 @@
       } else {
         Cesium.IonImageryProvider.fromAssetId(2).then(provider => {
           if (csViewer) layers.addImageryProvider(provider);
+        }).catch(err => {
+          console.error('Error cargando Bing Aerial en Cesium:', err);
         });
       }
     }
@@ -228,27 +230,33 @@
         return null;
       }
 
-      Cesium.Ion.defaultAccessToken = CESIUM_TOKEN;
-      const terrainProvider = await Cesium.createWorldTerrainAsync();
+      try {
+        Cesium.Ion.defaultAccessToken = CESIUM_TOKEN;
 
-      csViewer = new Cesium.Viewer('map-cesium', {
-        terrainProvider: terrainProvider,
-        baseLayer: false,
-        timeline: false,
-        animation: false,
-        geocoder: false,
-        homeButton: false,
-        sceneModePicker: false,
-        navigationHelpButton: false,
-        fullscreenButton: false
-      });
+        csViewer = new Cesium.Viewer('map-cesium', {
+          terrain: Cesium.Terrain.fromWorldTerrain(),
+          baseLayer: false,
+          timeline: false,
+          animation: false,
+          geocoder: false,
+          homeButton: false,
+          sceneModePicker: false,
+          navigationHelpButton: false,
+          fullscreenButton: false
+        });
 
-      aplicarCapaBaseCesium(document.getElementById('base-cesium').value);
+        aplicarCapaBaseCesium(document.getElementById('base-cesium').value);
 
-      if (ultimoGpxTexto) {
-        await pintarEnCesium(ultimoGpxTexto);
+        if (ultimoGpxTexto) {
+          await pintarEnCesium(ultimoGpxTexto);
+        }
+        return csViewer;
+      } catch (err) {
+        console.error('Error iniciando Cesium:', err);
+        alert('No se pudo iniciar Cesium: ' + (err && err.message ? err.message : err));
+        csViewer = null;
+        return null;
       }
-      return csViewer;
     }
 
     // --- CONVERSIÓN GPX -> GEOJSON ---
@@ -424,7 +432,28 @@
     document.getElementById('base-mapbox').addEventListener('change', (e) => {
       if (!mbMap) return;
       mapBoxListo = false;
-      mbMap.setStyle(e.target.value);
+      const valor = e.target.value;
+
+      if (valor === 'ign-pnoa-mb') {
+        mbMap.setStyle({
+          version: 8,
+          sources: {
+            ignPnoa: {
+              type: 'raster',
+              tiles: [
+                'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'
+              ],
+              tileSize: 256,
+              attribution: '© IGN España - PNOA'
+            }
+          },
+          layers: [
+            { id: 'capa-ign-mb', type: 'raster', source: 'ignPnoa' }
+          ]
+        });
+      } else {
+        mbMap.setStyle(valor);
+      }
     });
 
     document.getElementById('base-cesium').addEventListener('change', (e) => {
