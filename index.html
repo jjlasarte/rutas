@@ -62,7 +62,6 @@
       <label for="base-mapbox"><strong>Mapa base (Mapbox):</strong></label>
       <select id="base-mapbox">
         <option value="mapbox://styles/mapbox/outdoors-v12">Montaña / Outdoors</option>
-        <option value="mapbox://styles/mapbox/standard-satellite">Satélite + Calles/Rutas (Standard)</option>
         <option value="ign-pnoa-mb">Satélite / Ortofoto (IGN PNOA)</option>
       </select>
     </div>
@@ -176,7 +175,7 @@
         maxPitch: 85
       });
       mbMap.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }));
-      mbMap.on('style.load', () => activarTerrenoYPintarMapbox());
+      mbMap.on('load', () => activarTerrenoYPintarMapbox());
       return mbMap;
     }
 
@@ -192,7 +191,7 @@
       }
       mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: 1.2 });
       mapBoxListo = true;
-      if (ultimoGpxTexto) pintarEnMapbox(ultimoGpxTexto);
+      if (ultimoGpxTexto) pintarEnMapbox(ultimoGpxTexto, false);
     }
 
     // --- 3) CESIUM ---
@@ -302,7 +301,7 @@
       }
     }
 
-    function pintarEnMapbox(gpxText) {
+    function pintarEnMapbox(gpxText, centrarCamara = true) {
       if (!mbMap || !mapBoxListo) return;
       const geojson = gpxToGeoJson(gpxText);
 
@@ -310,6 +309,9 @@
         mbMap.getSource('mi-ruta-mb').setData(geojson);
       } else {
         mbMap.addSource('mi-ruta-mb', { type: 'geojson', data: geojson });
+      }
+
+      if (!mbMap.getLayer('linea-ruta-mb')) {
         mbMap.addLayer({
           id: 'linea-ruta-mb',
           type: 'line',
@@ -318,15 +320,17 @@
         });
       }
 
-      const bounds = obtenerBounds(geojson);
-      if (!bounds.isEmpty()) {
-        const sw = bounds.getSouthWest();
-        const ne = bounds.getNorthEast();
-        mbMap.fitBounds([[sw.lng, sw.lat], [ne.lng, ne.lat]], {
-          padding: 60,
-          pitch: 65,
-          duration: 1000
-        });
+      if (centrarCamara) {
+        const bounds = obtenerBounds(geojson);
+        if (!bounds.isEmpty()) {
+          const sw = bounds.getSouthWest();
+          const ne = bounds.getNorthEast();
+          mbMap.fitBounds([[sw.lng, sw.lat], [ne.lng, ne.lat]], {
+            padding: 60,
+            pitch: 65,
+            duration: 1000
+          });
+        }
       }
     }
 
@@ -361,7 +365,7 @@
       if (motorActual === 'maplibre') {
         pintarEnMapLibre(gpxText);
       } else if (motorActual === 'mapbox' && mbMap && mapBoxListo) {
-        pintarEnMapbox(gpxText);
+        pintarEnMapbox(gpxText, true);
       } else if (motorActual === 'cesium' && csViewer) {
         pintarEnCesium(gpxText);
       }
@@ -387,7 +391,7 @@
         document.getElementById('grupo-base-mapbox').style.display = 'flex';
 
         mbMap.resize();
-        if (ultimoGpxTexto && mapBoxListo) pintarEnMapbox(ultimoGpxTexto);
+        if (ultimoGpxTexto && mapBoxListo) pintarEnMapbox(ultimoGpxTexto, true);
 
       } else if (elegido === 'cesium') {
         const instancia = await crearCesiumSiNoExiste();
@@ -433,6 +437,10 @@
       if (!mbMap) return;
       mapBoxListo = false;
       const valor = e.target.value;
+
+      mbMap.once('style.load', () => {
+        activarTerrenoYPintarMapbox();
+      });
 
       if (valor === 'ign-pnoa-mb') {
         mbMap.setStyle({
