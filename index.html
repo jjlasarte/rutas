@@ -2,39 +2,125 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Visor 3D de Ruta GPX - MapLibre</title>
+  <title>Visor 3D de Rutas GPX - MapLibre & Mapbox</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Librería MapLibre GL JS -->
+
+  <!-- MapLibre GL JS -->
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <!-- Librería para convertir GPX a GeoJSON en el navegador -->
+
+  <!-- Mapbox GL JS -->
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet" />
+
+  <!-- Conversor GPX a GeoJSON -->
   <script src="https://unpkg.com/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
+
   <style>
-    body { margin: 0; padding: 0; }
-    #map { position: absolute; top: 0; bottom: 0; width: 100%; }
+    body { margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    .mapa-contenedor { position: absolute; top: 0; bottom: 0; width: 100%; }
+    #map-mapbox { display: none; }
+
+    #panel {
+      position: absolute; top: 12px; left: 12px; z-index: 10;
+      background: rgba(255, 255, 255, 0.96); padding: 12px 14px; border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+      display: flex; flex-direction: column; gap: 8px; max-width: 290px;
+    }
+    .fila { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+    select, input[type="file"] { font-size: 13px; padding: 4px 6px; }
+    hr { border: 0; border-top: 1px solid #e0e0e0; margin: 2px 0; }
+    .aviso { font-size: 11px; color: #555; line-height: 1.35; }
   </style>
 </head>
 <body>
-  <div id="map"></div>
+  <div id="panel">
+    <div class="fila">
+      <label for="selector-motor"><strong>Motor 3D:</strong></label>
+      <select id="selector-motor">
+        <option value="maplibre">MapLibre GL JS (libre)</option>
+        <option value="mapbox">Mapbox GL JS</option>
+      </select>
+    </div>
+
+    <!-- Opciones de mapa base para MapLibre -->
+    <div class="fila" id="grupo-base-maplibre">
+      <label for="base-maplibre"><strong>Mapa base (MapLibre):</strong></label>
+      <select id="base-maplibre">
+        <option value="topo">Topográfico (OpenTopoMap)</option>
+        <option value="ign">Satélite / Ortofoto (IGN PNOA)</option>
+      </select>
+    </div>
+
+    <!-- Opciones de mapa base para Mapbox -->
+    <div class="fila" id="grupo-base-mapbox" style="display: none;">
+      <label for="base-mapbox"><strong>Mapa base (Mapbox):</strong></label>
+      <select id="base-mapbox">
+        <option value="mapbox://styles/mapbox/outdoors-v12">Montaña / Outdoors</option>
+        <option value="mapbox://styles/mapbox/satellite-streets-v12">Satélite + Calles/Rutas</option>
+        <option value="mapbox://styles/mapbox/satellite-v9">Satélite puro</option>
+      </select>
+    </div>
+
+    <div class="fila">
+      <label for="selector-ruta"><strong>Rutas en la web:</strong></label>
+      <select id="selector-ruta"></select>
+    </div>
+
+    <hr />
+
+    <div class="fila">
+      <label for="archivo-local"><strong>Abrir GPX desde tu equipo:</strong></label>
+      <input type="file" id="archivo-local" accept=".gpx" />
+    </div>
+
+    <div class="aviso">
+      Arrastra o usa clic derecho / Ctrl + arrastrar para inclinar y rotar el relieve 3D.
+    </div>
+  </div>
+
+  <div id="map-maplibre" class="mapa-contenedor"></div>
+  <div id="map-mapbox" class="mapa-contenedor"></div>
+
   <script>
-    const map = new maplibregl.Map({
-      container: 'map',
-      center: [-0.526, 42.788], // Coordenadas iniciales (ej. zona Candanchú)
+    // 1. TU TOKEN PÚBLICO DE MAPBOX
+    const MAPBOX_TOKEN = 'PEGA_AQUI_TU_TOKEN_DE_MAPBOX';
+
+    // 2. LISTA DE ARCHIVOS .GPX SUBIDOS A TU REPOSITORIO
+    const rutasRepo = [
+      { nombre: 'Ruta principal', archivo: 'ruta.gpx' }
+    ];
+
+    let motorActual = 'maplibre';
+    let ultimoGpxTexto = null;
+    let mapLibreListo = false;
+    let mapBoxListo = false;
+
+    // --- INICIALIZAR MAPLIBRE ---
+    const mlMap = new maplibregl.Map({
+      container: 'map-maplibre',
+      center: [-0.526, 42.788],
       zoom: 13,
-      pitch: 65,               // Inclinación inicial para ver el 3D
+      pitch: 65,
       bearing: -20,
       maxPitch: 85,
       style: {
         version: 8,
         sources: {
-          // Capa visual de mapa topográfico
-          osm: {
+          topo: {
             type: 'raster',
             tiles: ['https://a.tile.opentopomap.org/{z}/{x}/{y}.png'],
             tileSize: 256,
             attribution: '© OpenStreetMap, SRTM | OpenTopoMap'
           },
-          // Fuente de elevación 3D gratuita (Terrarium)
+          ignPnoa: {
+            type: 'raster',
+            tiles: [
+              'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'
+            ],
+            tileSize: 256,
+            attribution: '© IGN España - PNOA'
+          },
           terrainSource: {
             type: 'raster-dem',
             tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
@@ -44,50 +130,216 @@
           }
         },
         layers: [
-          { id: 'osm-layer', type: 'raster', source: 'osm' }
+          { id: 'capa-topo', type: 'raster', source: 'topo', layout: { visibility: 'visible' } },
+          { id: 'capa-ign', type: 'raster', source: 'ignPnoa', layout: { visibility: 'none' } }
         ],
-        // Activa el relieve 3D con una ligera exageración vertical (1.2x)
-        terrain: {
-          source: 'terrainSource',
-          exaggeration: 1.2
+        terrain: { source: 'terrainSource', exaggeration: 1.2 }
+      }
+    });
+    mlMap.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
+
+    // --- INICIALIZAR MAPBOX (se crea cuando se selecciona o si hay token) ---
+    let mbMap = null;
+
+    function crearMapboxSiNoExiste() {
+      if (mbMap) return mbMap;
+      if (!MAPBOX_TOKEN || MAPBOX_TOKEN.startsWith('PEGA_AQUI')) {
+        alert('Añade primero tu Access Token de Mapbox en la variable MAPBOX_TOKEN dentro de index.html.');
+        return null;
+      }
+      mapboxgl.accessToken = MAPBOX_TOKEN;
+      mbMap = new mapboxgl.Map({
+        container: 'map-mapbox',
+        style: document.getElementById('base-mapbox').value,
+        center: [-0.526, 42.788],
+        zoom: 13,
+        pitch: 65,
+        bearing: -20,
+        maxPitch: 85
+      });
+      mbMap.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }));
+
+      mbMap.on('style.load', () => {
+        activarTerrenoYPintarMapbox();
+      });
+
+      return mbMap;
+    }
+
+    function activarTerrenoYPintarMapbox() {
+      if (!mbMap) return;
+      if (!mbMap.getSource('mapbox-dem')) {
+        mbMap.addSource('mapbox-dem', {
+          type: 'raster-dem',
+          url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+          tileSize: 512,
+          maxzoom: 14
+        });
+      }
+      mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: 1.2 });
+      mapBoxListo = true;
+
+      if (ultimoGpxTexto) {
+        pintarEnMapbox(ultimoGpxTexto);
+      }
+    }
+
+    // --- CONVERSIÓN GPX -> GEOJSON ---
+    function gpxToGeoJson(gpxText) {
+      const xml = new DOMParser().parseFromString(gpxText, 'text/xml');
+      return toGeoJSON.gpx(xml);
+    }
+
+    function obtenerBounds(geojson) {
+      const boundsMapLibre = new maplibregl.LngLatBounds();
+      geojson.features.forEach(f => {
+        const geom = f.geometry;
+        if (!geom) return;
+        const puntos = geom.type === 'LineString'
+          ? geom.coordinates
+          : geom.type === 'MultiLineString'
+            ? geom.coordinates.flat()
+            : [];
+        puntos.forEach(c => boundsMapLibre.extend([c[0], c[1]]));
+      });
+      return boundsMapLibre;
+    }
+
+    function pintarEnMapLibre(gpxText) {
+      if (!mapLibreListo) return;
+      const geojson = gpxToGeoJson(gpxText);
+
+      if (mlMap.getSource('mi-ruta')) {
+        mlMap.getSource('mi-ruta').setData(geojson);
+      } else {
+        mlMap.addSource('mi-ruta', { type: 'geojson', data: geojson });
+        mlMap.addLayer({
+          id: 'linea-ruta',
+          type: 'line',
+          source: 'mi-ruta',
+          paint: { 'line-color': '#ff2a3c', 'line-width': 4 }
+        });
+      }
+
+      const bounds = obtenerBounds(geojson);
+      if (!bounds.isEmpty()) {
+        mlMap.fitBounds(bounds, { padding: 60, pitch: 65, duration: 1000 });
+      }
+    }
+
+    function pintarEnMapbox(gpxText) {
+      if (!mbMap || !mapBoxListo) return;
+      const geojson = gpxToGeoJson(gpxText);
+
+      if (mbMap.getSource('mi-ruta-mb')) {
+        mbMap.getSource('mi-ruta-mb').setData(geojson);
+      } else {
+        mbMap.addSource('mi-ruta-mb', { type: 'geojson', data: geojson });
+        mbMap.addLayer({
+          id: 'linea-ruta-mb',
+          type: 'line',
+          source: 'mi-ruta-mb',
+          paint: { 'line-color': '#ff2a3c', 'line-width': 4 }
+        });
+      }
+
+      const bounds = obtenerBounds(geojson);
+      if (!bounds.isEmpty()) {
+        const sw = bounds.getSouthWest();
+        const ne = bounds.getNorthEast();
+        mbMap.fitBounds([[sw.lng, sw.lat], [ne.lng, ne.lat]], {
+          padding: 60,
+          pitch: 65,
+          duration: 1000
+        });
+      }
+    }
+
+    function mostrarRutaActiva(gpxText) {
+      ultimoGpxTexto = gpxText;
+      if (motorActual === 'maplibre') {
+        pintarEnMapLibre(gpxText);
+      } else if (mbMap && mapBoxListo) {
+        pintarEnMapbox(gpxText);
+      }
+    }
+
+    // --- EVENTOS DE INTERFAZ ---
+    document.getElementById('selector-motor').addEventListener('change', (e) => {
+      const elegido = e.target.value;
+
+      if (elegido === 'mapbox') {
+        const instancia = crearMapboxSiNoExiste();
+        if (!instancia) {
+          e.target.value = 'maplibre';
+          return;
+        }
+        motorActual = 'mapbox';
+        document.getElementById('map-maplibre').style.display = 'none';
+        document.getElementById('map-mapbox').style.display = 'block';
+        document.getElementById('grupo-base-maplibre').style.display = 'none';
+        document.getElementById('grupo-base-mapbox').style.display = 'flex';
+        mbMap.resize();
+        if (ultimoGpxTexto && mapBoxListo) {
+          pintarEnMapbox(ultimoGpxTexto);
+        }
+      } else {
+        motorActual = 'maplibre';
+        document.getElementById('map-mapbox').style.display = 'none';
+        document.getElementById('map-maplibre').style.display = 'block';
+        document.getElementById('grupo-base-mapbox').style.display = 'none';
+        document.getElementById('grupo-base-maplibre').style.display = 'flex';
+        mlMap.resize();
+        if (ultimoGpxTexto) {
+          pintarEnMapLibre(ultimoGpxTexto);
         }
       }
     });
 
-    // Controles de navegación (zoom, brújula e inclinación)
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
+    document.getElementById('base-maplibre').addEventListener('change', (e) => {
+      const esIgn = e.target.value === 'ign';
+      mlMap.setLayoutProperty('capa-topo', 'visibility', esIgn ? 'none' : 'visible');
+      mlMap.setLayoutProperty('capa-ign', 'visibility', esIgn ? 'visible' : 'none');
+    });
 
-    // Cargar y dibujar el archivo ruta.gpx al iniciar el mapa
-    map.on('load', async () => {
+    document.getElementById('base-mapbox').addEventListener('change', (e) => {
+      if (!mbMap) return;
+      mapBoxListo = false;
+      mbMap.setStyle(e.target.value);
+    });
+
+    const selectorRuta = document.getElementById('selector-ruta');
+    rutasRepo.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r.archivo;
+      opt.textContent = r.nombre;
+      selectorRuta.appendChild(opt);
+    });
+
+    async function cargarRutaDelRepo(archivo) {
       try {
-        const response = await fetch('ruta.gpx');
-        const gpxText = await response.text();
-        const gpxXml = new DOMParser().parseFromString(gpxText, 'text/xml');
-        const geojson = toGeoJSON.gpx(gpxXml);
+        const resp = await fetch(archivo);
+        const texto = await resp.text();
+        mostrarRutaActiva(texto);
+      } catch (err) {
+        console.error('Error cargando GPX:', err);
+      }
+    }
 
-        map.addSource('mi-ruta', {
-          type: 'geojson',
-          data: geojson
-        });
+    selectorRuta.addEventListener('change', (e) => cargarRutaDelRepo(e.target.value));
 
-        map.addLayer({
-          id: 'linea-ruta',
-          type: 'line',
-          source: 'mi-ruta',
-          paint: {
-            'line-color': '#e63946',
-            'line-width': 4
-          }
-        });
+    document.getElementById('archivo-local').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => mostrarRutaActiva(ev.target.result);
+      reader.readAsText(file);
+    });
 
-        // Centrar la cámara automáticamente en el inicio de tu ruta
-        const coords = geojson.features[0]?.geometry?.coordinates;
-        if (coords && coords.length > 0) {
-          const primerPunto = Array.isArray(coords[0][0]) ? coords[0][0] : coords[0];
-          map.flyTo({ center: [primerPunto[0], primerPunto[1]], zoom: 13.5 });
-        }
-      } catch (error) {
-        console.error('No se pudo cargar ruta.gpx:', error);
+    mlMap.on('load', () => {
+      mapLibreListo = true;
+      if (rutasRepo.length > 0) {
+        cargarRutaDelRepo(rutasRepo[0].archivo);
       }
     });
   </script>
