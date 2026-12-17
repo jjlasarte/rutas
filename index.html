@@ -47,6 +47,7 @@
     <div class="fila" id="grupo-base-maplibre">
       <label for="base-maplibre"><strong>Mapa base (MapLibre):</strong></label>
       <select id="base-maplibre">
+        <option value="aire-libre">Al aire libre (Topo + Senderos)</option>
         <option value="osm">OpenStreetMap (Estándar)</option>
         <option value="topo">Topográfico (OpenTopoMap)</option>
         <option value="ign">Satélite / Ortofoto (IGN PNOA)</option>
@@ -55,7 +56,7 @@
 
     <!-- Capas superpuestas para MapLibre -->
     <div class="fila" id="grupo-overlays-maplibre">
-      <label><input type="checkbox" id="capa-senderismo" /> Senderos (Waymarked Trails)</label>
+      <label><input type="checkbox" id="capa-senderismo" checked /> Senderos (Waymarked Trails)</label>
       <label><input type="checkbox" id="capa-ciclismo" /> Ciclismo (Waymarked Trails)</label>
     </div>
 
@@ -155,10 +156,10 @@
           }
         },
         layers: [
-          { id: 'capa-osm', type: 'raster', source: 'osm', layout: { visibility: 'visible' } },
-          { id: 'capa-topo', type: 'raster', source: 'topo', layout: { visibility: 'none' } },
+          { id: 'capa-osm', type: 'raster', source: 'osm', layout: { visibility: 'none' } },
+          { id: 'capa-topo', type: 'raster', source: 'topo', layout: { visibility: 'visible' } },
           { id: 'capa-ign', type: 'raster', source: 'ignPnoa', layout: { visibility: 'none' } },
-          { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'none' } },
+          { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'visible' } },
           { id: 'capa-wm-cycling', type: 'raster', source: 'wmCycling', layout: { visibility: 'none' } }
         ],
         terrain: { source: 'terrainSource', exaggeration: 1.2 }
@@ -327,9 +328,17 @@
     // --- CAMBIO DE MAPA BASE ---
     document.getElementById('base-maplibre').addEventListener('change', (e) => {
       const seleccion = e.target.value;
+      const esAireLibre = seleccion === 'aire-libre';
+
       mlMap.setLayoutProperty('capa-osm', 'visibility', seleccion === 'osm' ? 'visible' : 'none');
-      mlMap.setLayoutProperty('capa-topo', 'visibility', seleccion === 'topo' ? 'visible' : 'none');
+      mlMap.setLayoutProperty('capa-topo', 'visibility', (seleccion === 'topo' || esAireLibre) ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-ign', 'visibility', seleccion === 'ign' ? 'visible' : 'none');
+
+      if (esAireLibre) {
+        const checkSenderos = document.getElementById('capa-senderismo');
+        checkSenderos.checked = true;
+        mlMap.setLayoutProperty('capa-wm-hiking', 'visibility', 'visible');
+      }
     });
 
     document.getElementById('capa-senderismo').addEventListener('change', (e) => {
