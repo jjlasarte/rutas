@@ -83,6 +83,7 @@
       <label for="base-maplibre"><strong>Mapa base (MapLibre):</strong></label>
       <select id="base-maplibre">
         <option value="aire-libre">Al aire libre (Topo + Senderos)</option>
+        <option value="tf-outdoors">Thunderforest Outdoors (Caminos)</option>
         <option value="osm">OpenStreetMap (Estándar)</option>
         <option value="topo">Topográfico (OpenTopoMap)</option>
         <option value="ign">Satélite / Ortofoto (IGN PNOA)</option>
@@ -138,6 +139,9 @@
     // 1. TOKEN PÚBLICO DE MAPBOX
     const MAPBOX_TOKEN = 'pk.eyJ1IjoiampsYXNhcnRlIiwiYSI6ImNteHFqMDB4eTA2dGYyeXNjcjc3eGtqNngifQ.IIg5n_gmF2ti0ZegUKbulA';
 
+    // 1B. CLAVE API DE THUNDERFOREST (PON TU CLAVE AQUÍ)
+    const THUNDERFOREST_API_KEY = '37656a6daed241dcad7293597ecac6b2';
+
     // 2. CONFIGURACIÓN DE GITHUB PARA LISTAR RUTAS AUTOMÁTICAMENTE
     const GITHUB_OWNER = 'jjlasarte';
     const GITHUB_REPO = 'rutas3d';
@@ -145,8 +149,8 @@
 
     // Respaldo por si se supera el límite de la API pública de GitHub
     const rutasRespaldo = [
-      { nombre: 'Tobazo - Tuca Blanca - Candanchú', archivo: 'Tobazo-TucaBlanca.gpx' },
-      { nombre: 'Toro - Villamayor- ZGZ', archivo: 'Toro-Villamayor.gpx' }
+      { nombre: 'Tobazo - Tuca Blanca', archivo: 'Tobazo-TucaBlanca.gpx' },
+      { nombre: 'Toro - Villamayor', archivo: 'Toro-Villamayor.gpx' }
     ];
 
     let motorActual = 'maplibre';
@@ -170,6 +174,13 @@
       return parseFloat(sliderRelieve.value) || 1.2;
     }
 
+    const tieneClaveThunderforest =
+      Boolean(THUNDERFOREST_API_KEY) && !THUNDERFOREST_API_KEY.startsWith('PEGA_AQUI');
+
+    const urlThunderforestOutdoors = tieneClaveThunderforest
+      ? `https://api.thunderforest.com/outdoors/{z}/{x}/{y}.png?apikey=${encodeURIComponent(THUNDERFOREST_API_KEY)}`
+      : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
     // --- 1) MAPLIBRE ---
     const mlMap = new maplibregl.Map({
       container: 'map-maplibre',
@@ -192,6 +203,12 @@
             tiles: ['https://a.tile.opentopomap.org/{z}/{x}/{y}.png'],
             tileSize: 256,
             attribution: '© OpenStreetMap, SRTM | OpenTopoMap'
+          },
+          tfOutdoors: {
+            type: 'raster',
+            tiles: [urlThunderforestOutdoors],
+            tileSize: 256,
+            attribution: '© Thunderforest, © OpenStreetMap contributors'
           },
           ignPnoa: {
             type: 'raster',
@@ -224,6 +241,7 @@
         layers: [
           { id: 'capa-osm', type: 'raster', source: 'osm', layout: { visibility: 'none' } },
           { id: 'capa-topo', type: 'raster', source: 'topo', layout: { visibility: 'visible' } },
+          { id: 'capa-tf-outdoors', type: 'raster', source: 'tfOutdoors', layout: { visibility: 'none' } },
           { id: 'capa-ign', type: 'raster', source: 'ignPnoa', layout: { visibility: 'none' } },
           { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'visible' } },
           { id: 'capa-wm-cycling', type: 'raster', source: 'wmCycling', layout: { visibility: 'none' } }
@@ -409,10 +427,16 @@
     // --- CAMBIO DE MAPA BASE ---
     document.getElementById('base-maplibre').addEventListener('change', (e) => {
       const seleccion = e.target.value;
+
+      if (seleccion === 'tf-outdoors' && !tieneClaveThunderforest) {
+        alert('Añade primero tu clave API de Thunderforest en THUNDERFOREST_API_KEY.');
+      }
+
       const esAireLibre = seleccion === 'aire-libre';
 
       mlMap.setLayoutProperty('capa-osm', 'visibility', seleccion === 'osm' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-topo', 'visibility', (seleccion === 'topo' || esAireLibre) ? 'visible' : 'none');
+      mlMap.setLayoutProperty('capa-tf-outdoors', 'visibility', seleccion === 'tf-outdoors' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-ign', 'visibility', seleccion === 'ign' ? 'visible' : 'none');
 
       if (esAireLibre) {
