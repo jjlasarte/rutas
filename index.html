@@ -59,7 +59,7 @@
     #panel.oculto { display: none; }
 
     .fila { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
-    select, input[type="file"], input[type="range"] { font-size: 13px; padding: 4px 6px; }
+    select, input[type="file"], input[type="range"], button { font-size: 13px; padding: 4px 6px; }
     hr { border: 0; border-top: 1px solid #e0e0e0; margin: 2px 0; }
     .aviso { font-size: 11px; color: #555; line-height: 1.35; }
   </style>
@@ -107,6 +107,9 @@
     <div class="fila">
       <label for="selector-ruta"><strong>Rutas en la web:</strong></label>
       <select id="selector-ruta"></select>
+      <button type="button" id="btn-descargar-gpx" style="margin-top: 4px; padding: 6px 8px; cursor: pointer;">
+        Descargar GPX seleccionado
+      </button>
     </div>
 
     <hr />
@@ -460,6 +463,7 @@
 
     // --- CARGA AUTOMÁTICA DE RUTAS DESDE GITHUB ---
     const selectorRuta = document.getElementById('selector-ruta');
+    const btnDescargarGpx = document.getElementById('btn-descargar-gpx');
 
     function formatearNombreRuta(nombreArchivo) {
       return nombreArchivo
@@ -515,6 +519,64 @@
         console.error('Error cargando GPX:', err);
       }
     }
+
+    function obtenerNombreArchivoDescarga(urlOValor) {
+      try {
+        const limpia = urlOValor.split('?')[0];
+        const partes = limpia.split('/');
+        const ultimo = partes[partes.length - 1] || 'ruta.gpx';
+        return /\.gpx$/i.test(ultimo) ? decodeURIComponent(ultimo) : `${decodeURIComponent(ultimo)}.gpx`;
+      } catch {
+        return 'ruta.gpx';
+      }
+    }
+
+    btnDescargarGpx.addEventListener('click', async () => {
+      const valorSeleccionado = selectorRuta.value;
+
+      if (valorSeleccionado) {
+        const nombreArchivo = obtenerNombreArchivoDescarga(valorSeleccionado);
+        try {
+          const resp = await fetch(valorSeleccionado);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const blob = await resp.blob();
+          const urlBlob = URL.createObjectURL(blob);
+
+          const a = document.createElement('a');
+          a.href = urlBlob;
+          a.download = nombreArchivo;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(urlBlob), 1000);
+          return;
+        } catch (err) {
+          console.warn('Descarga directa vía fetch falló, intentando enlace directo:', err);
+          const a = document.createElement('a');
+          a.href = valorSeleccionado;
+          a.download = nombreArchivo;
+          a.target = '_blank';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          return;
+        }
+      }
+
+      if (ultimoGpxTexto) {
+        const blob = new Blob([ultimoGpxTexto], { type: 'application/gpx+xml' });
+        const urlBlob = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = urlBlob;
+        a.download = 'ruta-cargada.gpx';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(urlBlob), 1000);
+      } else {
+        alert('No hay ninguna ruta GPX disponible para descargar.');
+      }
+    });
 
     selectorRuta.addEventListener('change', (e) => cargarRutaDelRepo(e.target.value));
 
