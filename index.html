@@ -53,6 +53,12 @@
       </select>
     </div>
 
+    <!-- Capas superpuestas para MapLibre -->
+    <div class="fila" id="grupo-overlays-maplibre">
+      <label><input type="checkbox" id="capa-senderismo" /> Senderos (Waymarked Trails)</label>
+      <label><input type="checkbox" id="capa-ciclismo" /> Ciclismo (Waymarked Trails)</label>
+    </div>
+
     <!-- Mapa base para Mapbox -->
     <div class="fila" id="grupo-base-mapbox" style="display: none;">
       <label for="base-mapbox"><strong>Mapa base (Mapbox):</strong></label>
@@ -88,8 +94,8 @@
 
     // 2. LISTA DE ARCHIVOS .GPX SUBIDOS A TU REPOSITORIO
     const rutasRepo = [
-      { nombre: 'Tobazo - Tuca Blanca - Candanchú', archivo: 'Tobazo-TucaBlanca.gpx' },
-      { nombre: 'Toro - Villamayor - Zgz', archivo: 'Toro-Villamayor.gpx' }
+      { nombre: 'Tobazo - Tuca Blanca', archivo: 'Tobazo-TucaBlanca.gpx' },
+      { nombre: 'Toro - Villamayor', archivo: 'Toro-Villamayor.gpx' }
     ];
 
     let motorActual = 'maplibre';
@@ -128,6 +134,18 @@
             tileSize: 256,
             attribution: '© IGN España - PNOA'
           },
+          wmHiking: {
+            type: 'raster',
+            tiles: ['https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© Waymarked Trails, OpenStreetMap'
+          },
+          wmCycling: {
+            type: 'raster',
+            tiles: ['https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© Waymarked Trails, OpenStreetMap'
+          },
           terrainSource: {
             type: 'raster-dem',
             tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
@@ -139,7 +157,9 @@
         layers: [
           { id: 'capa-osm', type: 'raster', source: 'osm', layout: { visibility: 'visible' } },
           { id: 'capa-topo', type: 'raster', source: 'topo', layout: { visibility: 'none' } },
-          { id: 'capa-ign', type: 'raster', source: 'ignPnoa', layout: { visibility: 'none' } }
+          { id: 'capa-ign', type: 'raster', source: 'ignPnoa', layout: { visibility: 'none' } },
+          { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'none' } },
+          { id: 'capa-wm-cycling', type: 'raster', source: 'wmCycling', layout: { visibility: 'none' } }
         ],
         terrain: { source: 'terrainSource', exaggeration: 1.2 }
       }
@@ -285,6 +305,7 @@
         document.getElementById('map-mapbox').style.display = 'block';
 
         document.getElementById('grupo-base-maplibre').style.display = 'none';
+        document.getElementById('grupo-overlays-maplibre').style.display = 'none';
         document.getElementById('grupo-base-mapbox').style.display = 'flex';
 
         mbMap.resize();
@@ -296,6 +317,7 @@
 
         document.getElementById('grupo-base-mapbox').style.display = 'none';
         document.getElementById('grupo-base-maplibre').style.display = 'flex';
+        document.getElementById('grupo-overlays-maplibre').style.display = 'flex';
 
         mlMap.resize();
         if (ultimoGpxTexto) pintarEnMapLibre(ultimoGpxTexto);
@@ -308,6 +330,14 @@
       mlMap.setLayoutProperty('capa-osm', 'visibility', seleccion === 'osm' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-topo', 'visibility', seleccion === 'topo' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-ign', 'visibility', seleccion === 'ign' ? 'visible' : 'none');
+    });
+
+    document.getElementById('capa-senderismo').addEventListener('change', (e) => {
+      mlMap.setLayoutProperty('capa-wm-hiking', 'visibility', e.target.checked ? 'visible' : 'none');
+    });
+
+    document.getElementById('capa-ciclismo').addEventListener('change', (e) => {
+      mlMap.setLayoutProperty('capa-wm-cycling', 'visibility', e.target.checked ? 'visible' : 'none');
     });
 
     document.getElementById('base-mapbox').addEventListener('change', (e) => {
