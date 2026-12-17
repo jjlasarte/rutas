@@ -28,7 +28,7 @@
       display: flex; flex-direction: column; gap: 8px; max-width: 290px;
     }
     .fila { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
-    select, input[type="file"] { font-size: 13px; padding: 4px 6px; }
+    select, input[type="file"], input[type="range"] { font-size: 13px; padding: 4px 6px; }
     hr { border: 0; border-top: 1px solid #e0e0e0; margin: 2px 0; }
     .aviso { font-size: 11px; color: #555; line-height: 1.35; }
   </style>
@@ -81,6 +81,13 @@
       <input type="file" id="archivo-local" accept=".gpx" />
     </div>
 
+    <div class="fila">
+      <label for="exageracion-relieve">
+        <strong>Exageración relieve:</strong> <span id="valor-exageracion">1.2x</span>
+      </label>
+      <input type="range" id="exageracion-relieve" min="1" max="5" step="0.2" value="1.2" />
+    </div>
+
     <div class="aviso">
       Arrastra para mover y usa clic derecho / Ctrl + arrastrar para inclinar y rotar la vista.
     </div>
@@ -93,16 +100,28 @@
     // 1. TOKEN PÚBLICO DE MAPBOX
     const MAPBOX_TOKEN = 'pk.eyJ1IjoiampsYXNhcnRlIiwiYSI6ImNteHFqMDB4eTA2dGYyeXNjcjc3eGtqNngifQ.IIg5n_gmF2ti0ZegUKbulA';
 
-    // 2. LISTA DE ARCHIVOS .GPX SUBIDOS A TU REPOSITORIO
-    const rutasRepo = [
-      { nombre: 'Tobazo - Tuca Blanca', archivo: 'Tobazo-TucaBlanca.gpx' },
-      { nombre: 'Toro - Villamayor', archivo: 'Toro-Villamayor.gpx' }
+    // 2. CONFIGURACIÓN DE GITHUB PARA LISTAR RUTAS AUTOMÁTICAMENTE
+    const GITHUB_OWNER = 'jjlasarte';
+    const GITHUB_REPO = 'rutas3d';
+    const GITHUB_RUTA_CARPETA = ''; // Vacío si los .gpx están en la raíz, o ej. 'gpx' si están en una subcarpeta
+
+    // Respaldo por si se supera el límite de la API pública de GitHub
+    const rutasRespaldo = [
+      { nombre: 'Tobazo - Tuca Blanca - Candanchú', archivo: 'Tobazo-TucaBlanca.gpx' },
+      { nombre: 'Toro - Villamayor - Zgz', archivo: 'Toro-Villamayor.gpx' }
     ];
 
     let motorActual = 'maplibre';
     let ultimoGpxTexto = null;
     let mapLibreListo = false;
     let mapBoxListo = false;
+
+    const sliderRelieve = document.getElementById('exageracion-relieve');
+    const textoRelieve = document.getElementById('valor-exageracion');
+
+    function obtenerExageracionActual() {
+      return parseFloat(sliderRelieve.value) || 1.2;
+    }
 
     // --- 1) MAPLIBRE ---
     const mlMap = new maplibregl.Map({
@@ -162,7 +181,7 @@
           { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'visible' } },
           { id: 'capa-wm-cycling', type: 'raster', source: 'wmCycling', layout: { visibility: 'none' } }
         ],
-        terrain: { source: 'terrainSource', exaggeration: 1.2 }
+        terrain: { source: 'terrainSource', exaggeration: obtenerExageracionActual() }
       }
     });
     mlMap.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
@@ -201,10 +220,25 @@
           maxzoom: 14
         });
       }
-      mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: 1.2 });
+      mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: obtenerExageracionActual() });
       mapBoxListo = true;
       if (ultimoGpxTexto) pintarEnMapbox(ultimoGpxTexto, false);
     }
+
+    function aplicarExageracionRelieve() {
+      const factor = obtenerExageracionActual();
+      textoRelieve.textContent = `${factor.toFixed(1)}x`;
+
+      if (mlMap && mlMap.getSource('terrainSource')) {
+        mlMap.setTerrain({ source: 'terrainSource', exaggeration: factor });
+      }
+
+      if (mbMap && mapBoxListo && mbMap.getSource('mapbox-dem')) {
+        mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: factor });
+      }
+    }
+
+    sliderRelieve.addEventListener('input', aplicarExageracionRelieve);
 
     // --- CONVERSIÓN GPX -> GEOJSON ---
     function gpxToGeoJson(gpxText) {
@@ -380,14 +414,52 @@
       }
     });
 
-    // --- CARGA DE RUTAS ---
+    // --- CARGA AUTOMÁTICA DE RUTAS DESDE GITHUB ---
     const selectorRuta = document.getElementById('selector-ruta');
-    rutasRepo.forEach(r => {
-      const opt = document.createElement('option');
-      opt.value = r.archivo;
-      opt.textContent = r.nombre;
-      selectorRuta.appendChild(opt);
-    });
+
+    function formatearNombreRuta(nombreArchivo) {
+      return nombreArchivo
+        .replace(/\.gpx$/i, '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function rellenarSelectorRutas(lista) {
+      selectorRuta.innerHTML = '';
+      lista.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.archivo;
+        opt.textContent = r.nombre;
+        selectorRuta.appendChild(opt);
+      });
+    }
+
+    async function obtenerRutasDesdeGitHub() {
+      const subcarpeta = GITHUB_RUTA_CARPETA ? `/${GITHUB_RUTA_CARPETA.replace(/^\/|\/$/g, '')}` : '';
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents${subcarpeta}`;
+
+      try {
+        const resp = await fetch(apiUrl);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const elementos = await resp.json();
+
+        if (!Array.isArray(elementos)) return rutasRespaldo;
+
+        const gpxEncontrados = elementos
+          .filter(item => item.type === 'file' && /\.gpx$/i.test(item.name))
+          .map(item => ({
+            nombre: formatearNombreRuta(item.name),
+            archivo: item.download_url || item.name
+          }))
+          .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+        return gpxEncontrados.length > 0 ? gpxEncontrados : rutasRespaldo;
+      } catch (err) {
+        console.warn('No se pudo listar automáticamente desde GitHub, usando respaldo:', err);
+        return rutasRespaldo;
+      }
+    }
 
     async function cargarRutaDelRepo(archivo) {
       try {
@@ -410,10 +482,12 @@
       reader.readAsText(file);
     });
 
-    mlMap.on('load', () => {
+    mlMap.on('load', async () => {
       mapLibreListo = true;
-      if (rutasRepo.length > 0) {
-        cargarRutaDelRepo(rutasRepo[0].archivo);
+      const rutasDisponibles = await obtenerRutasDesdeGitHub();
+      rellenarSelectorRutas(rutasDisponibles);
+      if (rutasDisponibles.length > 0) {
+        cargarRutaDelRepo(rutasDisponibles[0].archivo);
       }
     });
   </script>
