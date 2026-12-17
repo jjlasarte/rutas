@@ -112,6 +112,9 @@
       <button type="button" id="btn-descargar-gpx" style="margin-top: 4px; padding: 6px 8px; cursor: pointer;">
         Descargar GPX seleccionado
       </button>
+      <button type="button" id="btn-toggle-ruta" aria-pressed="false" style="margin-top: 2px; padding: 6px 8px; cursor: pointer;">
+        Ocultar ruta
+      </button>
     </div>
 
     <hr />
@@ -141,7 +144,7 @@
     const MAPBOX_TOKEN = 'pk.eyJ1IjoiampsYXNhcnRlIiwiYSI6ImNteHFqMDB4eTA2dGYyeXNjcjc3eGtqNngifQ.IIg5n_gmF2ti0ZegUKbulA';
 
     // 1B. CLAVE API DE THUNDERFOREST (PON TU CLAVE AQUÍ)
-    const THUNDERFOREST_API_KEY = '37656a6daed241dcad7293597ecac6b2';
+    const THUNDERFOREST_API_KEY = 'PEGA_AQUI_TU_CLAVE_THUNDERFOREST';
 
     // 2. CONFIGURACIÓN DE GITHUB PARA LISTAR RUTAS AUTOMÁTICAMENTE
     const GITHUB_OWNER = 'jjlasarte';
@@ -158,14 +161,35 @@
     let ultimoGpxTexto = null;
     let mapLibreListo = false;
     let mapBoxListo = false;
+    let rutaVisible = true;
 
     const btnTogglePanel = document.getElementById('btn-toggle-panel');
     const panelControles = document.getElementById('panel');
+    const btnToggleRuta = document.getElementById('btn-toggle-ruta');
 
     btnTogglePanel.addEventListener('click', () => {
       const estaOculto = panelControles.classList.toggle('oculto');
       btnTogglePanel.textContent = estaOculto ? 'Mostrar panel' : 'Ocultar panel';
       btnTogglePanel.setAttribute('aria-expanded', String(!estaOculto));
+    });
+
+    function aplicarVisibilidadRuta() {
+      const vis = rutaVisible ? 'visible' : 'none';
+      btnToggleRuta.textContent = rutaVisible ? 'Ocultar ruta' : 'Mostrar ruta';
+      btnToggleRuta.setAttribute('aria-pressed', String(!rutaVisible));
+
+      if (mlMap && mapLibreListo && mlMap.getLayer('linea-ruta')) {
+        mlMap.setLayoutProperty('linea-ruta', 'visibility', vis);
+      }
+
+      if (mbMap && mapBoxListo && mbMap.getLayer('linea-ruta-mb')) {
+        mbMap.setLayoutProperty('linea-ruta-mb', 'visibility', vis);
+      }
+    }
+
+    btnToggleRuta.addEventListener('click', () => {
+      rutaVisible = !rutaVisible;
+      aplicarVisibilidadRuta();
     });
 
     const sliderRelieve = document.getElementById('exageracion-relieve');
@@ -348,6 +372,7 @@
           id: 'linea-ruta',
           type: 'line',
           source: 'mi-ruta',
+          layout: { visibility: rutaVisible ? 'visible' : 'none' },
           paint: { 'line-color': '#ff2a3c', 'line-width': 4 }
         });
       }
@@ -356,6 +381,7 @@
       if (!bounds.isEmpty()) {
         mlMap.fitBounds(bounds, { padding: 60, pitch: 65, duration: 1000 });
       }
+      aplicarVisibilidadRuta();
     }
 
     function pintarEnMapbox(gpxText, centrarCamara = true) {
@@ -373,6 +399,7 @@
           id: 'linea-ruta-mb',
           type: 'line',
           source: 'mi-ruta-mb',
+          layout: { visibility: rutaVisible ? 'visible' : 'none' },
           paint: { 'line-color': '#ff2a3c', 'line-width': 4 }
         });
       }
@@ -389,6 +416,7 @@
           });
         }
       }
+      aplicarVisibilidadRuta();
     }
 
     function mostrarRutaActiva(gpxText) {
@@ -432,6 +460,7 @@
         mlMap.resize();
         if (ultimoGpxTexto) pintarEnMapLibre(ultimoGpxTexto);
       }
+      aplicarVisibilidadRuta();
     });
 
     // --- CAMBIO DE MAPA BASE ---
