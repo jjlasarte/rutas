@@ -83,6 +83,7 @@
       <label for="base-maplibre"><strong>Mapa base (MapLibre):</strong></label>
       <select id="base-maplibre">
         <option value="aire-libre">Al aire libre (Topo + Senderos)</option>
+        <option value="ign-mtn">IGN Topográfico (MTN - Caminos)</option>
         <option value="tf-outdoors">Thunderforest Outdoors (Caminos)</option>
         <option value="osm">OpenStreetMap (Estándar)</option>
         <option value="topo">Topográfico (OpenTopoMap)</option>
@@ -204,6 +205,14 @@
             tileSize: 256,
             attribution: '© OpenStreetMap, SRTM | OpenTopoMap'
           },
+          ignMtn: {
+            type: 'raster',
+            tiles: [
+              'https://www.ign.es/wmts/mapa-raster?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=MTN&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'
+            ],
+            tileSize: 256,
+            attribution: '© IGN España - MTN'
+          },
           tfOutdoors: {
             type: 'raster',
             tiles: [urlThunderforestOutdoors],
@@ -241,6 +250,7 @@
         layers: [
           { id: 'capa-osm', type: 'raster', source: 'osm', layout: { visibility: 'none' } },
           { id: 'capa-topo', type: 'raster', source: 'topo', layout: { visibility: 'visible' } },
+          { id: 'capa-ign-mtn', type: 'raster', source: 'ignMtn', layout: { visibility: 'none' } },
           { id: 'capa-tf-outdoors', type: 'raster', source: 'tfOutdoors', layout: { visibility: 'none' } },
           { id: 'capa-ign', type: 'raster', source: 'ignPnoa', layout: { visibility: 'none' } },
           { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'visible' } },
@@ -436,6 +446,7 @@
 
       mlMap.setLayoutProperty('capa-osm', 'visibility', seleccion === 'osm' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-topo', 'visibility', (seleccion === 'topo' || esAireLibre) ? 'visible' : 'none');
+      mlMap.setLayoutProperty('capa-ign-mtn', 'visibility', seleccion === 'ign-mtn' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-tf-outdoors', 'visibility', seleccion === 'tf-outdoors' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-ign', 'visibility', seleccion === 'ign' ? 'visible' : 'none');
 
