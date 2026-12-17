@@ -37,6 +37,21 @@
       cursor: pointer;
     }
 
+    #etiqueta-titulo {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      pointer-events: none;
+    }
+
     #panel {
       position: fixed;
       top: 54px;
@@ -68,6 +83,8 @@
   <button type="button" id="btn-toggle-panel" aria-expanded="true" aria-controls="panel">
     Ocultar panel
   </button>
+
+  <div id="etiqueta-titulo">Rutas HuevoGamba</div>
 
   <div id="panel">
     <div class="fila">
