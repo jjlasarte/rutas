@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Visor 3D de Rutas GPX - MapLibre, Mapbox & Cesium</title>
+  <title>Visor 3D de Rutas GPX - MapLibre & Mapbox</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- MapLibre GL JS -->
@@ -13,17 +13,13 @@
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet" />
 
-  <!-- CesiumJS -->
-  <script src="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Cesium.js"></script>
-  <link href="https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
-
   <!-- Conversor GPX a GeoJSON -->
   <script src="https://unpkg.com/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
 
   <style>
     body { margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     .mapa-contenedor { position: absolute; top: 0; bottom: 0; width: 100%; }
-    #map-mapbox, #map-cesium { display: none; }
+    #map-mapbox { display: none; }
 
     #panel {
       position: absolute; top: 12px; left: 12px; z-index: 20;
@@ -44,7 +40,6 @@
       <select id="selector-motor">
         <option value="maplibre">MapLibre GL JS (libre)</option>
         <option value="mapbox">Mapbox GL JS</option>
-        <option value="cesium">CesiumJS (Globo 3D)</option>
       </select>
     </div>
 
@@ -52,6 +47,7 @@
     <div class="fila" id="grupo-base-maplibre">
       <label for="base-maplibre"><strong>Mapa base (MapLibre):</strong></label>
       <select id="base-maplibre">
+        <option value="osm">OpenStreetMap (Estándar)</option>
         <option value="topo">Topográfico (OpenTopoMap)</option>
         <option value="ign">Satélite / Ortofoto (IGN PNOA)</option>
       </select>
@@ -63,16 +59,6 @@
       <select id="base-mapbox">
         <option value="mapbox://styles/mapbox/outdoors-v12">Montaña / Outdoors</option>
         <option value="ign-pnoa-mb">Satélite / Ortofoto (IGN PNOA)</option>
-      </select>
-    </div>
-
-    <!-- Mapa base para Cesium -->
-    <div class="fila" id="grupo-base-cesium" style="display: none;">
-      <label for="base-cesium"><strong>Mapa base (Cesium):</strong></label>
-      <select id="base-cesium">
-        <option value="bing-aerial">Bing Maps Aerial (Satélite)</option>
-        <option value="ign-pnoa">Satélite / Ortofoto (IGN PNOA)</option>
-        <option value="opentopomap">Topográfico (OpenTopoMap)</option>
       </select>
     </div>
 
@@ -95,12 +81,10 @@
 
   <div id="map-maplibre" class="mapa-contenedor"></div>
   <div id="map-mapbox" class="mapa-contenedor"></div>
-  <div id="map-cesium" class="mapa-contenedor"></div>
 
   <script>
-    // 1. TOKENS PÚBLICOS
+    // 1. TOKEN PÚBLICO DE MAPBOX
     const MAPBOX_TOKEN = 'pk.eyJ1IjoiampsYXNhcnRlIiwiYSI6ImNteHFqMDB4eTA2dGYyeXNjcjc3eGtqNngifQ.IIg5n_gmF2ti0ZegUKbulA';
-    const CESIUM_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IjZ1TmxZNW1kQ0lreUNSY2kiLCJqdGkiOiIwZGY3Yzk2ZS0yODg1LTRhZDgtYWFiYy03NGFmYWE5NGU5ZGQiLCJpZCI6NTEwNTc3LCJzdWIiOiJqamxhc2FydGUiLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoicnV0YXMzZCIsImlhdCI6MTc5NzQ1NDMwMn0.M5GcRoWD1Ce__BGyimHfVK3w_yWkyvg8zqGL9BsnckU';
 
     // 2. LISTA DE ARCHIVOS .GPX SUBIDOS A TU REPOSITORIO
     const rutasRepo = [
@@ -124,6 +108,12 @@
       style: {
         version: 8,
         sources: {
+          osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© OpenStreetMap contributors'
+          },
           topo: {
             type: 'raster',
             tiles: ['https://a.tile.opentopomap.org/{z}/{x}/{y}.png'],
@@ -147,7 +137,8 @@
           }
         },
         layers: [
-          { id: 'capa-topo', type: 'raster', source: 'topo', layout: { visibility: 'visible' } },
+          { id: 'capa-osm', type: 'raster', source: 'osm', layout: { visibility: 'visible' } },
+          { id: 'capa-topo', type: 'raster', source: 'topo', layout: { visibility: 'none' } },
           { id: 'capa-ign', type: 'raster', source: 'ignPnoa', layout: { visibility: 'none' } }
         ],
         terrain: { source: 'terrainSource', exaggeration: 1.2 }
@@ -192,70 +183,6 @@
       mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: 1.2 });
       mapBoxListo = true;
       if (ultimoGpxTexto) pintarEnMapbox(ultimoGpxTexto, false);
-    }
-
-    // --- 3) CESIUM ---
-    let csViewer = null;
-    let csDataSource = null;
-
-    function aplicarCapaBaseCesium(tipo) {
-      if (!csViewer) return;
-      const layers = csViewer.imageryLayers;
-      layers.removeAll();
-
-      if (tipo === 'ign-pnoa') {
-        layers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
-          url: 'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
-          credit: '© IGN España - PNOA'
-        }));
-      } else if (tipo === 'opentopomap') {
-        layers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
-          url: 'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',
-          credit: '© OpenTopoMap'
-        }));
-      } else {
-        Cesium.IonImageryProvider.fromAssetId(2).then(provider => {
-          if (csViewer) layers.addImageryProvider(provider);
-        }).catch(err => {
-          console.error('Error cargando Bing Aerial en Cesium:', err);
-        });
-      }
-    }
-
-    async function crearCesiumSiNoExiste() {
-      if (csViewer) return csViewer;
-      if (!CESIUM_TOKEN || CESIUM_TOKEN.startsWith('PEGA_AQUI')) {
-        alert('Añade primero tu Access Token de Cesium ion en CESIUM_TOKEN.');
-        return null;
-      }
-
-      try {
-        Cesium.Ion.defaultAccessToken = CESIUM_TOKEN;
-
-        csViewer = new Cesium.Viewer('map-cesium', {
-          terrain: Cesium.Terrain.fromWorldTerrain(),
-          baseLayer: false,
-          timeline: false,
-          animation: false,
-          geocoder: false,
-          homeButton: false,
-          sceneModePicker: false,
-          navigationHelpButton: false,
-          fullscreenButton: false
-        });
-
-        aplicarCapaBaseCesium(document.getElementById('base-cesium').value);
-
-        if (ultimoGpxTexto) {
-          await pintarEnCesium(ultimoGpxTexto);
-        }
-        return csViewer;
-      } catch (err) {
-        console.error('Error iniciando Cesium:', err);
-        alert('No se pudo iniciar Cesium: ' + (err && err.message ? err.message : err));
-        csViewer = null;
-        return null;
-      }
     }
 
     // --- CONVERSIÓN GPX -> GEOJSON ---
@@ -334,45 +261,17 @@
       }
     }
 
-    async function pintarEnCesium(gpxText) {
-      if (!csViewer) return;
-      const geojson = gpxToGeoJson(gpxText);
-
-      if (csDataSource) {
-        csViewer.dataSources.remove(csDataSource, true);
-        csDataSource = null;
-      }
-
-      csDataSource = await Cesium.GeoJsonDataSource.load(geojson, {
-        stroke: Cesium.Color.fromCssColorString('#ff2a3c'),
-        strokeWidth: 5,
-        clampToGround: true
-      });
-
-      await csViewer.dataSources.add(csDataSource);
-      await csViewer.flyTo(csDataSource, {
-        duration: 1.5,
-        offset: new Cesium.HeadingPitchRange(
-          Cesium.Math.toRadians(-20),
-          Cesium.Math.toRadians(-35),
-          6000
-        )
-      });
-    }
-
     function mostrarRutaActiva(gpxText) {
       ultimoGpxTexto = gpxText;
       if (motorActual === 'maplibre') {
         pintarEnMapLibre(gpxText);
       } else if (motorActual === 'mapbox' && mbMap && mapBoxListo) {
         pintarEnMapbox(gpxText, true);
-      } else if (motorActual === 'cesium' && csViewer) {
-        pintarEnCesium(gpxText);
       }
     }
 
     // --- CAMBIO DE MOTOR ---
-    document.getElementById('selector-motor').addEventListener('change', async (e) => {
+    document.getElementById('selector-motor').addEventListener('change', (e) => {
       const elegido = e.target.value;
 
       if (elegido === 'mapbox') {
@@ -383,42 +282,19 @@
         }
         motorActual = 'mapbox';
         document.getElementById('map-maplibre').style.display = 'none';
-        document.getElementById('map-cesium').style.display = 'none';
         document.getElementById('map-mapbox').style.display = 'block';
 
         document.getElementById('grupo-base-maplibre').style.display = 'none';
-        document.getElementById('grupo-base-cesium').style.display = 'none';
         document.getElementById('grupo-base-mapbox').style.display = 'flex';
 
         mbMap.resize();
         if (ultimoGpxTexto && mapBoxListo) pintarEnMapbox(ultimoGpxTexto, true);
-
-      } else if (elegido === 'cesium') {
-        const instancia = await crearCesiumSiNoExiste();
-        if (!instancia) {
-          e.target.value = motorActual;
-          return;
-        }
-        motorActual = 'cesium';
-        document.getElementById('map-maplibre').style.display = 'none';
-        document.getElementById('map-mapbox').style.display = 'none';
-        document.getElementById('map-cesium').style.display = 'block';
-
-        document.getElementById('grupo-base-maplibre').style.display = 'none';
-        document.getElementById('grupo-base-mapbox').style.display = 'none';
-        document.getElementById('grupo-base-cesium').style.display = 'flex';
-
-        csViewer.resize();
-        if (ultimoGpxTexto) await pintarEnCesium(ultimoGpxTexto);
-
       } else {
         motorActual = 'maplibre';
         document.getElementById('map-mapbox').style.display = 'none';
-        document.getElementById('map-cesium').style.display = 'none';
         document.getElementById('map-maplibre').style.display = 'block';
 
         document.getElementById('grupo-base-mapbox').style.display = 'none';
-        document.getElementById('grupo-base-cesium').style.display = 'none';
         document.getElementById('grupo-base-maplibre').style.display = 'flex';
 
         mlMap.resize();
@@ -428,9 +304,10 @@
 
     // --- CAMBIO DE MAPA BASE ---
     document.getElementById('base-maplibre').addEventListener('change', (e) => {
-      const esIgn = e.target.value === 'ign';
-      mlMap.setLayoutProperty('capa-topo', 'visibility', esIgn ? 'none' : 'visible');
-      mlMap.setLayoutProperty('capa-ign', 'visibility', esIgn ? 'visible' : 'none');
+      const seleccion = e.target.value;
+      mlMap.setLayoutProperty('capa-osm', 'visibility', seleccion === 'osm' ? 'visible' : 'none');
+      mlMap.setLayoutProperty('capa-topo', 'visibility', seleccion === 'topo' ? 'visible' : 'none');
+      mlMap.setLayoutProperty('capa-ign', 'visibility', seleccion === 'ign' ? 'visible' : 'none');
     });
 
     document.getElementById('base-mapbox').addEventListener('change', (e) => {
@@ -462,10 +339,6 @@
       } else {
         mbMap.setStyle(valor);
       }
-    });
-
-    document.getElementById('base-cesium').addEventListener('change', (e) => {
-      aplicarCapaBaseCesium(e.target.value);
     });
 
     // --- CARGA DE RUTAS ---
