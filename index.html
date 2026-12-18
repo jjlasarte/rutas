@@ -132,8 +132,10 @@
 
     <!-- Capas superpuestas para MapLibre -->
     <div class="fila" id="grupo-overlays-maplibre">
-      <label><input type="checkbox" id="capa-senderismo" checked /> Senderos (Waymarked Trails)</label>
+      <label><input type="checkbox" id="capa-senderismo" /> Senderos (Waymarked Trails)</label>
       <label><input type="checkbox" id="capa-ciclismo" /> Ciclismo (Waymarked Trails)</label>
+      <label><input type="checkbox" id="capa-hillshade" /> Relieve sombreado (Hillshade)</label>
+      <label><input type="checkbox" id="capa-esqui" /> Pistas / Esquí (OpenSnowMap)</label>
     </div>
 
     <!-- Mapa base para Mapbox -->
@@ -148,12 +150,12 @@
     <div class="fila">
       <label for="selector-carpeta"><strong>Actividad:</strong></label>
       <select id="selector-carpeta">
-        <option value="">Cargando deportes...</option>
+        <option value="">-- Elige una actividad --</option>
       </select>
 
       <label for="selector-ruta" style="margin-top: 4px;"><strong>Ruta GPX:</strong></label>
       <select id="selector-ruta">
-        <option value="">Selecciona una carpeta</option>
+        <option value="">-- Elige una ruta GPX --</option>
       </select>
 
       <button type="button" id="btn-descargar-gpx" style="margin-top: 4px; cursor: pointer;">
@@ -318,6 +320,12 @@
             tileSize: 256,
             attribution: '© Waymarked Trails, OpenStreetMap'
           },
+          openSnowMap: {
+            type: 'raster',
+            tiles: ['https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '© OpenSnowMap, OpenStreetMap'
+          },
           terrainSource: {
             type: 'raster-dem',
             tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
@@ -332,8 +340,21 @@
           { id: 'capa-ign-mtn', type: 'raster', source: 'ignMtn', layout: { visibility: 'none' } },
           { id: 'capa-tf-outdoors', type: 'raster', source: 'tfOutdoors', layout: { visibility: 'none' } },
           { id: 'capa-ign', type: 'raster', source: 'ignPnoa', layout: { visibility: 'none' } },
-          { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'visible' } },
-          { id: 'capa-wm-cycling', type: 'raster', source: 'wmCycling', layout: { visibility: 'none' } }
+          {
+            id: 'capa-hillshade',
+            type: 'hillshade',
+            source: 'terrainSource',
+            layout: { visibility: 'none' },
+            paint: {
+              'hillshade-exaggeration': 0.7,
+              'hillshade-shadow-color': '#1f2937',
+              'hillshade-highlight-color': '#ffffff',
+              'hillshade-accent-color': '#4b5563'
+            }
+          },
+          { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'none' } },
+          { id: 'capa-wm-cycling', type: 'raster', source: 'wmCycling', layout: { visibility: 'none' } },
+          { id: 'capa-esqui', type: 'raster', source: 'openSnowMap', layout: { visibility: 'none' } }
         ],
         terrain: { source: 'terrainSource', exaggeration: obtenerExageracionActual() }
       }
@@ -536,8 +557,8 @@
 
       if (esAireLibre) {
         const checkSenderos = document.getElementById('capa-senderismo');
-        checkSenderos.checked = true;
-        mlMap.setLayoutProperty('capa-wm-hiking', 'visibility', 'visible');
+        checkSenderos.checked = false;
+        mlMap.setLayoutProperty('capa-wm-hiking', 'visibility', 'none');
       }
     });
 
@@ -547,6 +568,14 @@
 
     document.getElementById('capa-ciclismo').addEventListener('change', (e) => {
       mlMap.setLayoutProperty('capa-wm-cycling', 'visibility', e.target.checked ? 'visible' : 'none');
+    });
+
+    document.getElementById('capa-hillshade').addEventListener('change', (e) => {
+      mlMap.setLayoutProperty('capa-hillshade', 'visibility', e.target.checked ? 'visible' : 'none');
+    });
+
+    document.getElementById('capa-esqui').addEventListener('change', (e) => {
+      mlMap.setLayoutProperty('capa-esqui', 'visibility', e.target.checked ? 'visible' : 'none');
     });
 
     document.getElementById('base-mapbox').addEventListener('change', (e) => {
@@ -617,18 +646,28 @@
       }
     }
 
-    function rellenarOpcionesRutaDeCarpeta(indiceCarpeta, cargarPrimera = false) {
-      const grupo = gruposRutasCargados[indiceCarpeta];
+    function resetearSelectorRuta(texto = '-- Elige una ruta GPX --') {
       selectorRuta.innerHTML = '';
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = texto;
+      selectorRuta.appendChild(opt);
+      selectorRuta.selectedIndex = 0;
+    }
 
-      if (!grupo || !grupo.rutas || grupo.rutas.length === 0) {
-        const opt = document.createElement('option');
-        opt.value = '';
-        opt.textContent = 'Sin rutas .gpx en esta carpeta';
-        selectorRuta.appendChild(opt);
-        return null;
+    function rellenarOpcionesRutaDeCarpeta(indiceCarpeta) {
+      const grupo = gruposRutasCargados[indiceCarpeta];
+      if (!grupo) {
+        resetearSelectorRuta('-- Elige una ruta GPX --');
+        return;
       }
 
+      if (!grupo.rutas || grupo.rutas.length === 0) {
+        resetearSelectorRuta('-- Sin rutas .gpx en esta actividad --');
+        return;
+      }
+
+      resetearSelectorRuta('-- Elige una ruta GPX --');
       grupo.rutas.forEach(r => {
         const opt = document.createElement('option');
         opt.value = r.archivo;
@@ -637,40 +676,38 @@
       });
 
       selectorRuta.selectedIndex = 0;
-      const primera = grupo.rutas[0].archivo;
-      if (cargarPrimera && primera) {
-        cargarRutaDelRepo(primera);
-      }
-      return primera;
     }
 
     function rellenarSelectorRutasPorCarpetas(grupos) {
-      gruposRutasCargados = grupos.filter(g => g.rutas && g.rutas.length > 0);
+      gruposRutasCargados = grupos;
       selectorCarpeta.innerHTML = '';
 
-      if (gruposRutasCargados.length === 0) {
-        const opt = document.createElement('option');
-        opt.value = '';
-        opt.textContent = 'Sin carpetas con .gpx';
-        selectorCarpeta.appendChild(opt);
-        return rellenarOpcionesRutaDeCarpeta(-1, false);
-      }
+      const optVacio = document.createElement('option');
+      optVacio.value = '';
+      optVacio.textContent = '-- Elige una actividad --';
+      selectorCarpeta.appendChild(optVacio);
 
       gruposRutasCargados.forEach((g, idx) => {
         const opt = document.createElement('option');
         opt.value = String(idx);
-        opt.textContent = `${g.etiqueta} (${g.rutas.length})`;
+        const total = g.rutas ? g.rutas.length : 0;
+        opt.textContent = `${g.etiqueta} (${total})`;
         selectorCarpeta.appendChild(opt);
       });
 
       selectorCarpeta.selectedIndex = 0;
-      return rellenarOpcionesRutaDeCarpeta(0, false);
+      resetearSelectorRuta('-- Elige una ruta GPX --');
     }
 
     function alCambiarCarpeta() {
-      const idx = Number(selectorCarpeta.value);
+      const valor = selectorCarpeta.value;
+      if (valor === '') {
+        resetearSelectorRuta('-- Elige una ruta GPX --');
+        return;
+      }
+      const idx = Number(valor);
       if (Number.isNaN(idx)) return;
-      rellenarOpcionesRutaDeCarpeta(idx, true);
+      rellenarOpcionesRutaDeCarpeta(idx);
     }
 
     selectorCarpeta.addEventListener('change', alCambiarCarpeta);
@@ -764,10 +801,7 @@
           rutas: await obtenerRutasDeCarpeta(cfg.carpeta)
         }))
       );
-      const primeraRuta = rellenarSelectorRutasPorCarpetas(grupos);
-      if (primeraRuta) {
-        cargarRutaDelRepo(primeraRuta);
-      }
+      rellenarSelectorRutasPorCarpetas(grupos);
     });
   </script>
 </body>
