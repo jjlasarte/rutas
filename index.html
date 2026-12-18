@@ -99,7 +99,6 @@
 
     hr { border: 0; border-top: 1px solid #e0e0e0; margin: 2px 0; }
     .aviso { font-size: 11px; color: #555; line-height: 1.35; }
-    .estado-radar { font-size: 11px; color: #444; min-height: 14px; }
   </style>
 </head>
 <body>
@@ -143,8 +142,6 @@
       <label><input type="checkbox" id="capa-senderismo" /> Senderos (Waymarked Trails)</label>
       <label><input type="checkbox" id="capa-ciclismo" /> Ciclismo (Waymarked Trails)</label>
       <label><input type="checkbox" id="capa-esqui" /> Pistas / Esquí (OpenSnowMap)</label>
-      <label><input type="checkbox" id="capa-rainviewer" /> Radar lluvia/nieve (RainViewer)</label>
-      <div id="estado-rainviewer" class="estado-radar"></div>
     </div>
 
     <!-- Mapa base para Mapbox -->
@@ -233,8 +230,6 @@
     const panelControles = document.getElementById('panel');
     const btnToggleRuta = document.getElementById('btn-toggle-ruta');
     const selectorRelieve = document.getElementById('selector-relieve');
-    const checkRainViewer = document.getElementById('capa-rainviewer');
-    const estadoRainViewer = document.getElementById('estado-rainviewer');
 
     btnTogglePanel.addEventListener('click', () => {
       const estaOculto = panelControles.classList.toggle('oculto');
@@ -398,70 +393,6 @@
     }
 
     selectorRelieve.addEventListener('change', aplicarEstiloRelieve);
-
-    // --- RADAR RAINVIEWER (OPCIONAL) ---
-    function quitarCapaRainViewer() {
-      if (!mlMap || !mapLibreListo) return;
-      if (mlMap.getLayer('capa-rainviewer')) mlMap.removeLayer('capa-rainviewer');
-      if (mlMap.getSource('rainviewerSource')) mlMap.removeSource('rainviewerSource');
-    }
-
-    async function activarRainViewer() {
-      if (!mlMap || !mapLibreListo) return;
-      estadoRainViewer.textContent = 'Cargando radar RainViewer...';
-
-      try {
-        const resp = await fetch('https://api.rainviewer.com/public/weather-maps.json');
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const data = await resp.json();
-
-        const frames = data?.radar?.past || [];
-        const ultimo = frames[frames.length - 1];
-        const host = data?.host;
-
-        if (!host || !ultimo?.path) {
-          throw new Error('Sin fotogramas disponibles');
-        }
-
-        const tileUrl = `${host}${ultimo.path}/512/{z}/{x}/{y}/2/1_1.png`;
-
-        quitarCapaRainViewer();
-        mlMap.addSource('rainviewerSource', {
-          type: 'raster',
-          tiles: [tileUrl],
-          tileSize: 512,
-          maxzoom: 12,
-          attribution: '© RainViewer'
-        });
-
-        const antesDeRuta = mlMap.getLayer('linea-ruta') ? 'linea-ruta' : undefined;
-        mlMap.addLayer({
-          id: 'capa-rainviewer',
-          type: 'raster',
-          source: 'rainviewerSource',
-          paint: { 'raster-opacity': 0.45 }
-        }, antesDeRuta);
-
-        const hora = new Date(ultimo.time * 1000).toLocaleTimeString('es-ES', {
-          hour: '2-digit',
-          minute: '2-digit'
-        });
-        estadoRainViewer.textContent = `Radar activo (${hora})`;
-      } catch (err) {
-        console.warn('No se pudo cargar RainViewer:', err);
-        checkRainViewer.checked = false;
-        estadoRainViewer.textContent = 'Radar no disponible ahora';
-      }
-    }
-
-    checkRainViewer.addEventListener('change', (e) => {
-      if (e.target.checked) {
-        activarRainViewer();
-      } else {
-        quitarCapaRainViewer();
-        estadoRainViewer.textContent = '';
-      }
-    });
 
     // --- 2) MAPBOX ---
     let mbMap = null;
