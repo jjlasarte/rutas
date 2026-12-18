@@ -84,7 +84,7 @@
     Ocultar panel
   </button>
 
-  <div id="etiqueta-titulo">&copy;Rutas HuevoGamba</div>
+  <div id="etiqueta-titulo">&copy; Rutas 3D · Pirineo y Caminos</div>
 
   <div id="panel">
     <div class="fila">
@@ -124,7 +124,7 @@
     </div>
 
     <div class="fila">
-      <label for="selector-ruta"><strong>Rutas en la web:</strong></label>
+      <label for="selector-ruta"><strong>Rutas por carpeta:</strong></label>
       <select id="selector-ruta"></select>
       <button type="button" id="btn-descargar-gpx" style="margin-top: 4px; padding: 6px 8px; cursor: pointer;">
         Descargar GPX seleccionado
@@ -163,16 +163,24 @@
     // 1B. CLAVE API DE THUNDERFOREST (PON TU CLAVE AQUÍ)
     const THUNDERFOREST_API_KEY = 'PEGA_AQUI_TU_CLAVE_THUNDERFOREST';
 
-    // 2. CONFIGURACIÓN DE GITHUB PARA LISTAR RUTAS AUTOMÁTICAMENTE
+    // 2. CONFIGURACIÓN DE GITHUB Y CARPETAS DE RUTAS
     const GITHUB_OWNER = 'jjlasarte';
-    const GITHUB_REPO = 'rutas3d';
-    const GITHUB_RUTA_CARPETA = ''; // Vacío si los .gpx están en la raíz, o ej. 'gpx' si están en una subcarpeta
+    const GITHUB_REPO = 'rutas';
 
-    // Respaldo por si se supera el límite de la API pública de GitHub
-    const rutasRespaldo = [
-      { nombre: 'Tobazo - Tuca Blanca', archivo: 'Tobazo-TucaBlanca.gpx' },
-      { nombre: 'Toro - Villamayor', archivo: 'Toro-Villamayor.gpx' }
+    const CARPETAS_RUTAS = [
+      { carpeta: 'senderismo', etiqueta: 'Senderismo' },
+      { carpeta: 'esqui', etiqueta: 'Esquí de montaña' },
+      { carpeta: 'btt', etiqueta: 'BTT' },
+      { carpeta: 'ciclismo', etiqueta: 'Ciclismo carretera' }
     ];
+
+    // Respaldo por carpeta si se supera el límite de la API pública de GitHub
+    const respaldoPorCarpeta = {
+      senderismo: [],
+      esqui: [],
+      btt: [],
+      ciclismo: []
+    };
 
     let motorActual = 'maplibre';
     let ultimoGpxTexto = null;
@@ -542,7 +550,7 @@
       }
     });
 
-    // --- CARGA AUTOMÁTICA DE RUTAS DESDE GITHUB ---
+    // --- CARGA AUTOMÁTICA DE RUTAS POR CARPETA DESDE GITHUB ---
     const selectorRuta = document.getElementById('selector-ruta');
     const btnDescargarGpx = document.getElementById('btn-descargar-gpx');
 
@@ -554,43 +562,63 @@
         .trim();
     }
 
-    function rellenarSelectorRutas(lista) {
-      selectorRuta.innerHTML = '';
-      lista.forEach(r => {
-        const opt = document.createElement('option');
-        opt.value = r.archivo;
-        opt.textContent = r.nombre;
-        selectorRuta.appendChild(opt);
-      });
-    }
-
-    async function obtenerRutasDesdeGitHub() {
-      const subcarpeta = GITHUB_RUTA_CARPETA ? `/${GITHUB_RUTA_CARPETA.replace(/^\/|\/$/g, '')}` : '';
-      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents${subcarpeta}`;
+    async function obtenerRutasDeCarpeta(carpeta) {
+      const limpia = carpeta.replace(/^\/|\/$/g, '');
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${encodeURIComponent(limpia)}`;
 
       try {
         const resp = await fetch(apiUrl);
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const elementos = await resp.json();
 
-        if (!Array.isArray(elementos)) return rutasRespaldo;
+        if (!Array.isArray(elementos)) return respaldoPorCarpeta[limpia] || [];
 
-        const gpxEncontrados = elementos
+        return elementos
           .filter(item => item.type === 'file' && /\.gpx$/i.test(item.name))
           .map(item => ({
             nombre: formatearNombreRuta(item.name),
-            archivo: item.download_url || item.name
+            archivo: item.download_url || `${limpia}/${item.name}`
           }))
           .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-
-        return gpxEncontrados.length > 0 ? gpxEncontrados : rutasRespaldo;
       } catch (err) {
-        console.warn('No se pudo listar automáticamente desde GitHub, usando respaldo:', err);
-        return rutasRespaldo;
+        console.warn(`No se pudo listar ${limpia} desde GitHub, usando respaldo:`, err);
+        return respaldoPorCarpeta[limpia] || [];
       }
     }
 
+    function rellenarSelectorRutasPorCarpetas(grupos) {
+      selectorRuta.innerHTML = '';
+      let primeraRuta = null;
+
+      grupos.forEach(({ etiqueta, rutas }) => {
+        if (!rutas || rutas.length === 0) return;
+
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = etiqueta;
+
+        rutas.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.archivo;
+          opt.textContent = r.nombre;
+          optgroup.appendChild(opt);
+          if (!primeraRuta) primeraRuta = r.archivo;
+        });
+
+        selectorRuta.appendChild(optgroup);
+      });
+
+      if (selectorRuta.options.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Sin rutas .gpx en las carpetas';
+        selectorRuta.appendChild(opt);
+      }
+
+      return primeraRuta;
+    }
+
     async function cargarRutaDelRepo(archivo) {
+      if (!archivo) return;
       try {
         const resp = await fetch(archivo);
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -671,10 +699,15 @@
 
     mlMap.on('load', async () => {
       mapLibreListo = true;
-      const rutasDisponibles = await obtenerRutasDesdeGitHub();
-      rellenarSelectorRutas(rutasDisponibles);
-      if (rutasDisponibles.length > 0) {
-        cargarRutaDelRepo(rutasDisponibles[0].archivo);
+      const grupos = await Promise.all(
+        CARPETAS_RUTAS.map(async (cfg) => ({
+          etiqueta: cfg.etiqueta,
+          rutas: await obtenerRutasDeCarpeta(cfg.carpeta)
+        }))
+      );
+      const primeraRuta = rellenarSelectorRutasPorCarpetas(grupos);
+      if (primeraRuta) {
+        cargarRutaDelRepo(primeraRuta);
       }
     });
   </script>
