@@ -124,8 +124,12 @@
     </div>
 
     <div class="fila">
-      <label for="selector-ruta"><strong>Rutas por carpeta:</strong></label>
+      <label for="selector-carpeta"><strong>Carpeta:</strong></label>
+      <select id="selector-carpeta"></select>
+
+      <label for="selector-ruta" style="margin-top: 4px;"><strong>Ruta GPX:</strong></label>
       <select id="selector-ruta"></select>
+
       <button type="button" id="btn-descargar-gpx" style="margin-top: 4px; padding: 6px 8px; cursor: pointer;">
         Descargar GPX seleccionado
       </button>
@@ -187,6 +191,7 @@
     let mapLibreListo = false;
     let mapBoxListo = false;
     let rutaVisible = true;
+    let gruposRutasCargados = [];
 
     const btnTogglePanel = document.getElementById('btn-toggle-panel');
     const panelControles = document.getElementById('panel');
@@ -551,6 +556,7 @@
     });
 
     // --- CARGA AUTOMÁTICA DE RUTAS POR CARPETA DESDE GITHUB ---
+    const selectorCarpeta = document.getElementById('selector-carpeta');
     const selectorRuta = document.getElementById('selector-ruta');
     const btnDescargarGpx = document.getElementById('btn-descargar-gpx');
 
@@ -586,36 +592,57 @@
       }
     }
 
-    function rellenarSelectorRutasPorCarpetas(grupos) {
+    function rellenarOpcionesRutaDeCarpeta(indiceCarpeta, cargarPrimera = false) {
+      const grupo = gruposRutasCargados[indiceCarpeta];
       selectorRuta.innerHTML = '';
-      let primeraRuta = null;
 
-      grupos.forEach(({ etiqueta, rutas }) => {
-        if (!rutas || rutas.length === 0) return;
-
-        const optgroup = document.createElement('optgroup');
-        optgroup.label = etiqueta;
-
-        rutas.forEach(r => {
-          const opt = document.createElement('option');
-          opt.value = r.archivo;
-          opt.textContent = r.nombre;
-          optgroup.appendChild(opt);
-          if (!primeraRuta) primeraRuta = r.archivo;
-        });
-
-        selectorRuta.appendChild(optgroup);
-      });
-
-      if (selectorRuta.options.length === 0) {
+      if (!grupo || !grupo.rutas || grupo.rutas.length === 0) {
         const opt = document.createElement('option');
         opt.value = '';
-        opt.textContent = 'Sin rutas .gpx en las carpetas';
+        opt.textContent = 'Sin rutas .gpx en esta carpeta';
         selectorRuta.appendChild(opt);
+        return null;
       }
 
-      return primeraRuta;
+      grupo.rutas.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.archivo;
+        opt.textContent = r.nombre;
+        selectorRuta.appendChild(opt);
+      });
+
+      const primera = grupo.rutas[0].archivo;
+      if (cargarPrimera && primera) {
+        cargarRutaDelRepo(primera);
+      }
+      return primera;
     }
+
+    function rellenarSelectorRutasPorCarpetas(grupos) {
+      gruposRutasCargados = grupos.filter(g => g.rutas && g.rutas.length > 0);
+      selectorCarpeta.innerHTML = '';
+
+      if (gruposRutasCargados.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Sin carpetas con .gpx';
+        selectorCarpeta.appendChild(opt);
+        return rellenarOpcionesRutaDeCarpeta(-1, false);
+      }
+
+      gruposRutasCargados.forEach((g, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `${g.etiqueta} (${g.rutas.length})`;
+        selectorCarpeta.appendChild(opt);
+      });
+
+      return rellenarOpcionesRutaDeCarpeta(0, false);
+    }
+
+    selectorCarpeta.addEventListener('change', (e) => {
+      rellenarOpcionesRutaDeCarpeta(Number(e.target.value), true);
+    });
 
     async function cargarRutaDelRepo(archivo) {
       if (!archivo) return;
