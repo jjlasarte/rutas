@@ -85,6 +85,12 @@
       flex-shrink: 0;
     }
 
+    #grupo-subcarpeta {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     select, input[type="file"], input[type="range"], button {
       font-size: 13px;
       padding: 6px 8px;
@@ -162,10 +168,12 @@
         <option value="">-- Elige una actividad --</option>
       </select>
 
-      <label for="selector-subcarpeta" style="margin-top: 4px;"><strong>Subcarpeta / zona:</strong></label>
-      <select id="selector-subcarpeta" disabled>
-        <option value="">-- Elige una subcarpeta --</option>
-      </select>
+      <div id="grupo-subcarpeta">
+        <label for="selector-subcarpeta" style="margin-top: 4px;"><strong>Subcarpeta / zona:</strong></label>
+        <select id="selector-subcarpeta" disabled>
+          <option value="">-- Elige una subcarpeta --</option>
+        </select>
+      </div>
 
       <label for="selector-ruta" style="margin-top: 4px;"><strong>Ruta GPX:</strong></label>
       <select id="selector-ruta" disabled>
@@ -257,6 +265,7 @@
     const panelControles = document.getElementById('panel');
     const btnToggleRuta = document.getElementById('btn-toggle-ruta');
     const selectorRelieve = document.getElementById('selector-relieve');
+    const grupoSubcarpeta = document.getElementById('grupo-subcarpeta');
 
     btnTogglePanel.addEventListener('click', () => {
       const estaOculto = panelControles.classList.toggle('oculto');
@@ -665,7 +674,7 @@
       }
     });
 
-    // --- CARGA JERÁRQUICA (ACTIVIDAD -> SUBCARPETA -> RUTA GPX) ---
+    // --- CARGA JERÁRQUICA (ACTIVIDAD -> [SUBCARPETA] -> RUTA GPX) ---
     const selectorCarpeta = document.getElementById('selector-carpeta');
     const selectorSubcarpeta = document.getElementById('selector-subcarpeta');
     const selectorRuta = document.getElementById('selector-ruta');
@@ -715,7 +724,7 @@
       });
     }
 
-    function resetearSelectorSubcarpeta(texto = '-- Elige una subcarpeta --', deshabilitar = true) {
+    function resetearSelectorSubcarpeta(texto = '-- Elige una subcarpeta --', deshabilitar = true, ocultar = true) {
       selectorSubcarpeta.innerHTML = '';
       const opt = document.createElement('option');
       opt.value = '';
@@ -723,6 +732,8 @@
       selectorSubcarpeta.appendChild(opt);
       selectorSubcarpeta.selectedIndex = 0;
       selectorSubcarpeta.disabled = deshabilitar;
+      delete selectorSubcarpeta.dataset.carpeta;
+      grupoSubcarpeta.style.display = ocultar ? 'none' : 'flex';
     }
 
     function resetearSelectorRuta(texto = '-- Elige una ruta GPX --', deshabilitar = true) {
@@ -755,7 +766,7 @@
       });
 
       selectorCarpeta.selectedIndex = 0;
-      resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true);
+      resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true, true);
       resetearSelectorRuta('-- Elige una ruta GPX --', true);
     }
 
@@ -770,12 +781,12 @@
     }
 
     async function cargarSubcarpetasDeActividad(indiceCarpeta) {
-      resetearSelectorSubcarpeta('Cargando subcarpetas...', true);
-      resetearSelectorRuta('-- Elige una ruta GPX --', true);
+      resetearSelectorSubcarpeta('Cargando subcarpetas...', true, true);
+      resetearSelectorRuta('Cargando rutas...', true);
 
       const cfg = actividadesCfg[indiceCarpeta];
       if (!cfg) {
-        resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true);
+        resetearSelectorRuta('-- Elige una ruta GPX --', true);
         return;
       }
 
@@ -783,14 +794,9 @@
       if (!elementos) {
         const respaldo = respaldoPorCarpeta[cfg.carpeta] || [];
         if (respaldo.length > 0) {
-          resetearSelectorSubcarpeta('(Respaldo)', false);
-          const optRaiz = document.createElement('option');
-          optRaiz.value = '__RESPALDO__';
-          optRaiz.textContent = `Rutas (${respaldo.length})`;
-          selectorSubcarpeta.appendChild(optRaiz);
-          selectorSubcarpeta.dataset.carpeta = cfg.carpeta;
+          rellenarSelectorRuta(respaldo);
         } else {
-          resetearSelectorSubcarpeta('-- Error al cargar --', true);
+          resetearSelectorRuta('-- Error al cargar rutas --', true);
         }
         return;
       }
@@ -801,6 +807,14 @@
         elementos.filter(item => item.type === 'dir').map(item => item.name)
       );
 
+      // Si no hay subcarpetas, saltar directo a Ruta GPX sin mostrar "Carpeta principal"
+      if (dirs.length === 0) {
+        resetearSelectorSubcarpeta('-- Sin subcarpetas --', true, true);
+        rellenarSelectorRuta(rutasRaiz);
+        return;
+      }
+
+      // Si hay subcarpetas, mostrar el selector en cascada
       selectorSubcarpeta.innerHTML = '';
       const optVacio = document.createElement('option');
       optVacio.value = '';
@@ -821,13 +835,10 @@
         selectorSubcarpeta.appendChild(opt);
       });
 
-      if (selectorSubcarpeta.options.length <= 1) {
-        resetearSelectorSubcarpeta('-- Sin subcarpetas ni GPX --', true);
-        return;
-      }
-
       selectorSubcarpeta.disabled = false;
       selectorSubcarpeta.selectedIndex = 0;
+      grupoSubcarpeta.style.display = 'flex';
+      resetearSelectorRuta('-- Elige una ruta GPX --', true);
     }
 
     async function cargarRutasDeSubcarpeta(rutaSubcarpeta) {
@@ -835,13 +846,6 @@
 
       if (!rutaSubcarpeta) {
         resetearSelectorRuta('-- Elige una ruta GPX --', true);
-        return;
-      }
-
-      if (rutaSubcarpeta === '__RESPALDO__') {
-        const carpeta = selectorSubcarpeta.dataset.carpeta || '';
-        const rutas = respaldoPorCarpeta[carpeta] || [];
-        rellenarSelectorRuta(rutas);
         return;
       }
 
@@ -881,7 +885,7 @@
     selectorCarpeta.addEventListener('change', (e) => {
       const val = e.target.value;
       if (val === '') {
-        resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true);
+        resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true, true);
         resetearSelectorRuta('-- Elige una ruta GPX --', true);
         return;
       }
