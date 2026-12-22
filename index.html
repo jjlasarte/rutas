@@ -118,13 +118,8 @@
       text-align: center;
     }
 
-    .btn-archivo:hover {
-      background: #e5e7eb;
-    }
-
-    .input-archivo-oculto {
-      display: none;
-    }
+    .btn-archivo:hover { background: #e5e7eb; }
+    .input-archivo-oculto { display: none; }
 
     .nombre-archivo-cargado {
       font-size: 11px;
@@ -132,6 +127,68 @@
       line-height: 1.3;
       overflow-wrap: anywhere;
       word-break: break-word;
+    }
+
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .fila-botones-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .lista-rutas {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .item-ruta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      background: #fafafa;
+      font-size: 12px;
+    }
+
+    .swatch-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.25);
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nombre-ruta-item {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-mini {
+      width: auto;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      background: #fff;
+      border: 1px solid #ccc;
     }
 
     hr { border: 0; border-top: 1px solid #e0e0e0; margin: 2px 0; }
@@ -208,12 +265,26 @@
         <option value="">-- Elige una ruta GPX --</option>
       </select>
 
-      <button type="button" id="btn-descargar-gpx" style="margin-top: 4px; cursor: pointer;">
+      <label class="check-inline" style="margin-top: 2px;">
+        <input type="checkbox" id="check-acumular-rutas" checked />
+        Acumular varias rutas en el mapa
+      </label>
+
+      <button type="button" id="btn-descargar-gpx" style="margin-top: 2px; cursor: pointer;">
         Descargar GPX seleccionado
       </button>
       <button type="button" id="btn-toggle-ruta" aria-pressed="false" style="cursor: pointer;">
-        Ocultar ruta
+        Ocultar rutas
       </button>
+    </div>
+
+    <div class="fila">
+      <strong>Rutas cargadas (<span id="contador-rutas">0</span>):</strong>
+      <div class="fila-botones-2">
+        <button type="button" id="btn-centrar-todas" class="btn-mini">Centrar todas</button>
+        <button type="button" id="btn-limpiar-rutas" class="btn-mini">Limpiar todas</button>
+      </div>
+      <div id="lista-rutas" class="lista-rutas"></div>
     </div>
 
     <hr />
@@ -221,7 +292,7 @@
     <div class="fila">
       <span class="aviso" style="font-weight: 600; color: #111;">Abrir GPX desde tu equipo:</span>
       <label for="archivo-local" class="btn-archivo" id="etiqueta-archivo-local">
-        Seleccionar archivo GPX
+        Seleccionar archivo(s) GPX
       </label>
       <div class="nombre-archivo-cargado" id="nombre-archivo-local" aria-live="polite"></div>
       <input
@@ -229,6 +300,7 @@
         id="archivo-local"
         class="input-archivo-oculto"
         accept=".gpx,application/gpx+xml,application/xml,text/xml,*/*"
+        multiple
       />
     </div>
 
@@ -266,7 +338,6 @@
       { carpeta: 'ciclismo', etiqueta: 'Ciclismo carretera' }
     ];
 
-    // Orden personalizado de subcarpetas (si una carpeta no está aquí, se ordena alfabéticamente)
     const ORDEN_SUBCARPETAS_POR_CARPETA = {
       jorgegdihinx: [
         'Hecho-Anso',
@@ -290,13 +361,26 @@
       ciclismo: []
     };
 
+    const PALETA_TRACKS = [
+      '#ff2a3c', // rojo
+      '#1d4ed8', // azul
+      '#15803d', // verde
+      '#ea580c', // naranja
+      '#7e22ce', // morado
+      '#0891b2', // cian
+      '#db2777', // fucsia
+      '#4d7c0f'  // oliva
+    ];
+
     let motorActual = 'maplibre';
-    let ultimoGpxTexto = null;
     let mapLibreListo = false;
     let mapBoxListo = false;
     let pendienteCentrarMapbox = false;
-    let rutaVisible = true;
+    let grupoRutasVisible = true;
     let actividadesCfg = [];
+    let rutasCargadas = [];
+    let contadorColor = 0;
+    let ultimaRutaId = null;
     const cacheContenidoGithub = new Map();
 
     const btnTogglePanel = document.getElementById('btn-toggle-panel');
@@ -305,6 +389,9 @@
     const selectorRelieve = document.getElementById('selector-relieve');
     const grupoSubcarpeta = document.getElementById('grupo-subcarpeta');
     const nombreArchivoLocal = document.getElementById('nombre-archivo-local');
+    const checkAcumular = document.getElementById('check-acumular-rutas');
+    const listaRutasEl = document.getElementById('lista-rutas');
+    const contadorRutasEl = document.getElementById('contador-rutas');
 
     btnTogglePanel.addEventListener('click', () => {
       const estaOculto = panelControles.classList.toggle('oculto');
@@ -312,23 +399,30 @@
       btnTogglePanel.setAttribute('aria-expanded', String(!estaOculto));
     });
 
-    function aplicarVisibilidadRuta() {
-      const vis = rutaVisible ? 'visible' : 'none';
-      btnToggleRuta.textContent = rutaVisible ? 'Ocultar ruta' : 'Mostrar ruta';
-      btnToggleRuta.setAttribute('aria-pressed', String(!rutaVisible));
+    function siguienteColor() {
+      const color = PALETA_TRACKS[contadorColor % PALETA_TRACKS.length];
+      contadorColor += 1;
+      return color;
+    }
 
-      if (mlMap && mapLibreListo && mlMap.getLayer('linea-ruta')) {
-        mlMap.setLayoutProperty('linea-ruta', 'visibility', vis);
-      }
+    function aplicarVisibilidadRutas() {
+      btnToggleRuta.textContent = grupoRutasVisible ? 'Ocultar rutas' : 'Mostrar rutas';
+      btnToggleRuta.setAttribute('aria-pressed', String(!grupoRutasVisible));
 
-      if (mbMap && mapBoxListo && mbMap.getLayer('linea-ruta-mb')) {
-        mbMap.setLayoutProperty('linea-ruta-mb', 'visibility', vis);
-      }
+      rutasCargadas.forEach(ruta => {
+        const vis = (grupoRutasVisible && ruta.visible) ? 'visible' : 'none';
+        if (mlMap && mapLibreListo && mlMap.getLayer(ruta.mlLayerId)) {
+          mlMap.setLayoutProperty(ruta.mlLayerId, 'visibility', vis);
+        }
+        if (mbMap && mapBoxListo && mbMap.getLayer(ruta.mbLayerId)) {
+          mbMap.setLayoutProperty(ruta.mbLayerId, 'visibility', vis);
+        }
+      });
     }
 
     btnToggleRuta.addEventListener('click', () => {
-      rutaVisible = !rutaVisible;
-      aplicarVisibilidadRuta();
+      grupoRutasVisible = !grupoRutasVisible;
+      aplicarVisibilidadRutas();
     });
 
     const sliderRelieve = document.getElementById('exageracion-relieve');
@@ -356,65 +450,15 @@
       style: {
         version: 8,
         sources: {
-          osm: {
-            type: 'raster',
-            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-            tileSize: 256,
-            attribution: '© OpenStreetMap contributors'
-          },
-          topo: {
-            type: 'raster',
-            tiles: ['https://a.tile.opentopomap.org/{z}/{x}/{y}.png'],
-            tileSize: 256,
-            attribution: '© OpenStreetMap, SRTM | OpenTopoMap'
-          },
-          ignMtn: {
-            type: 'raster',
-            tiles: [
-              'https://www.ign.es/wmts/mapa-raster?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=MTN&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'
-            ],
-            tileSize: 256,
-            attribution: '© IGN España - MTN'
-          },
-          tfOutdoors: {
-            type: 'raster',
-            tiles: [urlThunderforestOutdoors],
-            tileSize: 256,
-            attribution: '© Thunderforest, © OpenStreetMap contributors'
-          },
-          ignPnoa: {
-            type: 'raster',
-            tiles: [
-              'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'
-            ],
-            tileSize: 256,
-            attribution: '© IGN España - PNOA'
-          },
-          wmHiking: {
-            type: 'raster',
-            tiles: ['https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png'],
-            tileSize: 256,
-            attribution: '© Waymarked Trails, OpenStreetMap'
-          },
-          wmCycling: {
-            type: 'raster',
-            tiles: ['https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png'],
-            tileSize: 256,
-            attribution: '© Waymarked Trails, OpenStreetMap'
-          },
-          openSnowMap: {
-            type: 'raster',
-            tiles: ['https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png'],
-            tileSize: 256,
-            attribution: '© OpenSnowMap, OpenStreetMap'
-          },
-          terrainSource: {
-            type: 'raster-dem',
-            tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
-            encoding: 'terrarium',
-            tileSize: 256,
-            maxzoom: 15
-          }
+          osm: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, attribution: '© OpenStreetMap contributors' },
+          topo: { type: 'raster', tiles: ['https://a.tile.opentopomap.org/{z}/{x}/{y}.png'], tileSize: 256, attribution: '© OpenStreetMap, SRTM | OpenTopoMap' },
+          ignMtn: { type: 'raster', tiles: ['https://www.ign.es/wmts/mapa-raster?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=MTN&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'], tileSize: 256, attribution: '© IGN España - MTN' },
+          tfOutdoors: { type: 'raster', tiles: [urlThunderforestOutdoors], tileSize: 256, attribution: '© Thunderforest, © OpenStreetMap contributors' },
+          ignPnoa: { type: 'raster', tiles: ['https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'], tileSize: 256, attribution: '© IGN España - PNOA' },
+          wmHiking: { type: 'raster', tiles: ['https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png'], tileSize: 256, attribution: '© Waymarked Trails, OpenStreetMap' },
+          wmCycling: { type: 'raster', tiles: ['https://tile.waymarkedtrails.org/cycling/{z}/{x}/{y}.png'], tileSize: 256, attribution: '© Waymarked Trails, OpenStreetMap' },
+          openSnowMap: { type: 'raster', tiles: ['https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png'], tileSize: 256, attribution: '© OpenSnowMap, OpenStreetMap' },
+          terrainSource: { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 15 }
         },
         layers: [
           { id: 'capa-osm', type: 'raster', source: 'osm', layout: { visibility: 'none' } },
@@ -427,12 +471,7 @@
             type: 'hillshade',
             source: 'terrainSource',
             layout: { visibility: 'none' },
-            paint: {
-              'hillshade-exaggeration': 0.55,
-              'hillshade-shadow-color': '#334155',
-              'hillshade-highlight-color': '#ffffff',
-              'hillshade-accent-color': '#64748b'
-            }
+            paint: { 'hillshade-exaggeration': 0.55, 'hillshade-shadow-color': '#334155', 'hillshade-highlight-color': '#ffffff', 'hillshade-accent-color': '#64748b' }
           },
           { id: 'capa-wm-hiking', type: 'raster', source: 'wmHiking', layout: { visibility: 'none' } },
           { id: 'capa-wm-cycling', type: 'raster', source: 'wmCycling', layout: { visibility: 'none' } },
@@ -446,14 +485,11 @@
     function aplicarEstiloRelieve() {
       if (!mlMap || !mapLibreListo || !mlMap.getLayer('capa-hillshade')) return;
       const modo = selectorRelieve.value;
-
       if (modo === 'off') {
         mlMap.setLayoutProperty('capa-hillshade', 'visibility', 'none');
         return;
       }
-
       mlMap.setLayoutProperty('capa-hillshade', 'visibility', 'visible');
-
       if (modo === 'umbrias') {
         mlMap.setPaintProperty('capa-hillshade', 'hillshade-exaggeration', 0.95);
         mlMap.setPaintProperty('capa-hillshade', 'hillshade-shadow-color', '#0f172a');
@@ -505,22 +541,21 @@
       }
       mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: obtenerExageracionActual() });
       mapBoxListo = true;
-      if (ultimoGpxTexto) {
+      sincronizarTodasEnMapbox();
+      if (rutasCargadas.length > 0) {
         const debeCentrar = pendienteCentrarMapbox || motorActual === 'mapbox';
         pendienteCentrarMapbox = false;
         mbMap.resize();
-        requestAnimationFrame(() => pintarEnMapbox(ultimoGpxTexto, debeCentrar));
+        if (debeCentrar) requestAnimationFrame(() => enfocarRutas(rutasCargadas.filter(r => r.visible)));
       }
     }
 
     function aplicarExageracionRelieve() {
       const factor = obtenerExageracionActual();
       textoRelieve.textContent = `${factor.toFixed(1)}x`;
-
       if (mlMap && mlMap.getSource('terrainSource')) {
         mlMap.setTerrain({ source: 'terrainSource', exaggeration: factor });
       }
-
       if (mbMap && mapBoxListo && mbMap.getSource('mapbox-dem')) {
         mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: factor });
       }
@@ -534,93 +569,211 @@
       return toGeoJSON.gpx(xml);
     }
 
-    function obtenerBounds(geojson, BoundsClass = maplibregl.LngLatBounds) {
+    function obtenerBoundsDeRutas(rutas, BoundsClass) {
       const bounds = new BoundsClass();
-      geojson.features.forEach(f => {
-        const geom = f.geometry;
-        if (!geom) return;
-        const puntos = geom.type === 'LineString'
-          ? geom.coordinates
-          : geom.type === 'MultiLineString'
-            ? geom.coordinates.flat()
-            : [];
-        puntos.forEach(c => bounds.extend([c[0], c[1]]));
+      rutas.forEach(ruta => {
+        if (!ruta.geojson || !ruta.geojson.features) return;
+        ruta.geojson.features.forEach(f => {
+          const geom = f.geometry;
+          if (!geom) return;
+          const puntos = geom.type === 'LineString'
+            ? geom.coordinates
+            : geom.type === 'MultiLineString'
+              ? geom.coordinates.flat()
+              : [];
+          puntos.forEach(c => bounds.extend([c[0], c[1]]));
+        });
       });
       return bounds;
     }
 
-    function pintarEnMapLibre(gpxText) {
-      if (!mapLibreListo) return;
-      const geojson = gpxToGeoJson(gpxText);
-
-      if (mlMap.getSource('mi-ruta')) {
-        mlMap.getSource('mi-ruta').setData(geojson);
-      } else {
-        mlMap.addSource('mi-ruta', { type: 'geojson', data: geojson });
-        mlMap.addLayer({
-          id: 'linea-ruta',
-          type: 'line',
-          source: 'mi-ruta',
-          layout: { visibility: rutaVisible ? 'visible' : 'none' },
-          paint: { 'line-color': '#ff2a3c', 'line-width': 4 }
-        });
-      }
-
-      const bounds = obtenerBounds(geojson, maplibregl.LngLatBounds);
-      if (!bounds.isEmpty()) {
-        mlMap.fitBounds(bounds, { padding: 60, pitch: 65, duration: 1000 });
-      }
-      aplicarVisibilidadRuta();
-    }
-
-    function pintarEnMapbox(gpxText, centrarCamara = true) {
-      if (!mbMap || !mapBoxListo) return;
-      const geojson = gpxToGeoJson(gpxText);
-
-      if (mbMap.getSource('mi-ruta-mb')) {
-        mbMap.getSource('mi-ruta-mb').setData(geojson);
-      } else {
-        mbMap.addSource('mi-ruta-mb', { type: 'geojson', data: geojson });
-      }
-
-      if (!mbMap.getLayer('linea-ruta-mb')) {
-        mbMap.addLayer({
-          id: 'linea-ruta-mb',
-          type: 'line',
-          source: 'mi-ruta-mb',
-          layout: { visibility: rutaVisible ? 'visible' : 'none' },
-          paint: { 'line-color': '#ff2a3c', 'line-width': 4 }
-        });
-      }
-
-      if (centrarCamara) {
-        const bounds = obtenerBounds(geojson, mapboxgl.LngLatBounds);
-        if (!bounds.isEmpty()) {
-          mbMap.fitBounds(bounds, {
-            padding: 60,
-            pitch: 65,
-            duration: 1000
-          });
-        }
-      }
-      aplicarVisibilidadRuta();
-    }
-
-    function mostrarRutaActiva(gpxText) {
-      ultimoGpxTexto = gpxText;
-      if (motorActual === 'maplibre') {
-        pintarEnMapLibre(gpxText);
+    function enfocarRutas(rutas) {
+      if (!rutas || rutas.length === 0) return;
+      if (motorActual === 'maplibre' && mapLibreListo) {
+        const bounds = obtenerBoundsDeRutas(rutas, maplibregl.LngLatBounds);
+        if (!bounds.isEmpty()) mlMap.fitBounds(bounds, { padding: 60, pitch: 65, duration: 900 });
       } else if (motorActual === 'mapbox' && mbMap && mapBoxListo) {
-        pintarEnMapbox(gpxText, true);
+        const bounds = obtenerBoundsDeRutas(rutas, mapboxgl.LngLatBounds);
+        if (!bounds.isEmpty()) mbMap.fitBounds(bounds, { padding: 60, pitch: 65, duration: 900 });
+      }
+    }
+
+    function quitarCapaRutaDeMapas(ruta) {
+      if (mlMap && mapLibreListo) {
+        if (mlMap.getLayer(ruta.mlLayerId)) mlMap.removeLayer(ruta.mlLayerId);
+        if (mlMap.getSource(ruta.mlSourceId)) mlMap.removeSource(ruta.mlSourceId);
+      }
+      if (mbMap && mapBoxListo) {
+        if (mbMap.getLayer(ruta.mbLayerId)) mbMap.removeLayer(ruta.mbLayerId);
+        if (mbMap.getSource(ruta.mbSourceId)) mbMap.removeSource(ruta.mbSourceId);
+      }
+    }
+
+    function pintarRutaEnMapLibre(ruta) {
+      if (!mapLibreListo) return;
+      const vis = (grupoRutasVisible && ruta.visible) ? 'visible' : 'none';
+      if (mlMap.getSource(ruta.mlSourceId)) {
+        mlMap.getSource(ruta.mlSourceId).setData(ruta.geojson);
+        if (mlMap.getLayer(ruta.mlLayerId)) {
+          mlMap.setPaintProperty(ruta.mlLayerId, 'line-color', ruta.color);
+          mlMap.setLayoutProperty(ruta.mlLayerId, 'visibility', vis);
+        }
+      } else {
+        mlMap.addSource(ruta.mlSourceId, { type: 'geojson', data: ruta.geojson });
+        mlMap.addLayer({
+          id: ruta.mlLayerId,
+          type: 'line',
+          source: ruta.mlSourceId,
+          layout: { visibility: vis },
+          paint: { 'line-color': ruta.color, 'line-width': 4 }
+        });
+      }
+    }
+
+    function pintarRutaEnMapbox(ruta) {
+      if (!mbMap || !mapBoxListo) return;
+      const vis = (grupoRutasVisible && ruta.visible) ? 'visible' : 'none';
+      if (mbMap.getSource(ruta.mbSourceId)) {
+        mbMap.getSource(ruta.mbSourceId).setData(ruta.geojson);
+        if (mbMap.getLayer(ruta.mbLayerId)) {
+          mbMap.setPaintProperty(ruta.mbLayerId, 'line-color', ruta.color);
+          mbMap.setLayoutProperty(ruta.mbLayerId, 'visibility', vis);
+        }
+      } else {
+        mbMap.addSource(ruta.mbSourceId, { type: 'geojson', data: ruta.geojson });
+        mbMap.addLayer({
+          id: ruta.mbLayerId,
+          type: 'line',
+          source: ruta.mbSourceId,
+          layout: { visibility: vis },
+          paint: { 'line-color': ruta.color, 'line-width': 4 }
+        });
+      }
+    }
+
+    function sincronizarTodasEnMapLibre() {
+      rutasCargadas.forEach(pintarRutaEnMapLibre);
+    }
+
+    function sincronizarTodasEnMapbox() {
+      rutasCargadas.forEach(pintarRutaEnMapbox);
+    }
+
+    function renderizarListaRutas() {
+      contadorRutasEl.textContent = String(rutasCargadas.length);
+      listaRutasEl.innerHTML = '';
+
+      rutasCargadas.forEach(ruta => {
+        const fila = document.createElement('div');
+        fila.className = 'item-ruta';
+
+        const colorInput = document.createElement('input');
+        colorInput.type = 'color';
+        colorInput.className = 'swatch-color';
+        colorInput.value = ruta.color;
+        colorInput.title = 'Cambiar color del track';
+        colorInput.addEventListener('input', (e) => {
+          ruta.color = e.target.value;
+          pintarRutaEnMapLibre(ruta);
+          pintarRutaEnMapbox(ruta);
+        });
+
+        const nombre = document.createElement('span');
+        nombre.className = 'nombre-ruta-item';
+        nombre.textContent = ruta.nombre;
+        nombre.title = ruta.nombre;
+        nombre.addEventListener('click', () => {
+          ultimaRutaId = ruta.id;
+          enfocarRutas([ruta]);
+        });
+
+        const btnVis = document.createElement('button');
+        btnVis.type = 'button';
+        btnVis.className = 'btn-mini';
+        btnVis.textContent = ruta.visible ? 'Ver' : 'Oculto';
+        btnVis.addEventListener('click', () => {
+          ruta.visible = !ruta.visible;
+          aplicarVisibilidadRutas();
+          renderizarListaRutas();
+        });
+
+        const btnQuitar = document.createElement('button');
+        btnQuitar.type = 'button';
+        btnQuitar.className = 'btn-mini';
+        btnQuitar.textContent = '×';
+        btnQuitar.title = 'Quitar ruta';
+        btnQuitar.addEventListener('click', () => {
+          quitarCapaRutaDeMapas(ruta);
+          rutasCargadas = rutasCargadas.filter(r => r.id !== ruta.id);
+          if (ultimaRutaId === ruta.id) {
+            ultimaRutaId = rutasCargadas.length ? rutasCargadas[rutasCargadas.length - 1].id : null;
+          }
+          renderizarListaRutas();
+        });
+
+        fila.append(colorInput, nombre, btnVis, btnQuitar);
+        listaRutasEl.appendChild(fila);
+      });
+    }
+
+    function agregarRutaAlVisor(gpxText, nombre, enfocar = true) {
+      const geojson = gpxToGeoJson(gpxText);
+      if (!checkAcumular.checked) {
+        rutasCargadas.forEach(quitarCapaRutaDeMapas);
+        rutasCargadas = [];
+      }
+
+      const id = `track-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const ruta = {
+        id,
+        nombre,
+        gpxTexto: gpxText,
+        geojson,
+        color: siguienteColor(),
+        visible: true,
+        mlSourceId: `src-ml-${id}`,
+        mlLayerId: `lyr-ml-${id}`,
+        mbSourceId: `src-mb-${id}`,
+        mbLayerId: `lyr-mb-${id}`
+      };
+
+      rutasCargadas.push(ruta);
+      ultimaRutaId = ruta.id;
+      grupoRutasVisible = true;
+
+      pintarRutaEnMapLibre(ruta);
+      if (motorActual === 'mapbox' && mbMap && mapBoxListo) {
+        pintarRutaEnMapbox(ruta);
       } else if (motorActual === 'mapbox') {
         pendienteCentrarMapbox = true;
       }
+
+      renderizarListaRutas();
+      aplicarVisibilidadRutas();
+
+      if (enfocar) {
+        const objetivo = checkAcumular.checked && rutasCargadas.length > 1
+          ? rutasCargadas.filter(r => r.visible)
+          : [ruta];
+        enfocarRutas(objetivo);
+      }
     }
+
+    document.getElementById('btn-centrar-todas').addEventListener('click', () => {
+      const visibles = rutasCargadas.filter(r => r.visible);
+      if (visibles.length) enfocarRutas(visibles);
+    });
+
+    document.getElementById('btn-limpiar-rutas').addEventListener('click', () => {
+      rutasCargadas.forEach(quitarCapaRutaDeMapas);
+      rutasCargadas = [];
+      ultimaRutaId = null;
+      renderizarListaRutas();
+    });
 
     // --- CAMBIO DE MOTOR ---
     document.getElementById('selector-motor').addEventListener('change', (e) => {
       const elegido = e.target.value;
-
       if (elegido === 'mapbox') {
         const instancia = crearMapboxSiNoExiste();
         if (!instancia) {
@@ -630,15 +783,14 @@
         motorActual = 'mapbox';
         document.getElementById('map-maplibre').style.display = 'none';
         document.getElementById('map-mapbox').style.display = 'block';
-
         document.getElementById('grupo-base-maplibre').style.display = 'none';
         document.getElementById('grupo-overlays-maplibre').style.display = 'none';
         document.getElementById('grupo-base-mapbox').style.display = 'flex';
-
         mbMap.resize();
-        if (ultimoGpxTexto) {
+        if (rutasCargadas.length) {
           if (mapBoxListo) {
-            requestAnimationFrame(() => pintarEnMapbox(ultimoGpxTexto, true));
+            sincronizarTodasEnMapbox();
+            requestAnimationFrame(() => enfocarRutas(rutasCargadas.filter(r => r.visible)));
           } else {
             pendienteCentrarMapbox = true;
           }
@@ -647,38 +799,32 @@
         motorActual = 'maplibre';
         document.getElementById('map-mapbox').style.display = 'none';
         document.getElementById('map-maplibre').style.display = 'block';
-
         document.getElementById('grupo-base-mapbox').style.display = 'none';
         document.getElementById('grupo-base-maplibre').style.display = 'flex';
         document.getElementById('grupo-overlays-maplibre').style.display = 'flex';
-
         mlMap.resize();
-        if (ultimoGpxTexto) {
-          requestAnimationFrame(() => pintarEnMapLibre(ultimoGpxTexto));
+        if (rutasCargadas.length) {
+          sincronizarTodasEnMapLibre();
+          requestAnimationFrame(() => enfocarRutas(rutasCargadas.filter(r => r.visible)));
         }
       }
-      aplicarVisibilidadRuta();
+      aplicarVisibilidadRutas();
     });
 
     // --- CAMBIO DE MAPA BASE ---
     document.getElementById('base-maplibre').addEventListener('change', (e) => {
       const seleccion = e.target.value;
-
       if (seleccion === 'tf-outdoors' && !tieneClaveThunderforest) {
         alert('Añade primero tu clave API de Thunderforest en THUNDERFOREST_API_KEY.');
       }
-
       const esAireLibre = seleccion === 'aire-libre';
-
       mlMap.setLayoutProperty('capa-osm', 'visibility', seleccion === 'osm' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-topo', 'visibility', (seleccion === 'topo' || esAireLibre) ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-ign-mtn', 'visibility', seleccion === 'ign-mtn' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-tf-outdoors', 'visibility', seleccion === 'tf-outdoors' ? 'visible' : 'none');
       mlMap.setLayoutProperty('capa-ign', 'visibility', seleccion === 'ign' ? 'visible' : 'none');
-
       if (esAireLibre) {
-        const checkSenderos = document.getElementById('capa-senderismo');
-        checkSenderos.checked = false;
+        document.getElementById('capa-senderismo').checked = false;
         mlMap.setLayoutProperty('capa-wm-hiking', 'visibility', 'none');
       }
     });
@@ -698,58 +844,37 @@
     document.getElementById('base-mapbox').addEventListener('change', (e) => {
       if (!mbMap) return;
       mapBoxListo = false;
-      pendienteCentrarMapbox = Boolean(ultimoGpxTexto);
+      pendienteCentrarMapbox = rutasCargadas.length > 0;
       const valor = e.target.value;
-
-      mbMap.once('style.load', () => {
-        activarTerrenoYPintarMapbox();
-      });
-
+      mbMap.once('style.load', () => activarTerrenoYPintarMapbox());
       if (valor === 'ign-pnoa-mb') {
         mbMap.setStyle({
           version: 8,
           sources: {
-            ignPnoa: {
-              type: 'raster',
-              tiles: [
-                'https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'
-              ],
-              tileSize: 256,
-              attribution: '© IGN España - PNOA'
-            }
+            ignPnoa: { type: 'raster', tiles: ['https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=OI.OrthoimageCoverage&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}'], tileSize: 256, attribution: '© IGN España - PNOA' }
           },
-          layers: [
-            { id: 'capa-ign-mb', type: 'raster', source: 'ignPnoa' }
-          ]
+          layers: [{ id: 'capa-ign-mb', type: 'raster', source: 'ignPnoa' }]
         });
       } else {
         mbMap.setStyle(valor);
       }
     });
 
-    // --- CARGA JERÁRQUICA (ACTIVIDAD -> [SUBCARPETA] -> RUTA GPX) ---
+    // --- CARGA JERÁRQUICA ---
     const selectorCarpeta = document.getElementById('selector-carpeta');
     const selectorSubcarpeta = document.getElementById('selector-subcarpeta');
     const selectorRuta = document.getElementById('selector-ruta');
     const btnDescargarGpx = document.getElementById('btn-descargar-gpx');
 
     function formatearNombreEtiqueta(nombre) {
-      return nombre
-        .replace(/\.gpx$/i, '')
-        .replace(/[-_]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return nombre.replace(/\.gpx$/i, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
     }
 
     async function listarContenidoGithub(rutaRelativa) {
       const limpia = rutaRelativa.replace(/^\/|\/$/g, '');
-      if (cacheContenidoGithub.has(limpia)) {
-        return cacheContenidoGithub.get(limpia);
-      }
-
+      if (cacheContenidoGithub.has(limpia)) return cacheContenidoGithub.get(limpia);
       const rutaCodificada = limpia.split('/').map(encodeURIComponent).join('/');
       const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${rutaCodificada}`;
-
       try {
         const resp = await fetch(apiUrl);
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -804,20 +929,17 @@
         carpeta: cfg.carpeta.replace(/^\/|\/$/g, ''),
         etiqueta: cfg.etiqueta
       }));
-
       selectorCarpeta.innerHTML = '';
       const optVacio = document.createElement('option');
       optVacio.value = '';
       optVacio.textContent = '-- Elige una actividad --';
       selectorCarpeta.appendChild(optVacio);
-
       actividadesCfg.forEach((cfg, idx) => {
         const opt = document.createElement('option');
         opt.value = String(idx);
         opt.textContent = cfg.etiqueta;
         selectorCarpeta.appendChild(opt);
       });
-
       selectorCarpeta.selectedIndex = 0;
       resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true, true);
       resetearSelectorRuta('-- Elige una ruta GPX --', true);
@@ -836,56 +958,45 @@
     async function cargarSubcarpetasDeActividad(indiceCarpeta) {
       resetearSelectorSubcarpeta('Cargando subcarpetas...', true, true);
       resetearSelectorRuta('Cargando rutas...', true);
-
       const cfg = actividadesCfg[indiceCarpeta];
       if (!cfg) {
         resetearSelectorRuta('-- Elige una ruta GPX --', true);
         return;
       }
-
       const elementos = await listarContenidoGithub(cfg.carpeta);
       if (!elementos) {
         const respaldo = respaldoPorCarpeta[cfg.carpeta] || [];
-        if (respaldo.length > 0) {
-          rellenarSelectorRuta(respaldo);
-        } else {
-          resetearSelectorRuta('-- Error al cargar rutas --', true);
-        }
+        if (respaldo.length > 0) rellenarSelectorRuta(respaldo);
+        else resetearSelectorRuta('-- Error al cargar rutas --', true);
         return;
       }
-
       const rutasRaiz = extraerRutasDeElementos(elementos, cfg.carpeta);
       const dirs = ordenarNombresSubcarpeta(
         cfg.carpeta,
         elementos.filter(item => item.type === 'dir').map(item => item.name)
       );
-
       if (dirs.length === 0) {
         resetearSelectorSubcarpeta('-- Sin subcarpetas --', true, true);
         rellenarSelectorRuta(rutasRaiz);
         return;
       }
-
       selectorSubcarpeta.innerHTML = '';
       const optVacio = document.createElement('option');
       optVacio.value = '';
       optVacio.textContent = '-- Elige una subcarpeta --';
       selectorSubcarpeta.appendChild(optVacio);
-
       if (rutasRaiz.length > 0) {
         const optRaiz = document.createElement('option');
         optRaiz.value = cfg.carpeta;
         optRaiz.textContent = `Carpeta principal (${rutasRaiz.length})`;
         selectorSubcarpeta.appendChild(optRaiz);
       }
-
       dirs.forEach(nombreDir => {
         const opt = document.createElement('option');
         opt.value = `${cfg.carpeta}/${nombreDir}`;
         opt.textContent = formatearNombreEtiqueta(nombreDir);
         selectorSubcarpeta.appendChild(opt);
       });
-
       selectorSubcarpeta.disabled = false;
       selectorSubcarpeta.selectedIndex = 0;
       grupoSubcarpeta.style.display = 'flex';
@@ -894,20 +1005,16 @@
 
     async function cargarRutasDeSubcarpeta(rutaSubcarpeta) {
       resetearSelectorRuta('Cargando rutas...', true);
-
       if (!rutaSubcarpeta) {
         resetearSelectorRuta('-- Elige una ruta GPX --', true);
         return;
       }
-
       const elementos = await listarContenidoGithub(rutaSubcarpeta);
       if (!elementos) {
         resetearSelectorRuta('-- Error al cargar rutas --', true);
         return;
       }
-
-      const rutas = extraerRutasDeElementos(elementos, rutaSubcarpeta);
-      rellenarSelectorRuta(rutas);
+      rellenarSelectorRuta(extraerRutasDeElementos(elementos, rutaSubcarpeta));
     }
 
     function rellenarSelectorRuta(rutas) {
@@ -915,20 +1022,17 @@
         resetearSelectorRuta('-- Sin archivos .gpx --', true);
         return;
       }
-
       selectorRuta.innerHTML = '';
       const optVacio = document.createElement('option');
       optVacio.value = '';
       optVacio.textContent = `-- Elige una ruta GPX (${rutas.length}) --`;
       selectorRuta.appendChild(optVacio);
-
       rutas.forEach(r => {
         const opt = document.createElement('option');
         opt.value = r.archivo;
         opt.textContent = r.nombre;
         selectorRuta.appendChild(opt);
       });
-
       selectorRuta.disabled = false;
       selectorRuta.selectedIndex = 0;
     }
@@ -943,17 +1047,15 @@
       cargarSubcarpetasDeActividad(Number(val));
     });
 
-    selectorSubcarpeta.addEventListener('change', (e) => {
-      cargarRutasDeSubcarpeta(e.target.value);
-    });
+    selectorSubcarpeta.addEventListener('change', (e) => cargarRutasDeSubcarpeta(e.target.value));
 
-    async function cargarRutaDelRepo(archivo) {
+    async function cargarRutaDelRepo(archivo, nombreEtiqueta) {
       if (!archivo) return;
       try {
         const resp = await fetch(archivo);
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const texto = await resp.text();
-        mostrarRutaActiva(texto);
+        agregarRutaAlVisor(texto, nombreEtiqueta || obtenerNombreArchivoDescarga(archivo), true);
       } catch (err) {
         console.error('Error cargando GPX:', err);
       }
@@ -972,7 +1074,6 @@
 
     btnDescargarGpx.addEventListener('click', async () => {
       const valorSeleccionado = selectorRuta.value;
-
       if (valorSeleccionado) {
         const nombreArchivo = obtenerNombreArchivoDescarga(valorSeleccionado);
         try {
@@ -980,7 +1081,6 @@
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           const blob = await resp.blob();
           const urlBlob = URL.createObjectURL(blob);
-
           const a = document.createElement('a');
           a.href = urlBlob;
           a.download = nombreArchivo;
@@ -990,7 +1090,6 @@
           setTimeout(() => URL.revokeObjectURL(urlBlob), 1000);
           return;
         } catch (err) {
-          console.warn('Descarga directa vía fetch falló, intentando enlace directo:', err);
           const a = document.createElement('a');
           a.href = valorSeleccionado;
           a.download = nombreArchivo;
@@ -1001,13 +1100,13 @@
           return;
         }
       }
-
-      if (ultimoGpxTexto) {
-        const blob = new Blob([ultimoGpxTexto], { type: 'application/gpx+xml' });
+      const activa = rutasCargadas.find(r => r.id === ultimaRutaId) || rutasCargadas[rutasCargadas.length - 1];
+      if (activa) {
+        const blob = new Blob([activa.gpxTexto], { type: 'application/gpx+xml' });
         const urlBlob = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = urlBlob;
-        a.download = 'ruta-cargada.gpx';
+        a.download = `${activa.nombre}.gpx`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1017,16 +1116,24 @@
       }
     });
 
-    selectorRuta.addEventListener('change', (e) => cargarRutaDelRepo(e.target.value));
+    selectorRuta.addEventListener('change', (e) => {
+      const opt = e.target.selectedOptions[0];
+      cargarRutaDelRepo(e.target.value, opt ? opt.textContent : '');
+    });
 
-    document.getElementById('archivo-local').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      nombreArchivoLocal.textContent = `Cargado: ${file.name}`;
-      nombreArchivoLocal.title = file.name;
-      const reader = new FileReader();
-      reader.onload = (ev) => mostrarRutaActiva(ev.target.result);
-      reader.readAsText(file);
+    document.getElementById('archivo-local').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      nombreArchivoLocal.textContent = files.length === 1
+        ? `Cargado: ${files[0].name}`
+        : `Cargados (${files.length}): ${files.map(f => f.name).join(', ')}`;
+      nombreArchivoLocal.title = files.map(f => f.name).join('\n');
+
+      for (const file of files) {
+        const texto = await file.text();
+        agregarRutaAlVisor(texto, formatearNombreEtiqueta(file.name), false);
+      }
+      enfocarRutas(rutasCargadas.filter(r => r.visible));
     });
 
     mlMap.on('load', () => {
