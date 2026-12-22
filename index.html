@@ -192,7 +192,7 @@
 
     <div class="fila">
       <label for="archivo-local"><strong>Abrir GPX desde tu equipo:</strong></label>
-      <input type="file" id="archivo-local" accept=".gpx" />
+      <input type="file" id="archivo-local" accept=".gpx,application/gpx+xml,application/xml,text/xml,*/*" />
     </div>
 
     <div class="fila">
@@ -257,6 +257,7 @@
     let ultimoGpxTexto = null;
     let mapLibreListo = false;
     let mapBoxListo = false;
+    let pendienteCentrarMapbox = false;
     let rutaVisible = true;
     let actividadesCfg = [];
     const cacheContenidoGithub = new Map();
@@ -466,7 +467,12 @@
       }
       mbMap.setTerrain({ source: 'mapbox-dem', exaggeration: obtenerExageracionActual() });
       mapBoxListo = true;
-      if (ultimoGpxTexto) pintarEnMapbox(ultimoGpxTexto, false);
+      if (ultimoGpxTexto) {
+        const debeCentrar = pendienteCentrarMapbox || motorActual === 'mapbox';
+        pendienteCentrarMapbox = false;
+        mbMap.resize();
+        requestAnimationFrame(() => pintarEnMapbox(ultimoGpxTexto, debeCentrar));
+      }
     }
 
     function aplicarExageracionRelieve() {
@@ -490,8 +496,8 @@
       return toGeoJSON.gpx(xml);
     }
 
-    function obtenerBounds(geojson) {
-      const bounds = new maplibregl.LngLatBounds();
+    function obtenerBounds(geojson, BoundsClass = maplibregl.LngLatBounds) {
+      const bounds = new BoundsClass();
       geojson.features.forEach(f => {
         const geom = f.geometry;
         if (!geom) return;
@@ -522,7 +528,7 @@
         });
       }
 
-      const bounds = obtenerBounds(geojson);
+      const bounds = obtenerBounds(geojson, maplibregl.LngLatBounds);
       if (!bounds.isEmpty()) {
         mlMap.fitBounds(bounds, { padding: 60, pitch: 65, duration: 1000 });
       }
@@ -550,11 +556,9 @@
       }
 
       if (centrarCamara) {
-        const bounds = obtenerBounds(geojson);
+        const bounds = obtenerBounds(geojson, mapboxgl.LngLatBounds);
         if (!bounds.isEmpty()) {
-          const sw = bounds.getSouthWest();
-          const ne = bounds.getNorthEast();
-          mbMap.fitBounds([[sw.lng, sw.lat], [ne.lng, ne.lat]], {
+          mbMap.fitBounds(bounds, {
             padding: 60,
             pitch: 65,
             duration: 1000
@@ -570,6 +574,8 @@
         pintarEnMapLibre(gpxText);
       } else if (motorActual === 'mapbox' && mbMap && mapBoxListo) {
         pintarEnMapbox(gpxText, true);
+      } else if (motorActual === 'mapbox') {
+        pendienteCentrarMapbox = true;
       }
     }
 
@@ -592,7 +598,13 @@
         document.getElementById('grupo-base-mapbox').style.display = 'flex';
 
         mbMap.resize();
-        if (ultimoGpxTexto && mapBoxListo) pintarEnMapbox(ultimoGpxTexto, true);
+        if (ultimoGpxTexto) {
+          if (mapBoxListo) {
+            requestAnimationFrame(() => pintarEnMapbox(ultimoGpxTexto, true));
+          } else {
+            pendienteCentrarMapbox = true;
+          }
+        }
       } else {
         motorActual = 'maplibre';
         document.getElementById('map-mapbox').style.display = 'none';
@@ -603,7 +615,9 @@
         document.getElementById('grupo-overlays-maplibre').style.display = 'flex';
 
         mlMap.resize();
-        if (ultimoGpxTexto) pintarEnMapLibre(ultimoGpxTexto);
+        if (ultimoGpxTexto) {
+          requestAnimationFrame(() => pintarEnMapLibre(ultimoGpxTexto));
+        }
       }
       aplicarVisibilidadRuta();
     });
@@ -646,6 +660,7 @@
     document.getElementById('base-mapbox').addEventListener('change', (e) => {
       if (!mbMap) return;
       mapBoxListo = false;
+      pendienteCentrarMapbox = Boolean(ultimoGpxTexto);
       const valor = e.target.value;
 
       mbMap.once('style.load', () => {
