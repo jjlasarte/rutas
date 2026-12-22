@@ -202,7 +202,7 @@
     const MAPBOX_TOKEN = 'pk.eyJ1IjoiampsYXNhcnRlIiwiYSI6ImNteHFqMDB4eTA2dGYyeXNjcjc3eGtqNngifQ.IIg5n_gmF2ti0ZegUKbulA';
 
     // 1B. CLAVE API DE THUNDERFOREST (PON TU CLAVE AQUÍ)
-    const THUNDERFOREST_API_KEY = '37656a6daed241dcad7293597ecac6b2';
+    const THUNDERFOREST_API_KEY = 'PEGA_AQUI_TU_CLAVE_THUNDERFOREST';
 
     // 2. CONFIGURACIÓN DE GITHUB Y CARPETAS DE RUTAS
     const GITHUB_OWNER = 'jjlasarte';
@@ -215,6 +215,22 @@
       { carpeta: 'btt', etiqueta: 'BTT' },
       { carpeta: 'ciclismo', etiqueta: 'Ciclismo carretera' }
     ];
+
+    // Orden personalizado de subcarpetas (si una carpeta no está aquí, se ordena alfabéticamente)
+    const ORDEN_SUBCARPETAS_POR_CARPETA = {
+      jorgegdihinx: [
+        'Hecho-Anso',
+        'Aisa-Portalet',
+        'Sallent-de-Gallego',
+        'Balneario-de-Panticosa',
+        'Bujaruelo-Ordesa',
+        'Bielsa-Pineta',
+        'Chistau-Cotiella',
+        'Estos-Vallibierna',
+        'Benasque',
+        'Francia'
+      ]
+    };
 
     const respaldoPorCarpeta = {
       senderismo: [],
@@ -643,7 +659,7 @@
       }
     });
 
-    // --- CARGA AUTOMÁTICA DE RUTAS POR CARPETA DESDE GITHUB ---
+    // --- CARGA AUTOMÁTICA DE RUTAS (CON SUBCARPETAS RECURSIVAS Y ORDEN PERSONALIZADO) ---
     const selectorCarpeta = document.getElementById('selector-carpeta');
     const selectorRuta = document.getElementById('selector-ruta');
     const btnDescargarGpx = document.getElementById('btn-descargar-gpx');
@@ -656,9 +672,19 @@
         .trim();
     }
 
-    async function obtenerRutasDeCarpeta(carpeta) {
+    function obtenerIndiceSubcarpeta(carpetaRaiz, subRuta) {
+      const lista = ORDEN_SUBCARPETAS_POR_CARPETA[carpetaRaiz];
+      if (!lista || !subRuta) return lista ? lista.length + 1 : 0;
+
+      const primerNivel = subRuta.split('/')[0].toLowerCase();
+      const idx = lista.findIndex(nombre => nombre.toLowerCase() === primerNivel);
+      return idx === -1 ? lista.length : idx;
+    }
+
+    async function obtenerRutasDeCarpeta(carpeta, subRuta = '') {
       const limpia = carpeta.replace(/^\/|\/$/g, '');
-      const rutaCodificada = limpia.split('/').map(encodeURIComponent).join('/');
+      const rutaCompleta = subRuta ? `${limpia}/${subRuta}` : limpia;
+      const rutaCodificada = rutaCompleta.split('/').map(encodeURIComponent).join('/');
       const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${rutaCodificada}`;
 
       try {
@@ -666,18 +692,43 @@
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const elementos = await resp.json();
 
-        if (!Array.isArray(elementos)) return respaldoPorCarpeta[limpia] || [];
+        if (!Array.isArray(elementos)) return subRuta ? [] : (respaldoPorCarpeta[limpia] || []);
 
-        return elementos
+        const archivosGpx = elementos
           .filter(item => item.type === 'file' && /\.gpx$/i.test(item.name))
-          .map(item => ({
-            nombre: formatearNombreRuta(item.name),
-            archivo: item.download_url || `${limpia}/${item.name}`
-          }))
-          .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+          .map(item => {
+            const prefijo = subRuta ? `${formatearNombreRuta(subRuta.replace(/\//g, ' / '))} / ` : '';
+            return {
+              nombre: `${prefijo}${formatearNombreRuta(item.name)}`,
+              archivo: item.download_url || `${rutaCompleta}/${item.name}`,
+              subRuta: subRuta || ''
+            };
+          });
+
+        const subCarpetas = elementos.filter(item => item.type === 'dir');
+        const resultadosSub = await Promise.all(
+          subCarpetas.map(dir => {
+            const nuevaSub = subRuta ? `${subRuta}/${dir.name}` : dir.name;
+            return obtenerRutasDeCarpeta(limpia, nuevaSub);
+          })
+        );
+
+        const todas = [...archivosGpx, ...resultadosSub.flat()];
+        if (!subRuta) {
+          const tieneOrden = Boolean(ORDEN_SUBCARPETAS_POR_CARPETA[limpia]);
+          todas.sort((a, b) => {
+            if (tieneOrden) {
+              const ia = obtenerIndiceSubcarpeta(limpia, a.subRuta);
+              const ib = obtenerIndiceSubcarpeta(limpia, b.subRuta);
+              if (ia !== ib) return ia - ib;
+            }
+            return a.nombre.localeCompare(b.nombre, 'es');
+          });
+        }
+        return todas;
       } catch (err) {
-        console.warn(`No se pudo listar ${limpia} desde GitHub, usando respaldo:`, err);
-        return respaldoPorCarpeta[limpia] || [];
+        console.warn(`No se pudo listar ${rutaCompleta} desde GitHub, usando respaldo:`, err);
+        return subRuta ? [] : (respaldoPorCarpeta[limpia] || []);
       }
     }
 
