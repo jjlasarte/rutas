@@ -91,7 +91,7 @@
       gap: 4px;
     }
 
-    select, input[type="file"], input[type="range"], button {
+    select, input[type="range"], button, .btn-archivo {
       font-size: 13px;
       padding: 6px 8px;
       width: 100%;
@@ -104,6 +104,29 @@
       border: 1px solid #c6c6c6;
       color: #111;
       min-height: 34px;
+    }
+
+    .btn-archivo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      color: #111;
+      border: 1px solid #c6c6c6;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-archivo:hover {
+      background: #e5e7eb;
+    }
+
+    .input-archivo-oculto {
+      display: none;
     }
 
     hr { border: 0; border-top: 1px solid #e0e0e0; margin: 2px 0; }
@@ -191,8 +214,16 @@
     <hr />
 
     <div class="fila">
-      <label for="archivo-local"><strong>Abrir GPX desde tu equipo:</strong></label>
-      <input type="file" id="archivo-local" accept=".gpx,application/gpx+xml,application/xml,text/xml,*/*" />
+      <span class="aviso" style="font-weight: 600; color: #111;">Abrir GPX desde tu equipo:</span>
+      <label for="archivo-local" class="btn-archivo" id="etiqueta-archivo-local">
+        Seleccionar archivo GPX
+      </label>
+      <input
+        type="file"
+        id="archivo-local"
+        class="input-archivo-oculto"
+        accept=".gpx,application/gpx+xml,application/xml,text/xml,*/*"
+      />
     </div>
 
     <div class="fila">
@@ -267,6 +298,7 @@
     const btnToggleRuta = document.getElementById('btn-toggle-ruta');
     const selectorRelieve = document.getElementById('selector-relieve');
     const grupoSubcarpeta = document.getElementById('grupo-subcarpeta');
+    const etiquetaArchivoLocal = document.getElementById('etiqueta-archivo-local');
 
     btnTogglePanel.addEventListener('click', () => {
       const estaOculto = panelControles.classList.toggle('oculto');
@@ -822,14 +854,12 @@
         elementos.filter(item => item.type === 'dir').map(item => item.name)
       );
 
-      // Si no hay subcarpetas, saltar directo a Ruta GPX sin mostrar "Carpeta principal"
       if (dirs.length === 0) {
         resetearSelectorSubcarpeta('-- Sin subcarpetas --', true, true);
         rellenarSelectorRuta(rutasRaiz);
         return;
       }
 
-      // Si hay subcarpetas, mostrar el selector en cascada
       selectorSubcarpeta.innerHTML = '';
       const optVacio = document.createElement('option');
       optVacio.value = '';
@@ -986,6 +1016,8 @@
     document.getElementById('archivo-local').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      etiquetaArchivoLocal.textContent = file.name;
+      etiquetaArchivoLocal.title = file.name;
       const reader = new FileReader();
       reader.onload = (ev) => mostrarRutaActiva(ev.target.result);
       reader.readAsText(file);
