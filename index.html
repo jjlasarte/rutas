@@ -162,8 +162,13 @@
         <option value="">-- Elige una actividad --</option>
       </select>
 
+      <label for="selector-subcarpeta" style="margin-top: 4px;"><strong>Subcarpeta / zona:</strong></label>
+      <select id="selector-subcarpeta" disabled>
+        <option value="">-- Elige una subcarpeta --</option>
+      </select>
+
       <label for="selector-ruta" style="margin-top: 4px;"><strong>Ruta GPX:</strong></label>
-      <select id="selector-ruta">
+      <select id="selector-ruta" disabled>
         <option value="">-- Elige una ruta GPX --</option>
       </select>
 
@@ -245,7 +250,8 @@
     let mapLibreListo = false;
     let mapBoxListo = false;
     let rutaVisible = true;
-    let gruposRutasCargados = [];
+    let actividadesCfg = [];
+    const cacheContenidoGithub = new Map();
 
     const btnTogglePanel = document.getElementById('btn-toggle-panel');
     const panelControles = document.getElementById('panel');
@@ -659,145 +665,232 @@
       }
     });
 
-    // --- CARGA AUTOMÁTICA DE RUTAS (CON SUBCARPETAS RECURSIVAS Y ORDEN PERSONALIZADO) ---
+    // --- CARGA JERÁRQUICA (ACTIVIDAD -> SUBCARPETA -> RUTA GPX) ---
     const selectorCarpeta = document.getElementById('selector-carpeta');
+    const selectorSubcarpeta = document.getElementById('selector-subcarpeta');
     const selectorRuta = document.getElementById('selector-ruta');
     const btnDescargarGpx = document.getElementById('btn-descargar-gpx');
 
-    function formatearNombreRuta(nombreArchivo) {
-      return nombreArchivo
+    function formatearNombreEtiqueta(nombre) {
+      return nombre
         .replace(/\.gpx$/i, '')
         .replace(/[-_]+/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
     }
 
-    function obtenerIndiceSubcarpeta(carpetaRaiz, subRuta) {
-      const lista = ORDEN_SUBCARPETAS_POR_CARPETA[carpetaRaiz];
-      if (!lista || !subRuta) return lista ? lista.length + 1 : 0;
+    async function listarContenidoGithub(rutaRelativa) {
+      const limpia = rutaRelativa.replace(/^\/|\/$/g, '');
+      if (cacheContenidoGithub.has(limpia)) {
+        return cacheContenidoGithub.get(limpia);
+      }
 
-      const primerNivel = subRuta.split('/')[0].toLowerCase();
-      const idx = lista.findIndex(nombre => nombre.toLowerCase() === primerNivel);
-      return idx === -1 ? lista.length : idx;
-    }
-
-    async function obtenerRutasDeCarpeta(carpeta, subRuta = '') {
-      const limpia = carpeta.replace(/^\/|\/$/g, '');
-      const rutaCompleta = subRuta ? `${limpia}/${subRuta}` : limpia;
-      const rutaCodificada = rutaCompleta.split('/').map(encodeURIComponent).join('/');
+      const rutaCodificada = limpia.split('/').map(encodeURIComponent).join('/');
       const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${rutaCodificada}`;
 
       try {
         const resp = await fetch(apiUrl);
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const elementos = await resp.json();
-
-        if (!Array.isArray(elementos)) return subRuta ? [] : (respaldoPorCarpeta[limpia] || []);
-
-        const archivosGpx = elementos
-          .filter(item => item.type === 'file' && /\.gpx$/i.test(item.name))
-          .map(item => {
-            const prefijo = subRuta ? `${formatearNombreRuta(subRuta.replace(/\//g, ' / '))} / ` : '';
-            return {
-              nombre: `${prefijo}${formatearNombreRuta(item.name)}`,
-              archivo: item.download_url || `${rutaCompleta}/${item.name}`,
-              subRuta: subRuta || ''
-            };
-          });
-
-        const subCarpetas = elementos.filter(item => item.type === 'dir');
-        const resultadosSub = await Promise.all(
-          subCarpetas.map(dir => {
-            const nuevaSub = subRuta ? `${subRuta}/${dir.name}` : dir.name;
-            return obtenerRutasDeCarpeta(limpia, nuevaSub);
-          })
-        );
-
-        const todas = [...archivosGpx, ...resultadosSub.flat()];
-        if (!subRuta) {
-          const tieneOrden = Boolean(ORDEN_SUBCARPETAS_POR_CARPETA[limpia]);
-          todas.sort((a, b) => {
-            if (tieneOrden) {
-              const ia = obtenerIndiceSubcarpeta(limpia, a.subRuta);
-              const ib = obtenerIndiceSubcarpeta(limpia, b.subRuta);
-              if (ia !== ib) return ia - ib;
-            }
-            return a.nombre.localeCompare(b.nombre, 'es');
-          });
-        }
-        return todas;
+        const lista = Array.isArray(elementos) ? elementos : [];
+        cacheContenidoGithub.set(limpia, lista);
+        return lista;
       } catch (err) {
-        console.warn(`No se pudo listar ${rutaCompleta} desde GitHub, usando respaldo:`, err);
-        return subRuta ? [] : (respaldoPorCarpeta[limpia] || []);
+        console.warn(`No se pudo listar ${limpia} desde GitHub:`, err);
+        return null;
       }
     }
 
-    function resetearSelectorRuta(texto = '-- Elige una ruta GPX --') {
+    function ordenarNombresSubcarpeta(carpetaRaiz, nombres) {
+      const ordenCfg = ORDEN_SUBCARPETAS_POR_CARPETA[carpetaRaiz];
+      return [...nombres].sort((a, b) => {
+        if (ordenCfg) {
+          const ia = ordenCfg.findIndex(x => x.toLowerCase() === a.toLowerCase());
+          const ib = ordenCfg.findIndex(x => x.toLowerCase() === b.toLowerCase());
+          const rankA = ia === -1 ? ordenCfg.length : ia;
+          const rankB = ib === -1 ? ordenCfg.length : ib;
+          if (rankA !== rankB) return rankA - rankB;
+        }
+        return a.localeCompare(b, 'es');
+      });
+    }
+
+    function resetearSelectorSubcarpeta(texto = '-- Elige una subcarpeta --', deshabilitar = true) {
+      selectorSubcarpeta.innerHTML = '';
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = texto;
+      selectorSubcarpeta.appendChild(opt);
+      selectorSubcarpeta.selectedIndex = 0;
+      selectorSubcarpeta.disabled = deshabilitar;
+    }
+
+    function resetearSelectorRuta(texto = '-- Elige una ruta GPX --', deshabilitar = true) {
       selectorRuta.innerHTML = '';
       const opt = document.createElement('option');
       opt.value = '';
       opt.textContent = texto;
       selectorRuta.appendChild(opt);
       selectorRuta.selectedIndex = 0;
+      selectorRuta.disabled = deshabilitar;
     }
 
-    function rellenarOpcionesRutaDeCarpeta(indiceCarpeta) {
-      const grupo = gruposRutasCargados[indiceCarpeta];
-      if (!grupo) {
-        resetearSelectorRuta('-- Elige una ruta GPX --');
+    function inicializarSelectorActividades() {
+      actividadesCfg = CARPETAS_RUTAS.map(cfg => ({
+        carpeta: cfg.carpeta.replace(/^\/|\/$/g, ''),
+        etiqueta: cfg.etiqueta
+      }));
+
+      selectorCarpeta.innerHTML = '';
+      const optVacio = document.createElement('option');
+      optVacio.value = '';
+      optVacio.textContent = '-- Elige una actividad --';
+      selectorCarpeta.appendChild(optVacio);
+
+      actividadesCfg.forEach((cfg, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = cfg.etiqueta;
+        selectorCarpeta.appendChild(opt);
+      });
+
+      selectorCarpeta.selectedIndex = 0;
+      resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true);
+      resetearSelectorRuta('-- Elige una ruta GPX --', true);
+    }
+
+    function extraerRutasDeElementos(elementos, rutaBase) {
+      return elementos
+        .filter(item => item.type === 'file' && /\.gpx$/i.test(item.name))
+        .map(item => ({
+          nombre: formatearNombreEtiqueta(item.name),
+          archivo: item.download_url || `${rutaBase}/${item.name}`
+        }))
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    }
+
+    async function cargarSubcarpetasDeActividad(indiceCarpeta) {
+      resetearSelectorSubcarpeta('Cargando subcarpetas...', true);
+      resetearSelectorRuta('-- Elige una ruta GPX --', true);
+
+      const cfg = actividadesCfg[indiceCarpeta];
+      if (!cfg) {
+        resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true);
         return;
       }
 
-      if (!grupo.rutas || grupo.rutas.length === 0) {
-        resetearSelectorRuta('-- Sin rutas .gpx en esta actividad --');
+      const elementos = await listarContenidoGithub(cfg.carpeta);
+      if (!elementos) {
+        const respaldo = respaldoPorCarpeta[cfg.carpeta] || [];
+        if (respaldo.length > 0) {
+          resetearSelectorSubcarpeta('(Respaldo)', false);
+          const optRaiz = document.createElement('option');
+          optRaiz.value = '__RESPALDO__';
+          optRaiz.textContent = `Rutas (${respaldo.length})`;
+          selectorSubcarpeta.appendChild(optRaiz);
+          selectorSubcarpeta.dataset.carpeta = cfg.carpeta;
+        } else {
+          resetearSelectorSubcarpeta('-- Error al cargar --', true);
+        }
         return;
       }
 
-      resetearSelectorRuta('-- Elige una ruta GPX --');
-      grupo.rutas.forEach(r => {
+      const rutasRaiz = extraerRutasDeElementos(elementos, cfg.carpeta);
+      const dirs = ordenarNombresSubcarpeta(
+        cfg.carpeta,
+        elementos.filter(item => item.type === 'dir').map(item => item.name)
+      );
+
+      selectorSubcarpeta.innerHTML = '';
+      const optVacio = document.createElement('option');
+      optVacio.value = '';
+      optVacio.textContent = '-- Elige una subcarpeta --';
+      selectorSubcarpeta.appendChild(optVacio);
+
+      if (rutasRaiz.length > 0) {
+        const optRaiz = document.createElement('option');
+        optRaiz.value = cfg.carpeta;
+        optRaiz.textContent = `Carpeta principal (${rutasRaiz.length})`;
+        selectorSubcarpeta.appendChild(optRaiz);
+      }
+
+      dirs.forEach(nombreDir => {
+        const opt = document.createElement('option');
+        opt.value = `${cfg.carpeta}/${nombreDir}`;
+        opt.textContent = formatearNombreEtiqueta(nombreDir);
+        selectorSubcarpeta.appendChild(opt);
+      });
+
+      if (selectorSubcarpeta.options.length <= 1) {
+        resetearSelectorSubcarpeta('-- Sin subcarpetas ni GPX --', true);
+        return;
+      }
+
+      selectorSubcarpeta.disabled = false;
+      selectorSubcarpeta.selectedIndex = 0;
+    }
+
+    async function cargarRutasDeSubcarpeta(rutaSubcarpeta) {
+      resetearSelectorRuta('Cargando rutas...', true);
+
+      if (!rutaSubcarpeta) {
+        resetearSelectorRuta('-- Elige una ruta GPX --', true);
+        return;
+      }
+
+      if (rutaSubcarpeta === '__RESPALDO__') {
+        const carpeta = selectorSubcarpeta.dataset.carpeta || '';
+        const rutas = respaldoPorCarpeta[carpeta] || [];
+        rellenarSelectorRuta(rutas);
+        return;
+      }
+
+      const elementos = await listarContenidoGithub(rutaSubcarpeta);
+      if (!elementos) {
+        resetearSelectorRuta('-- Error al cargar rutas --', true);
+        return;
+      }
+
+      const rutas = extraerRutasDeElementos(elementos, rutaSubcarpeta);
+      rellenarSelectorRuta(rutas);
+    }
+
+    function rellenarSelectorRuta(rutas) {
+      if (!rutas || rutas.length === 0) {
+        resetearSelectorRuta('-- Sin archivos .gpx --', true);
+        return;
+      }
+
+      selectorRuta.innerHTML = '';
+      const optVacio = document.createElement('option');
+      optVacio.value = '';
+      optVacio.textContent = `-- Elige una ruta GPX (${rutas.length}) --`;
+      selectorRuta.appendChild(optVacio);
+
+      rutas.forEach(r => {
         const opt = document.createElement('option');
         opt.value = r.archivo;
         opt.textContent = r.nombre;
         selectorRuta.appendChild(opt);
       });
 
+      selectorRuta.disabled = false;
       selectorRuta.selectedIndex = 0;
     }
 
-    function rellenarSelectorRutasPorCarpetas(grupos) {
-      gruposRutasCargados = grupos;
-      selectorCarpeta.innerHTML = '';
-
-      const optVacio = document.createElement('option');
-      optVacio.value = '';
-      optVacio.textContent = '-- Elige una actividad --';
-      selectorCarpeta.appendChild(optVacio);
-
-      gruposRutasCargados.forEach((g, idx) => {
-        const opt = document.createElement('option');
-        opt.value = String(idx);
-        const total = g.rutas ? g.rutas.length : 0;
-        opt.textContent = `${g.etiqueta} (${total})`;
-        selectorCarpeta.appendChild(opt);
-      });
-
-      selectorCarpeta.selectedIndex = 0;
-      resetearSelectorRuta('-- Elige una ruta GPX --');
-    }
-
-    function alCambiarCarpeta() {
-      const valor = selectorCarpeta.value;
-      if (valor === '') {
-        resetearSelectorRuta('-- Elige una ruta GPX --');
+    selectorCarpeta.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === '') {
+        resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true);
+        resetearSelectorRuta('-- Elige una ruta GPX --', true);
         return;
       }
-      const idx = Number(valor);
-      if (Number.isNaN(idx)) return;
-      rellenarOpcionesRutaDeCarpeta(idx);
-    }
+      cargarSubcarpetasDeActividad(Number(val));
+    });
 
-    selectorCarpeta.addEventListener('change', alCambiarCarpeta);
-    selectorCarpeta.addEventListener('input', alCambiarCarpeta);
+    selectorSubcarpeta.addEventListener('change', (e) => {
+      cargarRutasDeSubcarpeta(e.target.value);
+    });
 
     async function cargarRutaDelRepo(archivo) {
       if (!archivo) return;
@@ -879,16 +972,10 @@
       reader.readAsText(file);
     });
 
-    mlMap.on('load', async () => {
+    mlMap.on('load', () => {
       mapLibreListo = true;
       aplicarEstiloRelieve();
-      const grupos = await Promise.all(
-        CARPETAS_RUTAS.map(async (cfg) => ({
-          etiqueta: cfg.etiqueta,
-          rutas: await obtenerRutasDeCarpeta(cfg.carpeta)
-        }))
-      );
-      rellenarSelectorRutasPorCarpetas(grupos);
+      inicializarSelectorActividades();
     });
   </script>
 </body>
