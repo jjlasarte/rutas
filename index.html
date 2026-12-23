@@ -1,9 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>
+    (function () {
+      const VERSION_APP = '2026-12-23-1'; // Cambia este valor al subir cada actualización
+      const url = new URL(window.location.href);
+
+      if (url.searchParams.get('v') !== VERSION_APP) {
+        url.searchParams.set('v', VERSION_APP);
+        window.location.replace(url.toString());
+      }
+    })();
+  </script>
+
   <meta charset="utf-8" />
   <title>Visor 3D de Rutas GPX - MapLibre & Mapbox</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
 
   <!-- MapLibre GL JS -->
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -20,12 +35,6 @@
     body { margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     .mapa-contenedor { position: absolute; top: 0; bottom: 0; width: 100%; }
     #map-mapbox { display: none; }
-
-    .simbolo-discreto {
-      color: #6b7280;
-      font-weight: 400;
-      font-variant-emoji: text;
-    }
 
     #btn-toggle-panel {
       position: fixed;
@@ -67,7 +76,7 @@
       left: 10px;
       z-index: 20;
       background: rgba(255, 255, 255, 0.96);
-      padding: 10px 12px;
+      padding: 10px 12px 24px;
       border-radius: 10px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.25);
       display: flex;
@@ -79,9 +88,38 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(100, 116, 139, 0.55) transparent;
+    }
+
+    #panel::-webkit-scrollbar { width: 5px; }
+    #panel::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.55);
+      border-radius: 999px;
+    }
+
+    #panel.hay-scroll:not(.al-final) {
+      -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
     }
 
     #panel.oculto { display: none; }
+
+    #pista-scroll-panel {
+      position: sticky;
+      bottom: -24px;
+      margin: 4px -12px -24px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      background: linear-gradient(to top, rgba(255,255,255,0.98) 65%, rgba(255,255,255,0));
+      pointer-events: none;
+      display: none;
+    }
+
+    #panel.hay-scroll:not(.al-final) #pista-scroll-panel { display: block; }
 
     .fila {
       display: flex;
@@ -200,7 +238,6 @@
     hr { border: 0; border-top: 1px solid #e0e0e0; margin: 1px 0; }
     .aviso { font-size: 10.5px; color: #555; line-height: 1.3; }
 
-    /* Ajustes compactos en móvil para dejar visible buena parte del mapa */
     @media (max-width: 640px) {
       #btn-toggle-panel {
         width: auto;
@@ -213,8 +250,13 @@
         width: 238px;
         max-width: calc(100vw - 20px);
         max-height: 44vh;
-        padding: 8px 10px;
+        padding: 8px 10px 22px;
         gap: 5px;
+      }
+
+      #pista-scroll-panel {
+        bottom: -22px;
+        margin: 4px -10px -22px;
       }
 
       .fila { font-size: 11.5px; gap: 2px; }
@@ -301,7 +343,7 @@
 
       <label class="check-inline">
         <input type="checkbox" id="check-acumular-rutas" checked />
-        Ver varias rutas cargadas
+        Ver varias rutas seleccionadas
       </label>
 
       <div class="fila-botones-2">
@@ -342,9 +384,15 @@
       <input type="range" id="exageracion-relieve" min="1" max="5" step="0.2" value="1.2" />
     </div>
 
+    <button type="button" id="btn-recargar-visor" class="btn-mini" style="width: 100%;">
+      Actualizar visor
+    </button>
+
     <div class="aviso">
       Arrastra para mover y usa dos dedos para inclinar y rotar en el móvil (o clic derecho / Ctrl + arrastrar).
     </div>
+
+    <div id="pista-scroll-panel" aria-hidden="true">&#8964; Desliza para ver más</div>
   </div>
 
   <div id="map-maplibre" class="mapa-contenedor"></div>
@@ -410,6 +458,7 @@
 
     const btnTogglePanel = document.getElementById('btn-toggle-panel');
     const panelControles = document.getElementById('panel');
+    const pistaScrollPanel = document.getElementById('pista-scroll-panel');
     const btnToggleRuta = document.getElementById('btn-toggle-ruta');
     const selectorRelieve = document.getElementById('selector-relieve');
     const grupoSubcarpeta = document.getElementById('grupo-subcarpeta');
@@ -418,10 +467,27 @@
     const listaRutasEl = document.getElementById('lista-rutas');
     const contadorRutasEl = document.getElementById('contador-rutas');
 
+    function actualizarIndicadorScrollPanel() {
+      if (panelControles.classList.contains('oculto')) return;
+      const hayScroll = panelControles.scrollHeight - panelControles.clientHeight > 6;
+      const alFinal =
+        panelControles.scrollTop + panelControles.clientHeight >= panelControles.scrollHeight - 8;
+
+      panelControles.classList.toggle('hay-scroll', hayScroll);
+      panelControles.classList.toggle('al-final', alFinal);
+      if (pistaScrollPanel) {
+        pistaScrollPanel.style.display = hayScroll && !alFinal ? 'block' : 'none';
+      }
+    }
+
+    panelControles.addEventListener('scroll', actualizarIndicadorScrollPanel, { passive: true });
+    window.addEventListener('resize', actualizarIndicadorScrollPanel);
+
     function setPanelOculto(oculto) {
       panelControles.classList.toggle('oculto', oculto);
       btnTogglePanel.textContent = oculto ? 'Mostrar panel' : 'Ocultar panel';
       btnTogglePanel.setAttribute('aria-expanded', String(!oculto));
+      if (!oculto) requestAnimationFrame(actualizarIndicadorScrollPanel);
     }
 
     function esPantallaMovil() {
@@ -430,6 +496,12 @@
 
     btnTogglePanel.addEventListener('click', () => {
       setPanelOculto(!panelControles.classList.contains('oculto'));
+    });
+
+    document.getElementById('btn-recargar-visor').addEventListener('click', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('t', String(Date.now()));
+      window.location.replace(url.toString());
     });
 
     function siguienteColor() {
@@ -684,13 +756,8 @@
       }
     }
 
-    function sincronizarTodasEnMapLibre() {
-      rutasCargadas.forEach(pintarRutaEnMapLibre);
-    }
-
-    function sincronizarTodasEnMapbox() {
-      rutasCargadas.forEach(pintarRutaEnMapbox);
-    }
+    function sincronizarTodasEnMapLibre() { rutasCargadas.forEach(pintarRutaEnMapLibre); }
+    function sincronizarTodasEnMapbox() { rutasCargadas.forEach(pintarRutaEnMapbox); }
 
     function renderizarListaRutas() {
       contadorRutasEl.textContent = String(rutasCargadas.length);
@@ -747,6 +814,8 @@
         fila.append(colorInput, nombre, btnVis, btnQuitar);
         listaRutasEl.appendChild(fila);
       });
+
+      requestAnimationFrame(actualizarIndicadorScrollPanel);
     }
 
     function agregarRutaAlVisor(gpxText, nombre, enfocar = true) {
@@ -846,6 +915,7 @@
         }
       }
       aplicarVisibilidadRutas();
+      requestAnimationFrame(actualizarIndicadorScrollPanel);
     });
 
     // --- CAMBIO DE MAPA BASE ---
@@ -949,6 +1019,7 @@
       selectorSubcarpeta.disabled = deshabilitar;
       delete selectorSubcarpeta.dataset.carpeta;
       grupoSubcarpeta.style.display = ocultar ? 'none' : 'flex';
+      requestAnimationFrame(actualizarIndicadorScrollPanel);
     }
 
     function resetearSelectorRuta(texto = '-- Elige una ruta GPX --', deshabilitar = true) {
@@ -980,6 +1051,7 @@
       selectorCarpeta.selectedIndex = 0;
       resetearSelectorSubcarpeta('-- Elige una subcarpeta --', true, true);
       resetearSelectorRuta('-- Elige una ruta GPX --', true);
+      requestAnimationFrame(actualizarIndicadorScrollPanel);
     }
 
     function extraerRutasDeElementos(elementos, rutaBase) {
@@ -1038,6 +1110,7 @@
       selectorSubcarpeta.selectedIndex = 0;
       grupoSubcarpeta.style.display = 'flex';
       resetearSelectorRuta('-- Elige una ruta GPX --', true);
+      requestAnimationFrame(actualizarIndicadorScrollPanel);
     }
 
     async function cargarRutasDeSubcarpeta(rutaSubcarpeta) {
