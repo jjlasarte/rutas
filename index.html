@@ -21,19 +21,25 @@
     .mapa-contenedor { position: absolute; top: 0; bottom: 0; width: 100%; }
     #map-mapbox { display: none; }
 
+    .simbolo-discreto {
+      color: #6b7280;
+      font-weight: 400;
+      font-variant-emoji: text;
+    }
+
     #btn-toggle-panel {
       position: fixed;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       z-index: 30;
-      width: 280px;
-      max-width: calc(100vw - 24px);
+      width: 268px;
+      max-width: calc(100vw - 20px);
       background: rgba(255, 255, 255, 0.96);
       color: #111;
       border: 1px solid #d0d0d0;
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 14px;
+      padding: 7px 10px;
+      font-size: 13px;
       font-weight: 600;
       box-shadow: 0 2px 8px rgba(0,0,0,0.22);
       cursor: pointer;
@@ -42,14 +48,14 @@
 
     #etiqueta-titulo {
       position: fixed;
-      bottom: 12px;
-      left: 12px;
+      bottom: 10px;
+      left: 10px;
       z-index: 15;
       background: rgba(255, 255, 255, 0.92);
       color: #111;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
       font-weight: 600;
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
       pointer-events: none;
@@ -57,19 +63,19 @@
 
     #panel {
       position: fixed;
-      top: 54px;
-      left: 12px;
+      top: 48px;
+      left: 10px;
       z-index: 20;
       background: rgba(255, 255, 255, 0.96);
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.25);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      width: 280px;
-      max-width: calc(100vw - 24px);
-      max-height: calc(100vh - 70px);
+      gap: 6px;
+      width: 268px;
+      max-width: calc(100vw - 20px);
+      max-height: calc(100vh - 64px);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       box-sizing: border-box;
@@ -80,20 +86,20 @@
     .fila {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 13px;
+      gap: 3px;
+      font-size: 12.5px;
       flex-shrink: 0;
     }
 
     #grupo-subcarpeta {
       display: none;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     select, input[type="range"], button, .btn-archivo {
-      font-size: 13px;
-      padding: 6px 8px;
+      font-size: 12.5px;
+      padding: 5px 7px;
       width: 100%;
       box-sizing: border-box;
       border-radius: 6px;
@@ -103,7 +109,7 @@
       background: #fff;
       border: 1px solid #c6c6c6;
       color: #111;
-      min-height: 34px;
+      min-height: 31px;
     }
 
     .btn-archivo {
@@ -122,9 +128,9 @@
     .input-archivo-oculto { display: none; }
 
     .nombre-archivo-cargado {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #444;
-      line-height: 1.3;
+      line-height: 1.25;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -133,38 +139,38 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
     }
 
     .fila-botones-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 5px;
     }
 
     .lista-rutas {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      max-height: 180px;
+      gap: 4px;
+      max-height: 130px;
       overflow-y: auto;
     }
 
     .item-ruta {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 6px;
+      gap: 5px;
+      padding: 4px 6px;
       border: 1px solid #e0e0e0;
       border-radius: 6px;
       background: #fafafa;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .swatch-color {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 1px solid rgba(0,0,0,0.25);
       padding: 0;
@@ -184,15 +190,43 @@
 
     .btn-mini {
       width: auto;
-      padding: 2px 6px;
-      font-size: 11px;
+      padding: 2px 5px;
+      font-size: 10.5px;
       cursor: pointer;
       background: #fff;
       border: 1px solid #ccc;
     }
 
-    hr { border: 0; border-top: 1px solid #e0e0e0; margin: 2px 0; }
-    .aviso { font-size: 11px; color: #555; line-height: 1.35; }
+    hr { border: 0; border-top: 1px solid #e0e0e0; margin: 1px 0; }
+    .aviso { font-size: 10.5px; color: #555; line-height: 1.3; }
+
+    /* Ajustes compactos en móvil para dejar visible buena parte del mapa */
+    @media (max-width: 640px) {
+      #btn-toggle-panel {
+        width: auto;
+        min-width: 138px;
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+
+      #panel {
+        width: 238px;
+        max-width: calc(100vw - 20px);
+        max-height: 44vh;
+        padding: 8px 10px;
+        gap: 5px;
+      }
+
+      .fila { font-size: 11.5px; gap: 2px; }
+      select, input[type="range"], button, .btn-archivo {
+        font-size: 11.5px;
+        padding: 4px 6px;
+        min-height: 28px;
+      }
+
+      .lista-rutas { max-height: 78px; }
+      .aviso { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -233,9 +267,9 @@
         <option value="umbrias">Umbrías (Alto contraste)</option>
       </select>
 
-      <label><input type="checkbox" id="capa-senderismo" /> Senderos (Waymarked Trails)</label>
-      <label><input type="checkbox" id="capa-ciclismo" /> Ciclismo (Waymarked Trails)</label>
-      <label><input type="checkbox" id="capa-esqui" /> Pistas / Esquí (OpenSnowMap)</label>
+      <label class="check-inline"><input type="checkbox" id="capa-senderismo" /> Senderos (Waymarked Trails)</label>
+      <label class="check-inline"><input type="checkbox" id="capa-ciclismo" /> Ciclismo (Waymarked Trails)</label>
+      <label class="check-inline"><input type="checkbox" id="capa-esqui" /> Pistas / Esquí (OpenSnowMap)</label>
     </div>
 
     <!-- Mapa base para Mapbox -->
@@ -254,35 +288,33 @@
       </select>
 
       <div id="grupo-subcarpeta">
-        <label for="selector-subcarpeta" style="margin-top: 4px;"><strong>Subcarpeta / zona:</strong></label>
+        <label for="selector-subcarpeta" style="margin-top: 2px;"><strong>Subcarpeta / zona:</strong></label>
         <select id="selector-subcarpeta" disabled>
           <option value="">-- Elige una subcarpeta --</option>
         </select>
       </div>
 
-      <label for="selector-ruta" style="margin-top: 4px;"><strong>Ruta GPX:</strong></label>
+      <label for="selector-ruta" style="margin-top: 2px;"><strong>Ruta GPX:</strong></label>
       <select id="selector-ruta" disabled>
         <option value="">-- Elige una ruta GPX --</option>
       </select>
 
-      <label class="check-inline" style="margin-top: 2px;">
+      <label class="check-inline">
         <input type="checkbox" id="check-acumular-rutas" checked />
-        Acumular varias rutas en el mapa
+        Acumular varias rutas
       </label>
 
-      <button type="button" id="btn-descargar-gpx" style="margin-top: 2px; cursor: pointer;">
-        Descargar GPX seleccionado
-      </button>
-      <button type="button" id="btn-toggle-ruta" aria-pressed="false" style="cursor: pointer;">
-        Ocultar rutas
-      </button>
+      <div class="fila-botones-2">
+        <button type="button" id="btn-descargar-gpx" style="cursor: pointer;">Descargar</button>
+        <button type="button" id="btn-toggle-ruta" aria-pressed="false" style="cursor: pointer;">Ocultar rutas</button>
+      </div>
     </div>
 
     <div class="fila">
-      <strong>Rutas cargadas (<span id="contador-rutas">0</span>):</strong>
+      <strong>Rutas (<span id="contador-rutas">0</span>):</strong>
       <div class="fila-botones-2">
-        <button type="button" id="btn-centrar-todas" class="btn-mini">Centrar todas</button>
-        <button type="button" id="btn-limpiar-rutas" class="btn-mini">Limpiar todas</button>
+        <button type="button" id="btn-centrar-todas" class="btn-mini">Centrar</button>
+        <button type="button" id="btn-limpiar-rutas" class="btn-mini">Limpiar</button>
       </div>
       <div id="lista-rutas" class="lista-rutas"></div>
     </div>
@@ -290,9 +322,8 @@
     <hr />
 
     <div class="fila">
-      <span class="aviso" style="font-weight: 600; color: #111;">Abrir GPX desde tu equipo:</span>
       <label for="archivo-local" class="btn-archivo" id="etiqueta-archivo-local">
-        Seleccionar archivo(s) GPX
+        Seleccionar GPX
       </label>
       <div class="nombre-archivo-cargado" id="nombre-archivo-local" aria-live="polite"></div>
       <input
@@ -306,13 +337,13 @@
 
     <div class="fila">
       <label for="exageracion-relieve">
-        <strong>Exageración relieve:</strong> <span id="valor-exageracion">1.2x</span>
+        <strong>Relieve:</strong> <span id="valor-exageracion">1.2x</span>
       </label>
       <input type="range" id="exageracion-relieve" min="1" max="5" step="0.2" value="1.2" />
     </div>
 
     <div class="aviso">
-      Arrastra para mover y usa dos dedos para inclinar y rotar la vista en el móvil (o clic derecho / Ctrl + arrastrar en ordenador).
+      Arrastra para mover y usa dos dedos para inclinar y rotar en el móvil (o clic derecho / Ctrl + arrastrar).
     </div>
   </div>
 
@@ -333,7 +364,7 @@
     const CARPETAS_RUTAS = [
       { carpeta: 'senderismo', etiqueta: 'Senderismo' },
       { carpeta: 'esqui', etiqueta: 'Esquí de montaña' },
-      { carpeta: 'jorgegdihinx', etiqueta: 'Jorge GD \u271D' },
+      { carpeta: 'jorgegdihinx', etiqueta: 'Jorge GD \u2020' },
       { carpeta: 'btt', etiqueta: 'BTT' },
       { carpeta: 'ciclismo', etiqueta: 'Ciclismo carretera' }
     ];
@@ -362,14 +393,8 @@
     };
 
     const PALETA_TRACKS = [
-      '#ff2a3c', // rojo
-      '#1d4ed8', // azul
-      '#15803d', // verde
-      '#ea580c', // naranja
-      '#7e22ce', // morado
-      '#0891b2', // cian
-      '#db2777', // fucsia
-      '#4d7c0f'  // oliva
+      '#ff2a3c', '#1d4ed8', '#15803d', '#ea580c',
+      '#7e22ce', '#0891b2', '#db2777', '#4d7c0f'
     ];
 
     let motorActual = 'maplibre';
@@ -393,10 +418,18 @@
     const listaRutasEl = document.getElementById('lista-rutas');
     const contadorRutasEl = document.getElementById('contador-rutas');
 
+    function setPanelOculto(oculto) {
+      panelControles.classList.toggle('oculto', oculto);
+      btnTogglePanel.textContent = oculto ? 'Mostrar panel' : 'Ocultar panel';
+      btnTogglePanel.setAttribute('aria-expanded', String(!oculto));
+    }
+
+    function esPantallaMovil() {
+      return window.matchMedia('(max-width: 640px)').matches;
+    }
+
     btnTogglePanel.addEventListener('click', () => {
-      const estaOculto = panelControles.classList.toggle('oculto');
-      btnTogglePanel.textContent = estaOculto ? 'Mostrar panel' : 'Ocultar panel';
-      btnTogglePanel.setAttribute('aria-expanded', String(!estaOculto));
+      setPanelOculto(!panelControles.classList.contains('oculto'));
     });
 
     function siguienteColor() {
@@ -591,10 +624,10 @@
       if (!rutas || rutas.length === 0) return;
       if (motorActual === 'maplibre' && mapLibreListo) {
         const bounds = obtenerBoundsDeRutas(rutas, maplibregl.LngLatBounds);
-        if (!bounds.isEmpty()) mlMap.fitBounds(bounds, { padding: 60, pitch: 65, duration: 900 });
+        if (!bounds.isEmpty()) mlMap.fitBounds(bounds, { padding: 55, pitch: 65, duration: 900 });
       } else if (motorActual === 'mapbox' && mbMap && mapBoxListo) {
         const bounds = obtenerBoundsDeRutas(rutas, mapboxgl.LngLatBounds);
-        if (!bounds.isEmpty()) mbMap.fitBounds(bounds, { padding: 60, pitch: 65, duration: 900 });
+        if (!bounds.isEmpty()) mbMap.fitBounds(bounds, { padding: 55, pitch: 65, duration: 900 });
       }
     }
 
@@ -756,6 +789,10 @@
           ? rutasCargadas.filter(r => r.visible)
           : [ruta];
         enfocarRutas(objetivo);
+      }
+
+      if (esPantallaMovil()) {
+        setPanelOculto(true);
       }
     }
 
@@ -1134,6 +1171,7 @@
         agregarRutaAlVisor(texto, formatearNombreEtiqueta(file.name), false);
       }
       enfocarRutas(rutasCargadas.filter(r => r.visible));
+      if (esPantallaMovil()) setPanelOculto(true);
     });
 
     mlMap.on('load', () => {
