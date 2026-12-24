@@ -3,7 +3,7 @@
 <head>
   <script>
     (function () {
-      const VERSION_APP = '2026-12-23-1'; // Cambia este valor al subir cada actualización
+      const VERSION_APP = '2026-12-24-1'; // Cambia este valor al subir cada actualización
       const url = new URL(window.location.href);
 
       if (url.searchParams.get('v') !== VERSION_APP) {
@@ -403,7 +403,7 @@
     const MAPBOX_TOKEN = 'pk.eyJ1IjoiampsYXNhcnRlIiwiYSI6ImNteHFqMDB4eTA2dGYyeXNjcjc3eGtqNngifQ.IIg5n_gmF2ti0ZegUKbulA';
 
     // 1B. CLAVE API DE THUNDERFOREST (PON TU CLAVE AQUÍ)
-    const THUNDERFOREST_API_KEY = 'PEGA_AQUI_TU_CLAVE_THUNDERFOREST';
+    const THUNDERFOREST_API_KEY = '37656a6daed241dcad7293597ecac6b2';
 
     // 2. CONFIGURACIÓN DE GITHUB Y CARPETAS DE RUTAS
     const GITHUB_OWNER = 'jjlasarte';
@@ -419,14 +419,14 @@
 
     const ORDEN_SUBCARPETAS_POR_CARPETA = {
       jorgegdihinx: [
-        'Hecho-Anso',
-        'Aisa-Portalet',
-        'Sallent-de-Gallego',
-        'Balneario-de-Panticosa',
-        'Bujaruelo-Ordesa',
-        'Bielsa-Pineta',
-        'Chistau-Cotiella',
-        'Estos-Vallibierna',
+        'Hecho Anso',
+        'Aisa Portalet',
+        'Sallent de Gallego',
+        'Balneario de Panticosa',
+        'Bujaruelo Ordesa',
+        'Bielsa Pineta',
+        'Chistau Cotiella',
+        'Estos Vallibierna',
         'Benasque',
         'Francia'
       ]
@@ -995,17 +995,40 @@
       }
     }
 
+    function normalizarClaveOrden(nombre) {
+      return String(nombre || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/^\d+[\s._-]+/, '')
+        .replace(/([a-z])\1+/g, '$1')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
+    function buscarIndiceOrden(claveNorm, ordenNorm) {
+      const exacto = ordenNorm.indexOf(claveNorm);
+      if (exacto !== -1) return exacto;
+
+      const parcial = ordenNorm.findIndex(
+        item => claveNorm.includes(item) || item.includes(claveNorm)
+      );
+      return parcial === -1 ? ordenNorm.length : parcial;
+    }
+
     function ordenarNombresSubcarpeta(carpetaRaiz, nombres) {
       const ordenCfg = ORDEN_SUBCARPETAS_POR_CARPETA[carpetaRaiz];
+      const ordenNorm = Array.isArray(ordenCfg)
+        ? ordenCfg.map(normalizarClaveOrden)
+        : null;
+
       return [...nombres].sort((a, b) => {
-        if (ordenCfg) {
-          const ia = ordenCfg.findIndex(x => x.toLowerCase() === a.toLowerCase());
-          const ib = ordenCfg.findIndex(x => x.toLowerCase() === b.toLowerCase());
-          const rankA = ia === -1 ? ordenCfg.length : ia;
-          const rankB = ib === -1 ? ordenCfg.length : ib;
+        if (ordenNorm && ordenNorm.length) {
+          const rankA = buscarIndiceOrden(normalizarClaveOrden(a), ordenNorm);
+          const rankB = buscarIndiceOrden(normalizarClaveOrden(b), ordenNorm);
           if (rankA !== rankB) return rankA - rankB;
         }
-        return a.localeCompare(b, 'es');
+        return a.localeCompare(b, 'es', { sensitivity: 'base' });
       });
     }
 
