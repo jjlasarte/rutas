@@ -3,7 +3,7 @@
 <head>
   <script>
     (function () {
-      const VERSION_APP = '2026-12-24-4'; // Cambia este valor al subir cada actualización
+      const VERSION_APP = '2026-12-24-5'; // Cambia este valor al subir cada actualización
       const url = new URL(window.location.href);
 
       if (url.searchParams.get('v') !== VERSION_APP) {
@@ -434,7 +434,7 @@
 
     // AQUÍ PON EL NOMBRE DE LA RUTA O ARCHIVO (sin .gpx) QUE QUIERES QUE LLEVE LA CRUZ (†)
     const RUTAS_CON_CRUZ = new Set([
-      'tablato-jorge-natalia-29-dic-2025.gpx'
+      'tablato-jorge-natalia-dep-29-dic-2025'
     ]);
 
     const respaldoPorCarpeta = {
@@ -472,19 +472,31 @@
     const listaRutasEl = document.getElementById('lista-rutas');
     const contadorRutasEl = document.getElementById('contador-rutas');
 
-    function normalizarNombreRuta(nombre) {
+    function normalizarClaveRuta(nombre) {
       return String(nombre || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
         .replace(/\.gpx$/i, '')
         .replace(/\s*\u2020\s*$/, '')
-        .trim()
-        .toLowerCase();
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
     }
 
     function llevaCruzMemorial(nombreRuta, origen = '') {
-      const clave = normalizarNombreRuta(nombreRuta);
-      if (RUTAS_CON_CRUZ.has(clave)) return true;
-      const archivo = normalizarNombreRuta(String(origen || '').split('/').pop()?.split('?')[0] || '');
-      return archivo ? RUTAS_CON_CRUZ.has(archivo) : false;
+      const candidatos = [
+        normalizarClaveRuta(nombreRuta),
+        normalizarClaveRuta(String(origen || '').split('/').pop()?.split('?')[0] || '')
+      ].filter(Boolean);
+
+      for (const entrada of RUTAS_CON_CRUZ) {
+        const clave = normalizarClaveRuta(entrada);
+        if (!clave) continue;
+        if (candidatos.some(c => c === clave || c.includes(clave))) {
+          return true;
+        }
+      }
+      return false;
     }
 
     function formatearNombreRutaVisible(nombreBase, esMemorial = false) {
@@ -1109,11 +1121,12 @@
         .filter(item => item.type === 'file' && /\.gpx$/i.test(item.name))
         .map(item => {
           const nombreBase = formatearNombreEtiqueta(item.name);
-          const esMemorial = llevaCruzMemorial(item.name, nombreBase);
+          const archivo = item.download_url || `${rutaBase}/${item.name}`;
+          const esMemorial = llevaCruzMemorial(item.name, archivo) || llevaCruzMemorial(nombreBase);
           return {
             nombre: nombreBase,
             etiqueta: formatearNombreRutaVisible(nombreBase, esMemorial),
-            archivo: item.download_url || `${rutaBase}/${item.name}`,
+            archivo,
             esMemorial
           };
         })
