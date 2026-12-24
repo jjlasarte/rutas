@@ -3,7 +3,7 @@
 <head>
   <script>
     (function () {
-      const VERSION_APP = '2026-12-24-2'; // Cambia este valor al subir cada actualización
+      const VERSION_APP = '2026-12-24-4'; // Cambia este valor al subir cada actualización
       const url = new URL(window.location.href);
 
       if (url.searchParams.get('v') !== VERSION_APP) {
@@ -402,7 +402,7 @@
     // 1. TOKEN PÚBLICO DE MAPBOX
     const MAPBOX_TOKEN = 'pk.eyJ1IjoiampsYXNhcnRlIiwiYSI6ImNteHFqMDB4eTA2dGYyeXNjcjc3eGtqNngifQ.IIg5n_gmF2ti0ZegUKbulA';
 
-    // 1B. CLAVE API DE THUNDERFOREST (PON TU CLAVE AQUÍ)
+    // 1B. CLAVE API DE THUNDERFOREST
     const THUNDERFOREST_API_KEY = '37656a6daed241dcad7293597ecac6b2';
 
     // 2. CONFIGURACIÓN DE GITHUB Y CARPETAS DE RUTAS
@@ -431,6 +431,11 @@
         'Francia'
       ]
     };
+
+    // AQUÍ PON EL NOMBRE DE LA RUTA O ARCHIVO (sin .gpx) QUE QUIERES QUE LLEVE LA CRUZ (†)
+    const RUTAS_CON_CRUZ = new Set([
+      'tablato-jorge-y-natalia-dep-29-dic-2025.gpx'
+    ]);
 
     const respaldoPorCarpeta = {
       senderismo: [],
@@ -466,6 +471,26 @@
     const checkAcumular = document.getElementById('check-acumular-rutas');
     const listaRutasEl = document.getElementById('lista-rutas');
     const contadorRutasEl = document.getElementById('contador-rutas');
+
+    function normalizarNombreRuta(nombre) {
+      return String(nombre || '')
+        .replace(/\.gpx$/i, '')
+        .replace(/\s*\u2020\s*$/, '')
+        .trim()
+        .toLowerCase();
+    }
+
+    function llevaCruzMemorial(nombreRuta, origen = '') {
+      const clave = normalizarNombreRuta(nombreRuta);
+      if (RUTAS_CON_CRUZ.has(clave)) return true;
+      const archivo = normalizarNombreRuta(String(origen || '').split('/').pop()?.split('?')[0] || '');
+      return archivo ? RUTAS_CON_CRUZ.has(archivo) : false;
+    }
+
+    function formatearNombreRutaVisible(nombreBase, esMemorial = false) {
+      const limpio = String(nombreBase || '').replace(/\s*\u2020\s*$/, '').trim();
+      return esMemorial ? `${limpio} \u2020` : limpio;
+    }
 
     function actualizarIndicadorScrollPanel() {
       if (panelControles.classList.contains('oculto')) return;
@@ -780,8 +805,9 @@
 
         const nombre = document.createElement('span');
         nombre.className = 'nombre-ruta-item';
-        nombre.textContent = ruta.nombre;
-        nombre.title = ruta.nombre;
+        const textoVisible = formatearNombreRutaVisible(ruta.nombre, ruta.esMemorial);
+        nombre.textContent = textoVisible;
+        nombre.title = textoVisible;
         nombre.addEventListener('click', () => {
           ultimaRutaId = ruta.id;
           enfocarRutas([ruta]);
@@ -818,7 +844,7 @@
       requestAnimationFrame(actualizarIndicadorScrollPanel);
     }
 
-    function agregarRutaAlVisor(gpxText, nombre, enfocar = true) {
+    function agregarRutaAlVisor(gpxText, nombre, enfocar = true, esMemorial = false) {
       const geojson = gpxToGeoJson(gpxText);
       if (!checkAcumular.checked) {
         rutasCargadas.forEach(quitarCapaRutaDeMapas);
@@ -828,7 +854,8 @@
       const id = `track-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const ruta = {
         id,
-        nombre,
+        nombre: String(nombre || '').replace(/\s*\u2020\s*$/, '').trim(),
+        esMemorial: Boolean(esMemorial),
         gpxTexto: gpxText,
         geojson,
         color: siguienteColor(),
@@ -1080,10 +1107,16 @@
     function extraerRutasDeElementos(elementos, rutaBase) {
       return elementos
         .filter(item => item.type === 'file' && /\.gpx$/i.test(item.name))
-        .map(item => ({
-          nombre: formatearNombreEtiqueta(item.name),
-          archivo: item.download_url || `${rutaBase}/${item.name}`
-        }))
+        .map(item => {
+          const nombreBase = formatearNombreEtiqueta(item.name);
+          const esMemorial = llevaCruzMemorial(item.name, nombreBase);
+          return {
+            nombre: nombreBase,
+            etiqueta: formatearNombreRutaVisible(nombreBase, esMemorial),
+            archivo: item.download_url || `${rutaBase}/${item.name}`,
+            esMemorial
+          };
+        })
         .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     }
 
@@ -1163,7 +1196,8 @@
       rutas.forEach(r => {
         const opt = document.createElement('option');
         opt.value = r.archivo;
-        opt.textContent = r.nombre;
+        opt.textContent = r.etiqueta || formatearNombreRutaVisible(r.nombre, r.esMemorial);
+        opt.dataset.memorial = r.esMemorial ? '1' : '0';
         selectorRuta.appendChild(opt);
       });
       selectorRuta.disabled = false;
@@ -1182,13 +1216,18 @@
 
     selectorSubcarpeta.addEventListener('change', (e) => cargarRutasDeSubcarpeta(e.target.value));
 
-    async function cargarRutaDelRepo(archivo, nombreEtiqueta) {
+    async function cargarRutaDelRepo(archivo, nombreEtiqueta, esMemorialMarcado = false) {
       if (!archivo) return;
       try {
         const resp = await fetch(archivo);
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
         const texto = await resp.text();
-        agregarRutaAlVisor(texto, nombreEtiqueta || obtenerNombreArchivoDescarga(archivo), true);
+        const nombreBase = (nombreEtiqueta || obtenerNombreArchivoDescarga(archivo))
+          .replace(/\.gpx$/i, '')
+          .replace(/\s*\u2020\s*$/, '')
+          .trim();
+        const esMemorial = Boolean(esMemorialMarcado) || llevaCruzMemorial(nombreBase, archivo);
+        agregarRutaAlVisor(texto, nombreBase, true, esMemorial);
       } catch (err) {
         console.error('Error cargando GPX:', err);
       }
@@ -1251,7 +1290,8 @@
 
     selectorRuta.addEventListener('change', (e) => {
       const opt = e.target.selectedOptions[0];
-      cargarRutaDelRepo(e.target.value, opt ? opt.textContent : '');
+      const memorial = opt?.dataset?.memorial === '1';
+      cargarRutaDelRepo(e.target.value, opt ? opt.textContent : '', memorial);
     });
 
     document.getElementById('archivo-local').addEventListener('change', async (e) => {
@@ -1264,7 +1304,8 @@
 
       for (const file of files) {
         const texto = await file.text();
-        agregarRutaAlVisor(texto, formatearNombreEtiqueta(file.name), false);
+        const nombreBase = formatearNombreEtiqueta(file.name);
+        agregarRutaAlVisor(texto, nombreBase, false, llevaCruzMemorial(nombreBase, file.name));
       }
       enfocarRutas(rutasCargadas.filter(r => r.visible));
       if (esPantallaMovil()) setPanelOculto(true);
