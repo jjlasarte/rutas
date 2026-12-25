@@ -3,7 +3,7 @@
 <head>
   <script>
     (function () {
-      const VERSION_APP = '2026-12-25-4'; // Cambia este valor al subir cada actualización
+      const VERSION_APP = '2026-12-25-1'; // Cambia este valor al subir cada actualización
       const url = new URL(window.location.href);
 
       if (url.searchParams.get('v') !== VERSION_APP) {
@@ -839,8 +839,6 @@
         pendienteCentrarMapbox = false;
         mbMap.resize();
         if (debeCentrar) requestAnimationFrame(() => enfocarRutas(rutasCargadas.filter(r => r.visible)));
-      } else if (motorActual === 'mapbox') {
-        consultarMiUbicacionUnaVez();
       }
     }
 
@@ -1839,7 +1837,6 @@
       aplicarEstiloRelieve();
       asegurarCapasExtraEnMapa(mlMap);
       inicializarSelectorActividades();
-      consultarMiUbicacionUnaVez(); // Centra una sola vez en tu ubicación al abrir o actualizar
     });
   </script>
 </body>
