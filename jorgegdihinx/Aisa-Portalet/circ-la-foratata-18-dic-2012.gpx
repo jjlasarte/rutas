@@ -1,0 +1,1020 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx creator="Wikiloc - https://www.wikiloc.com" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Wikiloc - Vuelta a la Foratata con esquís 18 dic 2012</name>
+    <link href="https://www.wikiloc.com/back-country-skiing-trails/vuelta-a-la-foratata-con-esquis-18-dic-2012-3741493">
+      <text>Vuelta a la Foratata con esquís 18 dic 2012 - Wikiloc on Wikiloc</text>
+    </link>
+    <time>2012-12-18T15:22:07Z</time>
+  </metadata>
+  <trk>
+    <name>Vuelta a la Foratata con esquís 18 dic 2012 - Wikiloc</name>
+    <cmt></cmt>
+    <desc></desc>
+    <trkseg>
+      <trkpt lat="42.779131" lon="-0.355803">
+        <ele>1615.791</ele>
+        <time>2012-12-18T08:50:30Z</time>
+      </trkpt>
+      <trkpt lat="42.779074" lon="-0.355971">
+        <ele>1613.781</ele>
+        <time>2012-12-18T08:55:38Z</time>
+      </trkpt>
+      <trkpt lat="42.779258" lon="-0.355348">
+        <ele>1623.119</ele>
+        <time>2012-12-18T08:56:48Z</time>
+      </trkpt>
+      <trkpt lat="42.779535" lon="-0.355025">
+        <ele>1627.607</ele>
+        <time>2012-12-18T08:57:43Z</time>
+      </trkpt>
+      <trkpt lat="42.779072" lon="-0.354116">
+        <ele>1635.652</ele>
+        <time>2012-12-18T08:59:45Z</time>
+      </trkpt>
+      <trkpt lat="42.779373" lon="-0.352097">
+        <ele>1642.526</ele>
+        <time>2012-12-18T09:04:12Z</time>
+      </trkpt>
+      <trkpt lat="42.779199" lon="-0.351560">
+        <ele>1641.953</ele>
+        <time>2012-12-18T09:04:47Z</time>
+      </trkpt>
+      <trkpt lat="42.779775" lon="-0.350735">
+        <ele>1638.460</ele>
+        <time>2012-12-18T09:05:34Z</time>
+      </trkpt>
+      <trkpt lat="42.780025" lon="-0.350613">
+        <ele>1638.853</ele>
+        <time>2012-12-18T09:05:49Z</time>
+      </trkpt>
+      <trkpt lat="42.780410" lon="-0.349429">
+        <ele>1644.668</ele>
+        <time>2012-12-18T09:07:05Z</time>
+      </trkpt>
+      <trkpt lat="42.781059" lon="-0.348715">
+        <ele>1653.642</ele>
+        <time>2012-12-18T09:09:43Z</time>
+      </trkpt>
+      <trkpt lat="42.781103" lon="-0.348356">
+        <ele>1658.413</ele>
+        <time>2012-12-18T09:10:27Z</time>
+      </trkpt>
+      <trkpt lat="42.781327" lon="-0.348349">
+        <ele>1666.543</ele>
+        <time>2012-12-18T09:11:05Z</time>
+      </trkpt>
+      <trkpt lat="42.781343" lon="-0.347992">
+        <ele>1673.007</ele>
+        <time>2012-12-18T09:11:36Z</time>
+      </trkpt>
+      <trkpt lat="42.780952" lon="-0.347433">
+        <ele>1677.607</ele>
+        <time>2012-12-18T09:12:39Z</time>
+      </trkpt>
+      <trkpt lat="42.781283" lon="-0.346930">
+        <ele>1692.874</ele>
+        <time>2012-12-18T09:13:58Z</time>
+      </trkpt>
+      <trkpt lat="42.781500" lon="-0.346912">
+        <ele>1699.798</ele>
+        <time>2012-12-18T09:14:46Z</time>
+      </trkpt>
+      <trkpt lat="42.781673" lon="-0.346268">
+        <ele>1713.485</ele>
+        <time>2012-12-18T09:16:15Z</time>
+      </trkpt>
+      <trkpt lat="42.781495" lon="-0.345692">
+        <ele>1726.042</ele>
+        <time>2012-12-18T09:17:29Z</time>
+      </trkpt>
+      <trkpt lat="42.781617" lon="-0.345613">
+        <ele>1729.095</ele>
+        <time>2012-12-18T09:17:50Z</time>
+      </trkpt>
+      <trkpt lat="42.781686" lon="-0.344971">
+        <ele>1742.210</ele>
+        <time>2012-12-18T09:19:05Z</time>
+      </trkpt>
+      <trkpt lat="42.781531" lon="-0.344840">
+        <ele>1744.514</ele>
+        <time>2012-12-18T09:19:45Z</time>
+      </trkpt>
+      <trkpt lat="42.782096" lon="-0.344882">
+        <ele>1761.683</ele>
+        <time>2012-12-18T09:22:02Z</time>
+      </trkpt>
+      <trkpt lat="42.781986" lon="-0.344400">
+        <ele>1775.525</ele>
+        <time>2012-12-18T09:23:14Z</time>
+      </trkpt>
+      <trkpt lat="42.781683" lon="-0.344172">
+        <ele>1781.917</ele>
+        <time>2012-12-18T09:24:07Z</time>
+      </trkpt>
+      <trkpt lat="42.781959" lon="-0.344027">
+        <ele>1791.907</ele>
+        <time>2012-12-18T09:25:13Z</time>
+      </trkpt>
+      <trkpt lat="42.781574" lon="-0.343700">
+        <ele>1799.451</ele>
+        <time>2012-12-18T09:26:37Z</time>
+      </trkpt>
+      <trkpt lat="42.781699" lon="-0.343352">
+        <ele>1810.375</ele>
+        <time>2012-12-18T09:27:43Z</time>
+      </trkpt>
+      <trkpt lat="42.781761" lon="-0.343440">
+        <ele>1811.832</ele>
+        <time>2012-12-18T09:28:11Z</time>
+      </trkpt>
+      <trkpt lat="42.782246" lon="-0.343313">
+        <ele>1827.839</ele>
+        <time>2012-12-18T09:29:41Z</time>
+      </trkpt>
+      <trkpt lat="42.782558" lon="-0.343449">
+        <ele>1834.522</ele>
+        <time>2012-12-18T09:33:53Z</time>
+      </trkpt>
+      <trkpt lat="42.782782" lon="-0.342690">
+        <ele>1799.587</ele>
+        <time>2012-12-18T09:38:48Z</time>
+      </trkpt>
+      <trkpt lat="42.782510" lon="-0.342346">
+        <ele>1787.091</ele>
+        <time>2012-12-18T09:39:09Z</time>
+      </trkpt>
+      <trkpt lat="42.782774" lon="-0.342143">
+        <ele>1771.069</ele>
+        <time>2012-12-18T09:41:07Z</time>
+      </trkpt>
+      <trkpt lat="42.783054" lon="-0.341328">
+        <ele>1745.204</ele>
+        <time>2012-12-18T09:41:42Z</time>
+      </trkpt>
+      <trkpt lat="42.782856" lon="-0.340448">
+        <ele>1717.124</ele>
+        <time>2012-12-18T09:43:43Z</time>
+      </trkpt>
+      <trkpt lat="42.782662" lon="-0.340500">
+        <ele>1716.207</ele>
+        <time>2012-12-18T09:43:55Z</time>
+      </trkpt>
+      <trkpt lat="42.782531" lon="-0.340261">
+        <ele>1704.039</ele>
+        <time>2012-12-18T09:44:06Z</time>
+      </trkpt>
+      <trkpt lat="42.782583" lon="-0.339862">
+        <ele>1690.213</ele>
+        <time>2012-12-18T09:44:19Z</time>
+      </trkpt>
+      <trkpt lat="42.783189" lon="-0.339397">
+        <ele>1682.550</ele>
+        <time>2012-12-18T09:44:35Z</time>
+      </trkpt>
+      <trkpt lat="42.783455" lon="-0.338876">
+        <ele>1676.987</ele>
+        <time>2012-12-18T09:50:31Z</time>
+      </trkpt>
+      <trkpt lat="42.784287" lon="-0.338713">
+        <ele>1686.040</ele>
+        <time>2012-12-18T09:52:32Z</time>
+      </trkpt>
+      <trkpt lat="42.784955" lon="-0.337610">
+        <ele>1673.545</ele>
+        <time>2012-12-18T09:55:52Z</time>
+      </trkpt>
+      <trkpt lat="42.786028" lon="-0.337225">
+        <ele>1667.579</ele>
+        <time>2012-12-18T10:00:47Z</time>
+      </trkpt>
+      <trkpt lat="42.786641" lon="-0.337290">
+        <ele>1664.575</ele>
+        <time>2012-12-18T10:01:20Z</time>
+      </trkpt>
+      <trkpt lat="42.787141" lon="-0.337651">
+        <ele>1670.228</ele>
+        <time>2012-12-18T10:02:07Z</time>
+      </trkpt>
+      <trkpt lat="42.787724" lon="-0.337727">
+        <ele>1674.220</ele>
+        <time>2012-12-18T10:03:17Z</time>
+      </trkpt>
+      <trkpt lat="42.788325" lon="-0.337394">
+        <ele>1685.107</ele>
+        <time>2012-12-18T10:05:42Z</time>
+      </trkpt>
+      <trkpt lat="42.788669" lon="-0.337415">
+        <ele>1686.850</ele>
+        <time>2012-12-18T10:07:34Z</time>
+      </trkpt>
+      <trkpt lat="42.788915" lon="-0.337758">
+        <ele>1693.944</ele>
+        <time>2012-12-18T10:09:11Z</time>
+      </trkpt>
+      <trkpt lat="42.788732" lon="-0.337919">
+        <ele>1699.511</ele>
+        <time>2012-12-18T10:10:00Z</time>
+      </trkpt>
+      <trkpt lat="42.788920" lon="-0.338592">
+        <ele>1721.138</ele>
+        <time>2012-12-18T10:12:10Z</time>
+      </trkpt>
+      <trkpt lat="42.789468" lon="-0.338966">
+        <ele>1732.371</ele>
+        <time>2012-12-18T10:13:30Z</time>
+      </trkpt>
+      <trkpt lat="42.789604" lon="-0.339000">
+        <ele>1737.496</ele>
+        <time>2012-12-18T10:13:50Z</time>
+      </trkpt>
+      <trkpt lat="42.789630" lon="-0.338808">
+        <ele>1736.530</ele>
+        <time>2012-12-18T10:14:05Z</time>
+      </trkpt>
+      <trkpt lat="42.789861" lon="-0.339255">
+        <ele>1748.273</ele>
+        <time>2012-12-18T10:15:16Z</time>
+      </trkpt>
+      <trkpt lat="42.790096" lon="-0.339123">
+        <ele>1757.785</ele>
+        <time>2012-12-18T10:16:03Z</time>
+      </trkpt>
+      <trkpt lat="42.790322" lon="-0.339578">
+        <ele>1770.113</ele>
+        <time>2012-12-18T10:17:17Z</time>
+      </trkpt>
+      <trkpt lat="42.790458" lon="-0.339508">
+        <ele>1775.107</ele>
+        <time>2012-12-18T10:17:38Z</time>
+      </trkpt>
+      <trkpt lat="42.790393" lon="-0.339776">
+        <ele>1777.220</ele>
+        <time>2012-12-18T10:18:21Z</time>
+      </trkpt>
+      <trkpt lat="42.790693" lon="-0.339788">
+        <ele>1787.644</ele>
+        <time>2012-12-18T10:19:11Z</time>
+      </trkpt>
+      <trkpt lat="42.790724" lon="-0.340030">
+        <ele>1791.721</ele>
+        <time>2012-12-18T10:19:46Z</time>
+      </trkpt>
+      <trkpt lat="42.791287" lon="-0.340313">
+        <ele>1813.478</ele>
+        <time>2012-12-18T10:21:26Z</time>
+      </trkpt>
+      <trkpt lat="42.791693" lon="-0.341056">
+        <ele>1837.561</ele>
+        <time>2012-12-18T10:24:01Z</time>
+      </trkpt>
+      <trkpt lat="42.792643" lon="-0.340652">
+        <ele>1836.826</ele>
+        <time>2012-12-18T10:32:49Z</time>
+      </trkpt>
+      <trkpt lat="42.793709" lon="-0.340906">
+        <ele>1816.530</ele>
+        <time>2012-12-18T10:33:17Z</time>
+      </trkpt>
+      <trkpt lat="42.794926" lon="-0.340266">
+        <ele>1786.055</ele>
+        <time>2012-12-18T10:35:17Z</time>
+      </trkpt>
+      <trkpt lat="42.795154" lon="-0.340334">
+        <ele>1783.407</ele>
+        <time>2012-12-18T10:35:36Z</time>
+      </trkpt>
+      <trkpt lat="42.795322" lon="-0.340057">
+        <ele>1773.017</ele>
+        <time>2012-12-18T10:35:50Z</time>
+      </trkpt>
+      <trkpt lat="42.795620" lon="-0.340095">
+        <ele>1768.807</ele>
+        <time>2012-12-18T10:35:59Z</time>
+      </trkpt>
+      <trkpt lat="42.796095" lon="-0.339869">
+        <ele>1746.068</ele>
+        <time>2012-12-18T10:36:22Z</time>
+      </trkpt>
+      <trkpt lat="42.796527" lon="-0.339455">
+        <ele>1719.312</ele>
+        <time>2012-12-18T10:36:44Z</time>
+      </trkpt>
+      <trkpt lat="42.797014" lon="-0.339394">
+        <ele>1701.299</ele>
+        <time>2012-12-18T10:37:04Z</time>
+      </trkpt>
+      <trkpt lat="42.797265" lon="-0.339133">
+        <ele>1691.196</ele>
+        <time>2012-12-18T10:37:14Z</time>
+      </trkpt>
+      <trkpt lat="42.797445" lon="-0.339171">
+        <ele>1688.379</ele>
+        <time>2012-12-18T10:37:23Z</time>
+      </trkpt>
+      <trkpt lat="42.797846" lon="-0.339708">
+        <ele>1685.214</ele>
+        <time>2012-12-18T10:39:38Z</time>
+      </trkpt>
+      <trkpt lat="42.797953" lon="-0.339358">
+        <ele>1672.588</ele>
+        <time>2012-12-18T10:41:43Z</time>
+      </trkpt>
+      <trkpt lat="42.798204" lon="-0.339444">
+        <ele>1662.639</ele>
+        <time>2012-12-18T10:42:01Z</time>
+      </trkpt>
+      <trkpt lat="42.798329" lon="-0.338516">
+        <ele>1640.401</ele>
+        <time>2012-12-18T10:43:25Z</time>
+      </trkpt>
+      <trkpt lat="42.798209" lon="-0.338229">
+        <ele>1634.521</ele>
+        <time>2012-12-18T10:43:38Z</time>
+      </trkpt>
+      <trkpt lat="42.798457" lon="-0.338035">
+        <ele>1626.807</ele>
+        <time>2012-12-18T10:43:46Z</time>
+      </trkpt>
+      <trkpt lat="42.799596" lon="-0.338773">
+        <ele>1607.376</ele>
+        <time>2012-12-18T10:44:12Z</time>
+      </trkpt>
+      <trkpt lat="42.800411" lon="-0.339577">
+        <ele>1610.470</ele>
+        <time>2012-12-18T10:53:36Z</time>
+      </trkpt>
+      <trkpt lat="42.801189" lon="-0.339858">
+        <ele>1612.187</ele>
+        <time>2012-12-18T10:56:12Z</time>
+      </trkpt>
+      <trkpt lat="42.801645" lon="-0.340195">
+        <ele>1614.194</ele>
+        <time>2012-12-18T10:58:03Z</time>
+      </trkpt>
+      <trkpt lat="42.801607" lon="-0.340350">
+        <ele>1621.037</ele>
+        <time>2012-12-18T10:58:49Z</time>
+      </trkpt>
+      <trkpt lat="42.801281" lon="-0.340368">
+        <ele>1627.052</ele>
+        <time>2012-12-18T10:59:45Z</time>
+      </trkpt>
+      <trkpt lat="42.801677" lon="-0.341040">
+        <ele>1643.586</ele>
+        <time>2012-12-18T11:01:51Z</time>
+      </trkpt>
+      <trkpt lat="42.801710" lon="-0.341282">
+        <ele>1650.021</ele>
+        <time>2012-12-18T11:02:43Z</time>
+      </trkpt>
+      <trkpt lat="42.801429" lon="-0.341363">
+        <ele>1656.841</ele>
+        <time>2012-12-18T11:04:24Z</time>
+      </trkpt>
+      <trkpt lat="42.801811" lon="-0.342153">
+        <ele>1669.505</ele>
+        <time>2012-12-18T11:09:32Z</time>
+      </trkpt>
+      <trkpt lat="42.801622" lon="-0.342410">
+        <ele>1678.507</ele>
+        <time>2012-12-18T11:10:17Z</time>
+      </trkpt>
+      <trkpt lat="42.801789" lon="-0.342781">
+        <ele>1687.385</ele>
+        <time>2012-12-18T11:11:04Z</time>
+      </trkpt>
+      <trkpt lat="42.801513" lon="-0.342928">
+        <ele>1695.849</ele>
+        <time>2012-12-18T11:11:45Z</time>
+      </trkpt>
+      <trkpt lat="42.801926" lon="-0.343429">
+        <ele>1708.336</ele>
+        <time>2012-12-18T11:13:53Z</time>
+      </trkpt>
+      <trkpt lat="42.801755" lon="-0.343621">
+        <ele>1717.993</ele>
+        <time>2012-12-18T11:14:32Z</time>
+      </trkpt>
+      <trkpt lat="42.801917" lon="-0.343795">
+        <ele>1721.956</ele>
+        <time>2012-12-18T11:15:06Z</time>
+      </trkpt>
+      <trkpt lat="42.801291" lon="-0.343986">
+        <ele>1742.561</ele>
+        <time>2012-12-18T11:16:45Z</time>
+      </trkpt>
+      <trkpt lat="42.801888" lon="-0.344934">
+        <ele>1763.915</ele>
+        <time>2012-12-18T11:18:50Z</time>
+      </trkpt>
+      <trkpt lat="42.802016" lon="-0.345405">
+        <ele>1775.991</ele>
+        <time>2012-12-18T11:19:41Z</time>
+      </trkpt>
+      <trkpt lat="42.802318" lon="-0.345396">
+        <ele>1775.881</ele>
+        <time>2012-12-18T11:20:32Z</time>
+      </trkpt>
+      <trkpt lat="42.802554" lon="-0.345767">
+        <ele>1790.319</ele>
+        <time>2012-12-18T11:21:24Z</time>
+      </trkpt>
+      <trkpt lat="42.802896" lon="-0.345972">
+        <ele>1799.307</ele>
+        <time>2012-12-18T11:22:22Z</time>
+      </trkpt>
+      <trkpt lat="42.802476" lon="-0.346783">
+        <ele>1824.662</ele>
+        <time>2012-12-18T11:24:14Z</time>
+      </trkpt>
+      <trkpt lat="42.802460" lon="-0.347794">
+        <ele>1842.916</ele>
+        <time>2012-12-18T11:25:58Z</time>
+      </trkpt>
+      <trkpt lat="42.802706" lon="-0.348297">
+        <ele>1842.613</ele>
+        <time>2012-12-18T11:26:33Z</time>
+      </trkpt>
+      <trkpt lat="42.802775" lon="-0.348924">
+        <ele>1842.030</ele>
+        <time>2012-12-18T11:27:09Z</time>
+      </trkpt>
+      <trkpt lat="42.802638" lon="-0.350209">
+        <ele>1844.523</ele>
+        <time>2012-12-18T11:28:46Z</time>
+      </trkpt>
+      <trkpt lat="42.802033" lon="-0.351686">
+        <ele>1846.728</ele>
+        <time>2012-12-18T11:30:50Z</time>
+      </trkpt>
+      <trkpt lat="42.802025" lon="-0.352701">
+        <ele>1847.972</ele>
+        <time>2012-12-18T11:32:39Z</time>
+      </trkpt>
+      <trkpt lat="42.802161" lon="-0.352661">
+        <ele>1847.785</ele>
+        <time>2012-12-18T11:39:24Z</time>
+      </trkpt>
+      <trkpt lat="42.801351" lon="-0.352632">
+        <ele>1856.489</ele>
+        <time>2012-12-18T11:40:48Z</time>
+      </trkpt>
+      <trkpt lat="42.800805" lon="-0.351797">
+        <ele>1872.217</ele>
+        <time>2012-12-18T11:42:14Z</time>
+      </trkpt>
+      <trkpt lat="42.800772" lon="-0.351396">
+        <ele>1881.707</ele>
+        <time>2012-12-18T11:43:14Z</time>
+      </trkpt>
+      <trkpt lat="42.800611" lon="-0.351227">
+        <ele>1888.611</ele>
+        <time>2012-12-18T11:43:55Z</time>
+      </trkpt>
+      <trkpt lat="42.800684" lon="-0.350868">
+        <ele>1894.315</ele>
+        <time>2012-12-18T11:44:34Z</time>
+      </trkpt>
+      <trkpt lat="42.798529" lon="-0.349295">
+        <ele>1932.272</ele>
+        <time>2012-12-18T11:49:09Z</time>
+      </trkpt>
+      <trkpt lat="42.797677" lon="-0.349172">
+        <ele>1942.549</ele>
+        <time>2012-12-18T11:50:29Z</time>
+      </trkpt>
+      <trkpt lat="42.797076" lon="-0.348838">
+        <ele>1951.642</ele>
+        <time>2012-12-18T11:52:18Z</time>
+      </trkpt>
+      <trkpt lat="42.795398" lon="-0.349034">
+        <ele>1958.627</ele>
+        <time>2012-12-18T11:54:21Z</time>
+      </trkpt>
+      <trkpt lat="42.795171" lon="-0.348992">
+        <ele>1962.051</ele>
+        <time>2012-12-18T11:55:20Z</time>
+      </trkpt>
+      <trkpt lat="42.795100" lon="-0.348807">
+        <ele>1964.477</ele>
+        <time>2012-12-18T11:55:39Z</time>
+      </trkpt>
+      <trkpt lat="42.794806" lon="-0.348878">
+        <ele>1970.161</ele>
+        <time>2012-12-18T11:56:27Z</time>
+      </trkpt>
+      <trkpt lat="42.794825" lon="-0.348699">
+        <ele>1973.027</ele>
+        <time>2012-12-18T11:56:47Z</time>
+      </trkpt>
+      <trkpt lat="42.794658" lon="-0.348707">
+        <ele>1977.207</ele>
+        <time>2012-12-18T11:57:41Z</time>
+      </trkpt>
+      <trkpt lat="42.794639" lon="-0.348347">
+        <ele>1983.370</ele>
+        <time>2012-12-18T11:58:21Z</time>
+      </trkpt>
+      <trkpt lat="42.794199" lon="-0.347930">
+        <ele>1993.444</ele>
+        <time>2012-12-18T11:59:33Z</time>
+      </trkpt>
+      <trkpt lat="42.793890" lon="-0.347834">
+        <ele>2002.251</ele>
+        <time>2012-12-18T12:00:36Z</time>
+      </trkpt>
+      <trkpt lat="42.793752" lon="-0.346963">
+        <ele>2018.258</ele>
+        <time>2012-12-18T12:02:28Z</time>
+      </trkpt>
+      <trkpt lat="42.793860" lon="-0.346644">
+        <ele>2023.061</ele>
+        <time>2012-12-18T12:03:27Z</time>
+      </trkpt>
+      <trkpt lat="42.793507" lon="-0.346633">
+        <ele>2037.386</ele>
+        <time>2012-12-18T12:06:30Z</time>
+      </trkpt>
+      <trkpt lat="42.793380" lon="-0.346143">
+        <ele>2044.490</ele>
+        <time>2012-12-18T12:07:50Z</time>
+      </trkpt>
+      <trkpt lat="42.792948" lon="-0.346218">
+        <ele>2059.635</ele>
+        <time>2012-12-18T12:12:50Z</time>
+      </trkpt>
+      <trkpt lat="42.792802" lon="-0.346842">
+        <ele>2073.886</ele>
+        <time>2012-12-18T12:15:14Z</time>
+      </trkpt>
+      <trkpt lat="42.792753" lon="-0.346710">
+        <ele>2076.114</ele>
+        <time>2012-12-18T12:15:33Z</time>
+      </trkpt>
+      <trkpt lat="42.792613" lon="-0.346913">
+        <ele>2082.607</ele>
+        <time>2012-12-18T12:16:13Z</time>
+      </trkpt>
+      <trkpt lat="42.792443" lon="-0.346682">
+        <ele>2089.516</ele>
+        <time>2012-12-18T12:17:00Z</time>
+      </trkpt>
+      <trkpt lat="42.792291" lon="-0.347059">
+        <ele>2095.450</ele>
+        <time>2012-12-18T12:17:53Z</time>
+      </trkpt>
+      <trkpt lat="42.792094" lon="-0.346623">
+        <ele>2103.357</ele>
+        <time>2012-12-18T12:18:58Z</time>
+      </trkpt>
+      <trkpt lat="42.791651" lon="-0.347070">
+        <ele>2116.844</ele>
+        <time>2012-12-18T12:20:31Z</time>
+      </trkpt>
+      <trkpt lat="42.790959" lon="-0.347465">
+        <ele>2120.087</ele>
+        <time>2012-12-18T12:21:55Z</time>
+      </trkpt>
+      <trkpt lat="42.790727" lon="-0.347856">
+        <ele>2126.842</ele>
+        <time>2012-12-18T12:22:39Z</time>
+      </trkpt>
+      <trkpt lat="42.790610" lon="-0.347845">
+        <ele>2129.436</ele>
+        <time>2012-12-18T12:23:08Z</time>
+      </trkpt>
+      <trkpt lat="42.790611" lon="-0.348174">
+        <ele>2136.621</ele>
+        <time>2012-12-18T12:23:56Z</time>
+      </trkpt>
+      <trkpt lat="42.790319" lon="-0.348494">
+        <ele>2157.141</ele>
+        <time>2012-12-18T12:26:52Z</time>
+      </trkpt>
+      <trkpt lat="42.789397" lon="-0.348400">
+        <ele>2182.705</ele>
+        <time>2012-12-18T12:31:31Z</time>
+      </trkpt>
+      <trkpt lat="42.788517" lon="-0.347926">
+        <ele>2202.107</ele>
+        <time>2012-12-18T12:37:06Z</time>
+      </trkpt>
+      <trkpt lat="42.788340" lon="-0.347476">
+        <ele>2209.315</ele>
+        <time>2012-12-18T12:38:24Z</time>
+      </trkpt>
+      <trkpt lat="42.788235" lon="-0.347531">
+        <ele>2204.739</ele>
+        <time>2012-12-18T12:41:56Z</time>
+      </trkpt>
+      <trkpt lat="42.788649" lon="-0.348299">
+        <ele>2211.386</ele>
+        <time>2012-12-18T12:47:53Z</time>
+      </trkpt>
+      <trkpt lat="42.788443" lon="-0.348291">
+        <ele>2217.653</ele>
+        <time>2012-12-18T12:48:40Z</time>
+      </trkpt>
+      <trkpt lat="42.788540" lon="-0.348451">
+        <ele>2219.126</ele>
+        <time>2012-12-18T12:49:20Z</time>
+      </trkpt>
+      <trkpt lat="42.788417" lon="-0.348560">
+        <ele>2217.161</ele>
+        <time>2012-12-18T12:50:10Z</time>
+      </trkpt>
+      <trkpt lat="42.788729" lon="-0.348846">
+        <ele>2230.415</ele>
+        <time>2012-12-18T12:53:50Z</time>
+      </trkpt>
+      <trkpt lat="42.788854" lon="-0.349246">
+        <ele>2247.583</ele>
+        <time>2012-12-18T12:57:24Z</time>
+      </trkpt>
+      <trkpt lat="42.788742" lon="-0.349660">
+        <ele>2266.725</ele>
+        <time>2012-12-18T13:14:35Z</time>
+      </trkpt>
+      <trkpt lat="42.788872" lon="-0.349904">
+        <ele>2272.017</ele>
+        <time>2012-12-18T13:18:30Z</time>
+      </trkpt>
+      <trkpt lat="42.788739" lon="-0.349684">
+        <ele>2267.207</ele>
+        <time>2012-12-18T13:22:36Z</time>
+      </trkpt>
+      <trkpt lat="42.788836" lon="-0.349268">
+        <ele>2248.351</ele>
+        <time>2012-12-18T13:32:25Z</time>
+      </trkpt>
+      <trkpt lat="42.788734" lon="-0.348835">
+        <ele>2230.215</ele>
+        <time>2012-12-18T13:35:27Z</time>
+      </trkpt>
+      <trkpt lat="42.788435" lon="-0.348507">
+        <ele>2218.192</ele>
+        <time>2012-12-18T13:45:19Z</time>
+      </trkpt>
+      <trkpt lat="42.788577" lon="-0.348225">
+        <ele>2210.639</ele>
+        <time>2012-12-18T13:45:56Z</time>
+      </trkpt>
+      <trkpt lat="42.788910" lon="-0.348128">
+        <ele>2195.012</ele>
+        <time>2012-12-18T13:46:53Z</time>
+      </trkpt>
+      <trkpt lat="42.789454" lon="-0.348473">
+        <ele>2183.847</ele>
+        <time>2012-12-18T13:47:07Z</time>
+      </trkpt>
+      <trkpt lat="42.790207" lon="-0.348500">
+        <ele>2161.071</ele>
+        <time>2012-12-18T13:48:50Z</time>
+      </trkpt>
+      <trkpt lat="42.790481" lon="-0.348325">
+        <ele>2146.727</ele>
+        <time>2012-12-18T13:49:07Z</time>
+      </trkpt>
+      <trkpt lat="42.790929" lon="-0.347499">
+        <ele>2121.068</ele>
+        <time>2012-12-18T13:49:44Z</time>
+      </trkpt>
+      <trkpt lat="42.791970" lon="-0.346785">
+        <ele>2109.014</ele>
+        <time>2012-12-18T13:50:55Z</time>
+      </trkpt>
+      <trkpt lat="42.792612" lon="-0.346836">
+        <ele>2082.507</ele>
+        <time>2012-12-18T13:51:18Z</time>
+      </trkpt>
+      <trkpt lat="42.793027" lon="-0.346420">
+        <ele>2059.985</ele>
+        <time>2012-12-18T13:51:37Z</time>
+      </trkpt>
+      <trkpt lat="42.793394" lon="-0.346272">
+        <ele>2044.519</ele>
+        <time>2012-12-18T13:51:47Z</time>
+      </trkpt>
+      <trkpt lat="42.793780" lon="-0.346956">
+        <ele>2017.226</ele>
+        <time>2012-12-18T13:53:37Z</time>
+      </trkpt>
+      <trkpt lat="42.793957" lon="-0.347688">
+        <ele>2003.233</ele>
+        <time>2012-12-18T13:53:51Z</time>
+      </trkpt>
+      <trkpt lat="42.794722" lon="-0.348789">
+        <ele>1974.246</ele>
+        <time>2012-12-18T13:54:58Z</time>
+      </trkpt>
+      <trkpt lat="42.795691" lon="-0.349049">
+        <ele>1956.471</ele>
+        <time>2012-12-18T13:55:16Z</time>
+      </trkpt>
+      <trkpt lat="42.797145" lon="-0.348895">
+        <ele>1950.615</ele>
+        <time>2012-12-18T13:56:17Z</time>
+      </trkpt>
+      <trkpt lat="42.797627" lon="-0.349227">
+        <ele>1943.639</ele>
+        <time>2012-12-18T13:56:33Z</time>
+      </trkpt>
+      <trkpt lat="42.798472" lon="-0.349345">
+        <ele>1933.101</ele>
+        <time>2012-12-18T13:56:50Z</time>
+      </trkpt>
+      <trkpt lat="42.799605" lon="-0.350044">
+        <ele>1919.221</ele>
+        <time>2012-12-18T13:58:20Z</time>
+      </trkpt>
+      <trkpt lat="42.800475" lon="-0.350938">
+        <ele>1897.707</ele>
+        <time>2012-12-18T13:58:43Z</time>
+      </trkpt>
+      <trkpt lat="42.801009" lon="-0.352201">
+        <ele>1865.316</ele>
+        <time>2012-12-18T13:59:12Z</time>
+      </trkpt>
+      <trkpt lat="42.801939" lon="-0.353742">
+        <ele>1849.030</ele>
+        <time>2012-12-18T14:08:26Z</time>
+      </trkpt>
+      <trkpt lat="42.801744" lon="-0.354704">
+        <ele>1853.517</ele>
+        <time>2012-12-18T14:11:19Z</time>
+      </trkpt>
+      <trkpt lat="42.801707" lon="-0.356670">
+        <ele>1884.744</ele>
+        <time>2012-12-18T14:14:48Z</time>
+      </trkpt>
+      <trkpt lat="42.801438" lon="-0.356846">
+        <ele>1892.147</ele>
+        <time>2012-12-18T14:15:31Z</time>
+      </trkpt>
+      <trkpt lat="42.801686" lon="-0.357128">
+        <ele>1899.982</ele>
+        <time>2012-12-18T14:16:27Z</time>
+      </trkpt>
+      <trkpt lat="42.801363" lon="-0.357276">
+        <ele>1908.186</ele>
+        <time>2012-12-18T14:17:07Z</time>
+      </trkpt>
+      <trkpt lat="42.801703" lon="-0.357572">
+        <ele>1913.313</ele>
+        <time>2012-12-18T14:18:00Z</time>
+      </trkpt>
+      <trkpt lat="42.801389" lon="-0.357704">
+        <ele>1923.343</ele>
+        <time>2012-12-18T14:19:03Z</time>
+      </trkpt>
+      <trkpt lat="42.801508" lon="-0.358062">
+        <ele>1928.407</ele>
+        <time>2012-12-18T14:19:52Z</time>
+      </trkpt>
+      <trkpt lat="42.801274" lon="-0.357994">
+        <ele>1938.307</ele>
+        <time>2012-12-18T14:20:38Z</time>
+      </trkpt>
+      <trkpt lat="42.801367" lon="-0.358543">
+        <ele>1946.284</ele>
+        <time>2012-12-18T14:21:55Z</time>
+      </trkpt>
+      <trkpt lat="42.801211" lon="-0.358460">
+        <ele>1952.398</ele>
+        <time>2012-12-18T14:23:15Z</time>
+      </trkpt>
+      <trkpt lat="42.801087" lon="-0.358834">
+        <ele>1968.855</ele>
+        <time>2012-12-18T14:25:15Z</time>
+      </trkpt>
+      <trkpt lat="42.800945" lon="-0.358571">
+        <ele>1970.212</ele>
+        <time>2012-12-18T14:25:58Z</time>
+      </trkpt>
+      <trkpt lat="42.800893" lon="-0.358684">
+        <ele>1975.775</ele>
+        <time>2012-12-18T14:26:36Z</time>
+      </trkpt>
+      <trkpt lat="42.800838" lon="-0.358300">
+        <ele>1976.720</ele>
+        <time>2012-12-18T14:27:22Z</time>
+      </trkpt>
+      <trkpt lat="42.800666" lon="-0.358516">
+        <ele>1986.074</ele>
+        <time>2012-12-18T14:28:12Z</time>
+      </trkpt>
+      <trkpt lat="42.800286" lon="-0.357959">
+        <ele>2002.633</ele>
+        <time>2012-12-18T14:30:25Z</time>
+      </trkpt>
+      <trkpt lat="42.799926" lon="-0.358325">
+        <ele>2015.923</ele>
+        <time>2012-12-18T14:32:04Z</time>
+      </trkpt>
+      <trkpt lat="42.800073" lon="-0.359480">
+        <ele>2029.715</ele>
+        <time>2012-12-18T14:34:54Z</time>
+      </trkpt>
+      <trkpt lat="42.799841" lon="-0.359559">
+        <ele>2026.607</ele>
+        <time>2012-12-18T14:37:34Z</time>
+      </trkpt>
+      <trkpt lat="42.799070" lon="-0.357968">
+        <ele>2047.936</ele>
+        <time>2012-12-18T14:42:41Z</time>
+      </trkpt>
+      <trkpt lat="42.799172" lon="-0.357802">
+        <ele>2052.360</ele>
+        <time>2012-12-18T14:43:20Z</time>
+      </trkpt>
+      <trkpt lat="42.797932" lon="-0.357332">
+        <ele>2067.297</ele>
+        <time>2012-12-18T14:45:50Z</time>
+      </trkpt>
+      <trkpt lat="42.797783" lon="-0.357044">
+        <ele>2075.114</ele>
+        <time>2012-12-18T14:46:30Z</time>
+      </trkpt>
+      <trkpt lat="42.796249" lon="-0.357673">
+        <ele>2084.767</ele>
+        <time>2012-12-18T14:54:07Z</time>
+      </trkpt>
+      <trkpt lat="42.796379" lon="-0.357982">
+        <ele>2079.932</ele>
+        <time>2012-12-18T14:55:44Z</time>
+      </trkpt>
+      <trkpt lat="42.796258" lon="-0.358166">
+        <ele>2067.126</ele>
+        <time>2012-12-18T14:55:57Z</time>
+      </trkpt>
+      <trkpt lat="42.796059" lon="-0.358170">
+        <ele>2058.243</ele>
+        <time>2012-12-18T14:56:08Z</time>
+      </trkpt>
+      <trkpt lat="42.795704" lon="-0.359038">
+        <ele>2038.364</ele>
+        <time>2012-12-18T14:56:44Z</time>
+      </trkpt>
+      <trkpt lat="42.795486" lon="-0.358911">
+        <ele>2034.410</ele>
+        <time>2012-12-18T15:00:13Z</time>
+      </trkpt>
+      <trkpt lat="42.795210" lon="-0.359079">
+        <ele>2025.607</ele>
+        <time>2012-12-18T15:00:25Z</time>
+      </trkpt>
+      <trkpt lat="42.794554" lon="-0.358651">
+        <ele>2008.177</ele>
+        <time>2012-12-18T15:01:06Z</time>
+      </trkpt>
+      <trkpt lat="42.793686" lon="-0.358766">
+        <ele>1981.671</ele>
+        <time>2012-12-18T15:02:01Z</time>
+      </trkpt>
+      <trkpt lat="42.793345" lon="-0.358575">
+        <ele>1977.568</ele>
+        <time>2012-12-18T15:02:11Z</time>
+      </trkpt>
+      <trkpt lat="42.793105" lon="-0.358827">
+        <ele>1965.935</ele>
+        <time>2012-12-18T15:02:34Z</time>
+      </trkpt>
+      <trkpt lat="42.792743" lon="-0.358888">
+        <ele>1956.478</ele>
+        <time>2012-12-18T15:02:42Z</time>
+      </trkpt>
+      <trkpt lat="42.792599" lon="-0.358776">
+        <ele>1953.923</ele>
+        <time>2012-12-18T15:02:49Z</time>
+      </trkpt>
+      <trkpt lat="42.792265" lon="-0.358922">
+        <ele>1948.487</ele>
+        <time>2012-12-18T15:03:00Z</time>
+      </trkpt>
+      <trkpt lat="42.792028" lon="-0.358826">
+        <ele>1947.116</ele>
+        <time>2012-12-18T15:03:09Z</time>
+      </trkpt>
+      <trkpt lat="42.791596" lon="-0.358196">
+        <ele>1940.076</ele>
+        <time>2012-12-18T15:03:35Z</time>
+      </trkpt>
+      <trkpt lat="42.791344" lon="-0.358327">
+        <ele>1931.813</ele>
+        <time>2012-12-18T15:03:45Z</time>
+      </trkpt>
+      <trkpt lat="42.791061" lon="-0.358193">
+        <ele>1919.907</ele>
+        <time>2012-12-18T15:03:57Z</time>
+      </trkpt>
+      <trkpt lat="42.789865" lon="-0.358939">
+        <ele>1880.754</ele>
+        <time>2012-12-18T15:04:59Z</time>
+      </trkpt>
+      <trkpt lat="42.789526" lon="-0.358885">
+        <ele>1873.138</ele>
+        <time>2012-12-18T15:05:08Z</time>
+      </trkpt>
+      <trkpt lat="42.789119" lon="-0.358531">
+        <ele>1867.865</ele>
+        <time>2012-12-18T15:06:08Z</time>
+      </trkpt>
+      <trkpt lat="42.788692" lon="-0.358484">
+        <ele>1860.072</ele>
+        <time>2012-12-18T15:06:36Z</time>
+      </trkpt>
+      <trkpt lat="42.787995" lon="-0.358570">
+        <ele>1850.555</ele>
+        <time>2012-12-18T15:07:08Z</time>
+      </trkpt>
+      <trkpt lat="42.787301" lon="-0.358898">
+        <ele>1838.390</ele>
+        <time>2012-12-18T15:07:28Z</time>
+      </trkpt>
+      <trkpt lat="42.786790" lon="-0.358507">
+        <ele>1825.054</ele>
+        <time>2012-12-18T15:08:26Z</time>
+      </trkpt>
+      <trkpt lat="42.785745" lon="-0.358286">
+        <ele>1802.412</ele>
+        <time>2012-12-18T15:09:36Z</time>
+      </trkpt>
+      <trkpt lat="42.785424" lon="-0.358384">
+        <ele>1790.332</ele>
+        <time>2012-12-18T15:10:03Z</time>
+      </trkpt>
+      <trkpt lat="42.785309" lon="-0.358634">
+        <ele>1786.505</ele>
+        <time>2012-12-18T15:10:17Z</time>
+      </trkpt>
+      <trkpt lat="42.784974" lon="-0.358002">
+        <ele>1762.207</ele>
+        <time>2012-12-18T15:11:13Z</time>
+      </trkpt>
+      <trkpt lat="42.784984" lon="-0.357679">
+        <ele>1751.824</ele>
+        <time>2012-12-18T15:12:29Z</time>
+      </trkpt>
+      <trkpt lat="42.784165" lon="-0.356724">
+        <ele>1716.528</ele>
+        <time>2012-12-18T15:14:00Z</time>
+      </trkpt>
+      <trkpt lat="42.783549" lon="-0.356933">
+        <ele>1700.445</ele>
+        <time>2012-12-18T15:14:17Z</time>
+      </trkpt>
+      <trkpt lat="42.783227" lon="-0.357413">
+        <ele>1692.912</ele>
+        <time>2012-12-18T15:14:31Z</time>
+      </trkpt>
+      <trkpt lat="42.782069" lon="-0.357523">
+        <ele>1667.675</ele>
+        <time>2012-12-18T15:15:37Z</time>
+      </trkpt>
+      <trkpt lat="42.781825" lon="-0.357860">
+        <ele>1663.780</ele>
+        <time>2012-12-18T15:15:52Z</time>
+      </trkpt>
+      <trkpt lat="42.781475" lon="-0.357916">
+        <ele>1659.964</ele>
+        <time>2012-12-18T15:16:13Z</time>
+      </trkpt>
+      <trkpt lat="42.781107" lon="-0.358490">
+        <ele>1654.581</ele>
+        <time>2012-12-18T15:16:38Z</time>
+      </trkpt>
+      <trkpt lat="42.780372" lon="-0.358308">
+        <ele>1637.261</ele>
+        <time>2012-12-18T15:17:23Z</time>
+      </trkpt>
+      <trkpt lat="42.780122" lon="-0.358470">
+        <ele>1630.417</ele>
+        <time>2012-12-18T15:17:34Z</time>
+      </trkpt>
+      <trkpt lat="42.779378" lon="-0.358437">
+        <ele>1616.107</ele>
+        <time>2012-12-18T15:17:50Z</time>
+      </trkpt>
+      <trkpt lat="42.778794" lon="-0.358161">
+        <ele>1613.441</ele>
+        <time>2012-12-18T15:18:11Z</time>
+      </trkpt>
+      <trkpt lat="42.778532" lon="-0.357308">
+        <ele>1601.165</ele>
+        <time>2012-12-18T15:18:57Z</time>
+      </trkpt>
+      <trkpt lat="42.778176" lon="-0.357540">
+        <ele>1599.192</ele>
+        <time>2012-12-18T15:19:53Z</time>
+      </trkpt>
+      <trkpt lat="42.778347" lon="-0.357555">
+        <ele>1599.449</ele>
+        <time>2012-12-18T15:20:15Z</time>
+      </trkpt>
+      <trkpt lat="42.778259" lon="-0.357577">
+        <ele>1599.222</ele>
+        <time>2012-12-18T15:22:07Z</time>
+      </trkpt>
+    </trkseg>
+  </trk></gpx>
