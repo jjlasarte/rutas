@@ -47,7 +47,7 @@
       color: #111;
       border: 1px solid #d0d0d0;
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       font-size: 13px;
       font-weight: 600;
       box-shadow: 0 2px 8px rgba(0,0,0,0.22);
@@ -121,6 +121,46 @@
 
     #panel.hay-scroll:not(.al-final) #pista-scroll-panel { display: block; }
 
+    /* Recuadros cartográficos en colores pastel */
+    .grupo-tierra {
+      background-color: #f6e7cb;
+      border: 1px solid #e2cfa8;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .grupo-vegetacion {
+      background-color: #dcefd8;
+      border: 1px solid #bcdab5;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Botones con apariencia sombreada */
+    .btn-sombreado {
+      background: linear-gradient(180deg, #f3f3f3 0%, #dcdcdc 100%) !important;
+      border: 1px solid #b5b5b5 !important;
+      color: #1f2937 !important;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+      border-radius: 6px !important;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-sombreado:hover {
+      background: linear-gradient(180deg, #eaeaea 0%, #d0d0d0 100%) !important;
+    }
+
+    .btn-sombreado:active {
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.18) !important;
+    }
+
     /* Barra flotante de seguimiento de track */
     #barra-recorrido {
       position: fixed;
@@ -180,7 +220,7 @@
     .barra-controles select {
       width: auto;
       padding: 4px 8px;
-      min-height: 28px;
+      min-height: 26px;
       font-size: 11.5px;
       border-radius: 6px;
       border: 1px solid #cbd5e1;
@@ -258,32 +298,35 @@
 
     select, input[type="range"], button, .btn-archivo {
       font-size: 12.5px;
-      padding: 5px 7px;
+      padding: 4px 7px;
       width: 100%;
       box-sizing: border-box;
       border-radius: 6px;
+      line-height: 1.2;
+    }
+
+    button, .btn-archivo {
+      padding-top: 4px;
+      padding-bottom: 4px;
+      min-height: 27px;
     }
 
     select {
       background: #fff;
       border: 1px solid #c6c6c6;
       color: #111;
-      min-height: 31px;
+      min-height: 30px;
     }
 
     .btn-archivo {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #f3f4f6;
-      color: #111;
-      border: 1px solid #c6c6c6;
       font-weight: 500;
       cursor: pointer;
       text-align: center;
     }
 
-    .btn-archivo:hover { background: #e5e7eb; }
     .input-archivo-oculto { display: none; }
 
     .nombre-archivo-cargado {
@@ -350,6 +393,7 @@
     .btn-mini {
       width: auto;
       padding: 2px 5px;
+      min-height: 24px;
       font-size: 10.5px;
       cursor: pointer;
       background: #fff;
@@ -363,7 +407,7 @@
       #btn-toggle-panel {
         width: auto;
         min-width: 138px;
-        padding: 6px 10px;
+        padding: 5px 10px;
         font-size: 12.5px;
       }
 
@@ -383,8 +427,8 @@
       .fila { font-size: 11.5px; gap: 2px; }
       select, input[type="range"], button, .btn-archivo {
         font-size: 11.5px;
-        padding: 4px 6px;
-        min-height: 28px;
+        padding: 3px 6px;
+        min-height: 25px;
       }
 
       .lista-rutas { max-height: 78px; }
@@ -404,100 +448,78 @@
   <div id="etiqueta-titulo">&copy; Juanjo Lasarte</div>
 
   <div id="panel">
-    <div class="fila">
-      <label for="selector-motor"><strong>Motor 3D:</strong></label>
-      <select id="selector-motor">
-        <option value="maplibre">MapLibre GL JS (libre)</option>
-        <option value="mapbox">Mapbox GL JS</option>
-      </select>
-    </div>
-
-    <!-- Mapa base para MapLibre -->
-    <div class="fila" id="grupo-base-maplibre">
-      <label for="base-maplibre"><strong>Mapa base (MapLibre):</strong></label>
-      <select id="base-maplibre">
-        <option value="aire-libre">Al aire libre (Topo + Senderos)</option>
-        <option value="ign-mtn">IGN Topográfico (MTN - Caminos)</option>
-        <option value="tf-outdoors">Thunderforest Outdoors (Caminos)</option>
-        <option value="osm">OpenStreetMap (Estándar)</option>
-        <option value="topo">Topográfico (OpenTopoMap)</option>
-        <option value="ign">Satélite / Ortofoto (IGN PNOA)</option>
-      </select>
-    </div>
-
-    <!-- Selector de relieve y capas superpuestas para MapLibre -->
-    <div class="fila" id="grupo-overlays-maplibre">
-      <label for="selector-relieve"><strong>Estilo de relieve:</strong></label>
-      <select id="selector-relieve">
-        <option value="off">Apagado</option>
-        <option value="neutro">Neutro (Hillshade suave)</option>
-        <option value="umbrias">Umbrías (Alto contraste)</option>
-      </select>
-
-      <label class="check-inline"><input type="checkbox" id="capa-senderismo" /> Senderos (Waymarked Trails)</label>
-      <label class="check-inline"><input type="checkbox" id="capa-ciclismo" /> Ciclismo (Waymarked Trails)</label>
-      <label class="check-inline"><input type="checkbox" id="capa-esqui" /> Pistas / Esquí (OpenSnowMap)</label>
-    </div>
-
-    <!-- Mapa base para Mapbox -->
-    <div class="fila" id="grupo-base-mapbox" style="display: none;">
-      <label for="base-mapbox"><strong>Mapa base (Mapbox):</strong></label>
-      <select id="base-mapbox">
-        <option value="mapbox://styles/mapbox/outdoors-v12">Montaña / Outdoors</option>
-        <option value="ign-pnoa-mb">Satélite / Ortofoto (IGN PNOA)</option>
-      </select>
-    </div>
-
-    <div class="fila">
-      <label for="selector-carpeta"><strong>Actividad:</strong></label>
-      <select id="selector-carpeta">
-        <option value="">-- Elige una actividad --</option>
-      </select>
-
-      <div id="grupo-subcarpeta">
-        <label for="selector-subcarpeta" style="margin-top: 2px;"><strong>Subcarpeta / zona:</strong></label>
-        <select id="selector-subcarpeta" disabled>
-          <option value="">-- Elige una subcarpeta --</option>
+    <!-- Recuadro color tierra pastel: Motor 3D, Mapa base, Relieve y capas -->
+    <div class="grupo-tierra">
+      <div class="fila">
+        <label for="selector-motor"><strong>Motor 3D</strong></label>
+        <select id="selector-motor">
+          <option value="maplibre">MapLibre GL JS (libre)</option>
+          <option value="mapbox">Mapbox GL JS</option>
         </select>
       </div>
 
-      <label for="selector-ruta" style="margin-top: 2px;"><strong>Ruta GPX:</strong></label>
-      <select id="selector-ruta" disabled>
-        <option value="">-- Elige una ruta GPX --</option>
-      </select>
+      <!-- Mapa base para MapLibre -->
+      <div class="fila" id="grupo-base-maplibre">
+        <label for="base-maplibre"><strong>Mapa base (MapLibre)</strong></label>
+        <select id="base-maplibre">
+          <option value="aire-libre">Al aire libre (Topo + Senderos)</option>
+          <option value="ign-mtn">IGN Topográfico (MTN - Caminos)</option>
+          <option value="tf-outdoors">Thunderforest Outdoors (Caminos)</option>
+          <option value="osm">OpenStreetMap (Estándar)</option>
+          <option value="topo">Topográfico (OpenTopoMap)</option>
+          <option value="ign">Satélite / Ortofoto (IGN PNOA)</option>
+        </select>
+      </div>
 
-      <label class="check-inline">
-        <input type="checkbox" id="check-acumular-rutas" checked />
-        Ver varias rutas seleccionadas
-      </label>
+      <!-- Selector de relieve y capas superpuestas para MapLibre -->
+      <div class="fila" id="grupo-overlays-maplibre">
+        <label for="selector-relieve"><strong>Estilo de relieve</strong></label>
+        <select id="selector-relieve">
+          <option value="off">Apagado</option>
+          <option value="neutro">Neutro (Hillshade suave)</option>
+          <option value="umbrias">Umbrías (Alto contraste)</option>
+        </select>
 
-      <div class="fila-botones-2">
-        <button type="button" id="btn-descargar-gpx" style="cursor: pointer;">Descargar</button>
-        <button type="button" id="btn-toggle-ruta" aria-pressed="false" style="cursor: pointer;">Ocultar rutas</button>
+        <label class="check-inline"><input type="checkbox" id="capa-senderismo" /> Senderos (Waymarked Trails)</label>
+        <label class="check-inline"><input type="checkbox" id="capa-ciclismo" /> Ciclismo (Waymarked Trails)</label>
+        <label class="check-inline"><input type="checkbox" id="capa-esqui" /> Pistas / Esquí (OpenSnowMap)</label>
+      </div>
+
+      <!-- Mapa base para Mapbox -->
+      <div class="fila" id="grupo-base-mapbox" style="display: none;">
+        <label for="base-mapbox"><strong>Mapa base (Mapbox)</strong></label>
+        <select id="base-mapbox">
+          <option value="mapbox://styles/mapbox/outdoors-v12">Montaña / Outdoors</option>
+          <option value="ign-pnoa-mb">Satélite / Ortofoto (IGN PNOA)</option>
+        </select>
       </div>
     </div>
 
-    <div class="fila">
-      <strong>Rutas (<span id="contador-rutas">0</span>):</strong>
-      <div class="fila-botones-2">
-        <button type="button" id="btn-centrar-todas" class="btn-mini">Centrar</button>
-        <button type="button" id="btn-limpiar-rutas" class="btn-mini">Limpiar</button>
+    <!-- Recuadro color vegetación pastel: Actividad, Subcarpeta y Ruta GPX -->
+    <div class="grupo-vegetacion">
+      <div class="fila">
+        <label for="selector-carpeta"><strong>Actividad</strong></label>
+        <select id="selector-carpeta">
+          <option value="">-- Elige una actividad --</option>
+        </select>
+
+        <div id="grupo-subcarpeta">
+          <label for="selector-subcarpeta" style="margin-top: 2px;"><strong>Subcarpeta / zona</strong></label>
+          <select id="selector-subcarpeta" disabled>
+            <option value="">-- Elige una subcarpeta --</option>
+          </select>
+        </div>
+
+        <label for="selector-ruta" style="margin-top: 2px;"><strong>Ruta GPX</strong></label>
+        <select id="selector-ruta" disabled>
+          <option value="">-- Elige una ruta GPX --</option>
+        </select>
       </div>
-      <div id="lista-rutas" class="lista-rutas"></div>
     </div>
 
+    <!-- Botón Carga tu GPX justo debajo del recuadro de Ruta GPX -->
     <div class="fila">
-      <div class="fila-botones-2">
-        <button type="button" id="btn-abrir-recorrido" style="cursor: pointer;">Recorrer track</button>
-        <button type="button" id="btn-mi-ubicacion" style="cursor: pointer;">Mi ubicación</button>
-      </div>
-      <div class="fila-ubicacion-estado" id="estado-ubicacion" aria-live="polite"></div>
-    </div>
-
-    <hr />
-
-    <div class="fila">
-      <label for="archivo-local" class="btn-archivo" id="etiqueta-archivo-local">
+      <label for="archivo-local" class="btn-archivo btn-sombreado" id="etiqueta-archivo-local">
         Carga tu GPX
       </label>
       <div class="nombre-archivo-cargado" id="nombre-archivo-local" aria-live="polite"></div>
@@ -511,13 +533,44 @@
     </div>
 
     <div class="fila">
+      <label class="check-inline">
+        <input type="checkbox" id="check-acumular-rutas" checked />
+        Ver varias rutas seleccionadas
+      </label>
+
+      <div class="fila-botones-2">
+        <button type="button" id="btn-descargar-gpx" style="cursor: pointer;">Descargar track</button>
+        <button type="button" id="btn-toggle-ruta" aria-pressed="false" style="cursor: pointer;">Ocultar rutas</button>
+      </div>
+    </div>
+
+    <div class="fila">
+      <strong>Rutas cargadas</strong>
+      <div class="fila-botones-2">
+        <button type="button" id="btn-centrar-todas" class="btn-mini btn-sombreado" style="width: 100%;">Centrar</button>
+        <button type="button" id="btn-limpiar-rutas" class="btn-mini btn-sombreado" style="width: 100%;">Limpiar</button>
+      </div>
+      <div id="lista-rutas" class="lista-rutas"></div>
+    </div>
+
+    <div class="fila">
+      <div class="fila-botones-2">
+        <button type="button" id="btn-abrir-recorrido" style="cursor: pointer;">Altimetría</button>
+        <button type="button" id="btn-mi-ubicacion" style="cursor: pointer;">Mi ubicación</button>
+      </div>
+      <div class="fila-ubicacion-estado" id="estado-ubicacion" aria-live="polite"></div>
+    </div>
+
+    <hr />
+
+    <div class="fila">
       <label for="exageracion-relieve">
-        <strong>Relieve:</strong> <span id="valor-exageracion">1.2x</span>
+        <strong>Modificar relieve</strong> <span id="valor-exageracion">1.2x</span>
       </label>
       <input type="range" id="exageracion-relieve" min="1" max="5" step="0.2" value="1.2" />
     </div>
 
-    <button type="button" id="btn-recargar-visor" class="btn-mini" style="width: 100%;">
+    <button type="button" id="btn-recargar-visor" class="btn-mini btn-sombreado" style="width: 100%;">
       Actualizar visor
     </button>
 
@@ -1538,7 +1591,7 @@
     document.getElementById('btn-ubicacion-barra').addEventListener('click', consultarMiUbicacionUnaVez);
 
     function renderizarListaRutas() {
-      contadorRutasEl.textContent = String(rutasCargadas.length);
+      if (contadorRutasEl) contadorRutasEl.textContent = String(rutasCargadas.length);
       listaRutasEl.innerHTML = '';
 
       rutasCargadas.forEach(ruta => {
@@ -2091,4 +2144,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
