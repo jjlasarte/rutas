@@ -3,7 +3,7 @@
 <head>
   <script>
     (function () {
-      const VERSION_APP = '2026-12-25-5'; // Cambia este valor al subir cada actualización
+      const VERSION_APP = '2026-12-30-1'; // Cambia este valor al subir cada actualización
       const url = new URL(window.location.href);
 
       if (url.searchParams.get('v') !== VERSION_APP) {
@@ -173,6 +173,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .barra-controles button,
@@ -201,6 +202,38 @@
       margin: 0;
       padding: 0;
       accent-color: #d97706;
+    }
+
+    /* Perfil de elevación en Canvas 2D */
+    #contenedor-perfil {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    #contenedor-perfil.oculto {
+      display: none;
+    }
+
+    #canvas-perfil {
+      width: 100%;
+      height: 82px;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .perfil-resumen {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+      gap: 6px;
     }
 
     .fila-ubicacion-estado {
@@ -465,7 +498,7 @@
 
     <div class="fila">
       <label for="archivo-local" class="btn-archivo" id="etiqueta-archivo-local">
-        Selecciona tu GPX
+        Carga tu GPX
       </label>
       <div class="nombre-archivo-cargado" id="nombre-archivo-local" aria-live="polite"></div>
       <input
@@ -502,6 +535,13 @@
       <span class="barra-datos" id="recorrido-datos">0.0 / 0.0 km</span>
       <button type="button" id="btn-cerrar-recorrido" class="btn-mini" title="Cerrar recorrido">×</button>
     </div>
+    <div id="contenedor-perfil">
+      <div class="perfil-resumen">
+        <span id="perfil-stats">D+ -- m · D- -- m</span>
+        <span id="perfil-pendiente">-- %</span>
+      </div>
+      <canvas id="canvas-perfil" aria-label="Perfil de elevación del track"></canvas>
+    </div>
     <input type="range" id="slider-recorrido" min="0" max="1000" step="1" value="0" aria-label="Posición en el track" />
     <div class="barra-controles">
       <button type="button" id="btn-play-recorrido">Reproducir</button>
@@ -515,6 +555,7 @@
         <input type="checkbox" id="check-seguir-camara" checked />
         Seguir
       </label>
+      <button type="button" id="btn-toggle-perfil" title="Mostrar u ocultar perfil">Perfil</button>
       <button type="button" id="btn-ubicacion-barra" title="Consultar mi posición GPS una vez">Mi ubicación</button>
     </div>
   </div>
@@ -620,6 +661,208 @@
     const selectVelocidadRecorrido = document.getElementById('velocidad-recorrido');
     const checkSeguirCamara = document.getElementById('check-seguir-camara');
     const estadoUbicacion = document.getElementById('estado-ubicacion');
+
+    const contenedorPerfil = document.getElementById('contenedor-perfil');
+    const canvasPerfil = document.getElementById('canvas-perfil');
+    const ctxPerfil = canvasPerfil ? canvasPerfil.getContext('2d') : null;
+    const perfilStatsEl = document.getElementById('perfil-stats');
+    const perfilPendienteEl = document.getElementById('perfil-pendiente');
+    const btnTogglePerfil = document.getElementById('btn-toggle-perfil');
+
+    let statsPerfil = {
+      tieneEle: false,
+      minEle: 0,
+      maxEle: 0,
+      desnivelPos: 0,
+      desnivelNeg: 0
+    };
+    let arrastrandoPerfil = false;
+
+    function calcularStatsPerfil(puntos) {
+      const conEle = puntos.filter(p => typeof p.ele === 'number' && Number.isFinite(p.ele));
+      if (conEle.length < 2) {
+        return { tieneEle: false, minEle: 0, maxEle: 0, desnivelPos: 0, desnivelNeg: 0 };
+      }
+
+      let minEle = Infinity;
+      let maxEle = -Infinity;
+      let dPos = 0;
+      let dNeg = 0;
+      let refEle = conEle[0].ele;
+      const UMBRAL_RUIDO_M = 2.5;
+
+      for (const p of conEle) {
+        if (p.ele < minEle) minEle = p.ele;
+        if (p.ele > maxEle) maxEle = p.ele;
+        const diff = p.ele - refEle;
+        if (diff >= UMBRAL_RUIDO_M) {
+          dPos += diff;
+          refEle = p.ele;
+        } else if (diff <= -UMBRAL_RUIDO_M) {
+          dNeg += Math.abs(diff);
+          refEle = p.ele;
+        }
+      }
+
+      return {
+        tieneEle: true,
+        minEle,
+        maxEle,
+        desnivelPos: Math.round(dPos),
+        desnivelNeg: Math.round(dNeg)
+      };
+    }
+
+    function calcularPendienteActualPct(distObj) {
+      const ventanaKm = 0.06;
+      const pA = interpolarPuntoPorDistancia(Math.max(0, distObj - ventanaKm));
+      const pB = interpolarPuntoPorDistancia(Math.min(recorrido.distanciaTotal, distObj + ventanaKm));
+      const dDistM = (pB.dist - pA.dist) * 1000;
+      if (dDistM <= 1 || pA.ele === null || pB.ele === null) return null;
+      return ((pB.ele - pA.ele) / dDistM) * 100;
+    }
+
+    function dibujarPerfilCanvas() {
+      if (!canvasPerfil || !ctxPerfil || !recorrido.activo) return;
+      if (contenedorPerfil.classList.contains('oculto')) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const ancho = canvasPerfil.clientWidth || 320;
+      const alto = canvasPerfil.clientHeight || 82;
+      if (canvasPerfil.width !== Math.round(ancho * dpr) || canvasPerfil.height !== Math.round(alto * dpr)) {
+        canvasPerfil.width = Math.round(ancho * dpr);
+        canvasPerfil.height = Math.round(alto * dpr);
+      }
+
+      ctxPerfil.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctxPerfil.clearRect(0, 0, ancho, alto);
+
+      if (!statsPerfil.tieneEle || recorrido.distanciaTotal <= 0) {
+        ctxPerfil.fillStyle = '#64748b';
+        ctxPerfil.font = '11px system-ui, sans-serif';
+        ctxPerfil.textAlign = 'center';
+        ctxPerfil.textBaseline = 'middle';
+        ctxPerfil.fillText('Este GPX no contiene datos de altitud', ancho / 2, alto / 2);
+        return;
+      }
+
+      const pad = { top: 8, right: 6, bottom: 14, left: 34 };
+      const w = Math.max(10, ancho - pad.left - pad.right);
+      const h = Math.max(10, alto - pad.top - pad.bottom);
+
+      const rangoEle = Math.max(10, statsPerfil.maxEle - statsPerfil.minEle);
+      const minY = statsPerfil.minEle - rangoEle * 0.06;
+      const maxY = statsPerfil.maxEle + rangoEle * 0.06;
+      const spanY = Math.max(10, maxY - minY);
+
+      const xDe = d => pad.left + (d / recorrido.distanciaTotal) * w;
+      const yDe = e => pad.top + h - ((e - minY) / spanY) * h;
+
+      ctxPerfil.strokeStyle = '#e2e8f0';
+      ctxPerfil.lineWidth = 1;
+      ctxPerfil.beginPath();
+      [0, 0.5, 1].forEach(t => {
+        const y = pad.top + h * t;
+        ctxPerfil.moveTo(pad.left, y);
+        ctxPerfil.lineTo(pad.left + w, y);
+      });
+      ctxPerfil.stroke();
+
+      ctxPerfil.fillStyle = '#64748b';
+      ctxPerfil.font = '9.5px system-ui, sans-serif';
+      ctxPerfil.textAlign = 'right';
+      ctxPerfil.textBaseline = 'middle';
+      ctxPerfil.fillText(`${Math.round(statsPerfil.maxEle)}m`, pad.left - 4, pad.top + 3);
+      ctxPerfil.fillText(`${Math.round(statsPerfil.minEle)}m`, pad.left - 4, pad.top + h - 2);
+
+      ctxPerfil.textAlign = 'left';
+      ctxPerfil.textBaseline = 'top';
+      ctxPerfil.fillText('0 km', pad.left, pad.top + h + 2);
+      ctxPerfil.textAlign = 'right';
+      ctxPerfil.fillText(`${recorrido.distanciaTotal.toFixed(1)} km`, pad.left + w, pad.top + h + 2);
+
+      const pts = recorrido.puntos.filter(p => typeof p.ele === 'number' && Number.isFinite(p.ele));
+      if (pts.length < 2) return;
+
+      const grad = ctxPerfil.createLinearGradient(0, pad.top, 0, pad.top + h);
+      grad.addColorStop(0, 'rgba(217, 119, 6, 0.34)');
+      grad.addColorStop(1, 'rgba(217, 119, 6, 0.04)');
+
+      ctxPerfil.beginPath();
+      ctxPerfil.moveTo(xDe(pts[0].dist), pad.top + h);
+      for (const p of pts) ctxPerfil.lineTo(xDe(p.dist), yDe(p.ele));
+      ctxPerfil.lineTo(xDe(pts[pts.length - 1].dist), pad.top + h);
+      ctxPerfil.closePath();
+      ctxPerfil.fillStyle = grad;
+      ctxPerfil.fill();
+
+      ctxPerfil.beginPath();
+      ctxPerfil.moveTo(xDe(pts[0].dist), yDe(pts[0].ele));
+      for (const p of pts) ctxPerfil.lineTo(xDe(p.dist), yDe(p.ele));
+      ctxPerfil.strokeStyle = '#d97706';
+      ctxPerfil.lineWidth = 1.6;
+      ctxPerfil.stroke();
+
+      const distObj = recorrido.progreso * recorrido.distanciaTotal;
+      const pAct = interpolarPuntoPorDistancia(distObj);
+      const cx = xDe(distObj);
+
+      ctxPerfil.beginPath();
+      ctxPerfil.moveTo(cx, pad.top);
+      ctxPerfil.lineTo(cx, pad.top + h);
+      ctxPerfil.strokeStyle = '#0f172a';
+      ctxPerfil.lineWidth = 1.2;
+      ctxPerfil.stroke();
+
+      if (pAct.ele !== null) {
+        const cy = yDe(pAct.ele);
+        ctxPerfil.beginPath();
+        ctxPerfil.arc(cx, cy, 3.8, 0, Math.PI * 2);
+        ctxPerfil.fillStyle = '#d97706';
+        ctxPerfil.fill();
+        ctxPerfil.lineWidth = 1.5;
+        ctxPerfil.strokeStyle = '#ffffff';
+        ctxPerfil.stroke();
+      }
+    }
+
+    function actualizarProgresoDesdeEventoPerfil(e) {
+      if (!recorrido.activo || !canvasPerfil) return;
+      const rect = canvasPerfil.getBoundingClientRect();
+      const padLeft = 34;
+      const padRight = 6;
+      const wUtil = Math.max(1, rect.width - padLeft - padRight);
+      const x = e.clientX - rect.left - padLeft;
+      recorrido.progreso = Math.min(1, Math.max(0, x / wUtil));
+      actualizarUIRecorrido(true, false);
+    }
+
+    if (canvasPerfil) {
+      canvasPerfil.addEventListener('pointerdown', (e) => {
+        arrastrandoPerfil = true;
+        canvasPerfil.setPointerCapture(e.pointerId);
+        actualizarProgresoDesdeEventoPerfil(e);
+      });
+      canvasPerfil.addEventListener('pointermove', (e) => {
+        if (!arrastrandoPerfil) return;
+        actualizarProgresoDesdeEventoPerfil(e);
+      });
+      canvasPerfil.addEventListener('pointerup', () => { arrastrandoPerfil = false; });
+      canvasPerfil.addEventListener('pointercancel', () => { arrastrandoPerfil = false; });
+    }
+
+    if (btnTogglePerfil) {
+      btnTogglePerfil.addEventListener('click', () => {
+        contenedorPerfil.classList.toggle('oculto');
+        if (!contenedorPerfil.classList.contains('oculto')) {
+          requestAnimationFrame(dibujarPerfilCanvas);
+        }
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (recorrido.activo) requestAnimationFrame(dibujarPerfilCanvas);
+    });
 
     function normalizarClaveRuta(nombre) {
       return String(nombre || '')
@@ -1150,6 +1393,10 @@
       recorridoDatos.textContent = `${distObj.toFixed(1)} / ${recorrido.distanciaTotal.toFixed(1)} km${eleTxt}`;
       actualizarCapasExtra();
 
+      const pend = statsPerfil.tieneEle ? calcularPendienteActualPct(distObj) : null;
+      perfilPendienteEl.textContent = pend !== null ? `${pend >= 0 ? '+' : ''}${pend.toFixed(1)} %` : '-- %';
+      dibujarPerfilCanvas();
+
       if (moverCamara && checkSeguirCamara.checked) {
         centrarEnPuntoRecorrido(p, suave);
       }
@@ -1171,7 +1418,6 @@
       recorrido.ultimoTs = ts;
 
       const vel = parseFloat(selectVelocidadRecorrido.value) || 2;
-      // Duración base ~ 60s a 1x para recorrer todo el track
       recorrido.progreso = Math.min(1, recorrido.progreso + (dt * vel) / 60);
 
       const moverCam = ts - recorrido.ultimaCamaraTs > 140;
@@ -1204,11 +1450,15 @@
       recorrido.distanciaTotal = distanciaTotal;
       recorrido.progreso = 0;
 
+      statsPerfil = calcularStatsPerfil(puntos);
+      perfilStatsEl.textContent = statsPerfil.tieneEle
+        ? `D+ ${statsPerfil.desnivelPos} m · D- ${statsPerfil.desnivelNeg} m · ${Math.round(statsPerfil.minEle)}–${Math.round(statsPerfil.maxEle)} m`
+        : 'Sin datos de altitud';
+
       recorridoTitulo.textContent = formatearNombreRutaVisible(ruta.nombre, ruta.esMemorial);
       barraRecorrido.classList.add('activa');
       document.body.classList.add('recorrido-activo');
 
-      // Ocultar el panel para tener la máxima visibilidad en pantalla
       setPanelOculto(true);
 
       actualizarUIRecorrido(true, true);
@@ -1841,3 +2091,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
