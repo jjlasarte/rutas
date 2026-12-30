@@ -1,0 +1,912 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx creator="Wikiloc - https://www.wikiloc.com" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Wikiloc - Gabardere, Valle de Arrius. Sector Ossau</name>
+    <link href="https://www.wikiloc.com/back-country-skiing-trails/gabardere-valle-de-arrius-sector-ossau-22092197">
+      <text>Gabardere, Valle de Arrius. Sector Ossau - Wikiloc on Wikiloc</text>
+    </link>
+    <time>2026-12-21T18:57:36.533Z</time>
+  </metadata>
+  <trk>
+    <name>Gabardere, Valle de Arrius. Sector Ossau - Wikiloc</name>
+    <cmt></cmt>
+    <desc></desc>
+    <trkseg>
+      <trkpt lat="42.836365" lon="-0.383136">
+        <ele>1405.949</ele>
+        <time>1998-01-16T10:48:11Z</time>
+      </trkpt>
+      <trkpt lat="42.836483" lon="-0.382937">
+        <ele>1408.602</ele>
+        <time>1998-01-16T10:48:39Z</time>
+      </trkpt>
+      <trkpt lat="42.836347" lon="-0.382940">
+        <ele>1410.622</ele>
+        <time>1998-01-16T10:48:57Z</time>
+      </trkpt>
+      <trkpt lat="42.836150" lon="-0.383071">
+        <ele>1410.108</ele>
+        <time>1998-01-16T10:49:28Z</time>
+      </trkpt>
+      <trkpt lat="42.836140" lon="-0.382839">
+        <ele>1417.476</ele>
+        <time>1998-01-16T10:49:58Z</time>
+      </trkpt>
+      <trkpt lat="42.835945" lon="-0.382658">
+        <ele>1421.396</ele>
+        <time>1998-01-16T10:51:05Z</time>
+      </trkpt>
+      <trkpt lat="42.836201" lon="-0.382274">
+        <ele>1439.164</ele>
+        <time>1998-01-16T10:52:13Z</time>
+      </trkpt>
+      <trkpt lat="42.836593" lon="-0.382014">
+        <ele>1449.253</ele>
+        <time>1998-01-16T10:53:25Z</time>
+      </trkpt>
+      <trkpt lat="42.836724" lon="-0.382034">
+        <ele>1446.336</ele>
+        <time>1998-01-16T10:53:43Z</time>
+      </trkpt>
+      <trkpt lat="42.837048" lon="-0.381864">
+        <ele>1457.065</ele>
+        <time>1998-01-16T10:54:41Z</time>
+      </trkpt>
+      <trkpt lat="42.836978" lon="-0.381743">
+        <ele>1464.663</ele>
+        <time>1998-01-16T10:55:09Z</time>
+      </trkpt>
+      <trkpt lat="42.837074" lon="-0.381690">
+        <ele>1467.221</ele>
+        <time>1998-01-16T10:55:50Z</time>
+      </trkpt>
+      <trkpt lat="42.837394" lon="-0.381670">
+        <ele>1466.952</ele>
+        <time>1998-01-16T10:57:16Z</time>
+      </trkpt>
+      <trkpt lat="42.837586" lon="-0.381341">
+        <ele>1482.353</ele>
+        <time>1998-01-16T10:58:26Z</time>
+      </trkpt>
+      <trkpt lat="42.838015" lon="-0.380946">
+        <ele>1498.108</ele>
+        <time>1998-01-16T11:00:07Z</time>
+      </trkpt>
+      <trkpt lat="42.838075" lon="-0.380771">
+        <ele>1502.808</ele>
+        <time>1998-01-16T11:00:30Z</time>
+      </trkpt>
+      <trkpt lat="42.838190" lon="-0.380691">
+        <ele>1502.717</ele>
+        <time>1998-01-16T11:00:54Z</time>
+      </trkpt>
+      <trkpt lat="42.838419" lon="-0.380304">
+        <ele>1504.137</ele>
+        <time>1998-01-16T11:01:46Z</time>
+      </trkpt>
+      <trkpt lat="42.838400" lon="-0.379826">
+        <ele>1512.555</ele>
+        <time>1998-01-16T11:03:37Z</time>
+      </trkpt>
+      <trkpt lat="42.838260" lon="-0.379693">
+        <ele>1520.684</ele>
+        <time>1998-01-16T11:04:00Z</time>
+      </trkpt>
+      <trkpt lat="42.838330" lon="-0.379524">
+        <ele>1520.517</ele>
+        <time>1998-01-16T11:04:26Z</time>
+      </trkpt>
+      <trkpt lat="42.838209" lon="-0.379209">
+        <ele>1535.186</ele>
+        <time>1998-01-16T11:05:41Z</time>
+      </trkpt>
+      <trkpt lat="42.838294" lon="-0.379099">
+        <ele>1533.244</ele>
+        <time>1998-01-16T11:05:58Z</time>
+      </trkpt>
+      <trkpt lat="42.838282" lon="-0.378799">
+        <ele>1542.282</ele>
+        <time>1998-01-16T11:06:24Z</time>
+      </trkpt>
+      <trkpt lat="42.838186" lon="-0.378613">
+        <ele>1551.827</ele>
+        <time>1998-01-16T11:06:46Z</time>
+      </trkpt>
+      <trkpt lat="42.838409" lon="-0.378257">
+        <ele>1548.268</ele>
+        <time>1998-01-16T11:07:44Z</time>
+      </trkpt>
+      <trkpt lat="42.838741" lon="-0.376865">
+        <ele>1559.914</ele>
+        <time>1998-01-16T11:09:39Z</time>
+      </trkpt>
+      <trkpt lat="42.838802" lon="-0.376217">
+        <ele>1566.008</ele>
+        <time>1998-01-16T11:10:29Z</time>
+      </trkpt>
+      <trkpt lat="42.838949" lon="-0.375748">
+        <ele>1568.494</ele>
+        <time>1998-01-16T11:11:26Z</time>
+      </trkpt>
+      <trkpt lat="42.838847" lon="-0.375448">
+        <ele>1573.764</ele>
+        <time>1998-01-16T11:12:22Z</time>
+      </trkpt>
+      <trkpt lat="42.838970" lon="-0.375432">
+        <ele>1572.562</ele>
+        <time>1998-01-16T11:12:36Z</time>
+      </trkpt>
+      <trkpt lat="42.838965" lon="-0.375290">
+        <ele>1574.471</ele>
+        <time>1998-01-16T11:12:51Z</time>
+      </trkpt>
+      <trkpt lat="42.839046" lon="-0.375318">
+        <ele>1574.614</ele>
+        <time>1998-01-16T11:13:08Z</time>
+      </trkpt>
+      <trkpt lat="42.839071" lon="-0.375267">
+        <ele>1575.543</ele>
+        <time>1998-01-16T11:13:14Z</time>
+      </trkpt>
+      <trkpt lat="42.839042" lon="-0.374652">
+        <ele>1586.311</ele>
+        <time>1998-01-16T11:14:22Z</time>
+      </trkpt>
+      <trkpt lat="42.838976" lon="-0.374427">
+        <ele>1588.199</ele>
+        <time>1998-01-16T11:14:51Z</time>
+      </trkpt>
+      <trkpt lat="42.839205" lon="-0.374282">
+        <ele>1595.653</ele>
+        <time>1998-01-16T11:16:05Z</time>
+      </trkpt>
+      <trkpt lat="42.839518" lon="-0.374359">
+        <ele>1605.704</ele>
+        <time>1998-01-16T11:18:04Z</time>
+      </trkpt>
+      <trkpt lat="42.839388" lon="-0.373719">
+        <ele>1609.514</ele>
+        <time>1998-01-16T11:19:27Z</time>
+      </trkpt>
+      <trkpt lat="42.839382" lon="-0.373014">
+        <ele>1618.808</ele>
+        <time>1998-01-16T11:20:24Z</time>
+      </trkpt>
+      <trkpt lat="42.839732" lon="-0.373241">
+        <ele>1629.887</ele>
+        <time>1998-01-16T11:21:19Z</time>
+      </trkpt>
+      <trkpt lat="42.839722" lon="-0.372835">
+        <ele>1635.247</ele>
+        <time>1998-01-16T11:22:03Z</time>
+      </trkpt>
+      <trkpt lat="42.839814" lon="-0.372504">
+        <ele>1642.345</ele>
+        <time>1998-01-16T11:23:03Z</time>
+      </trkpt>
+      <trkpt lat="42.840062" lon="-0.372704">
+        <ele>1651.454</ele>
+        <time>1998-01-16T11:24:18Z</time>
+      </trkpt>
+      <trkpt lat="42.840267" lon="-0.373121">
+        <ele>1656.117</ele>
+        <time>1998-01-16T11:25:06Z</time>
+      </trkpt>
+      <trkpt lat="42.840475" lon="-0.371852">
+        <ele>1678.016</ele>
+        <time>1998-01-16T11:28:19Z</time>
+      </trkpt>
+      <trkpt lat="42.840936" lon="-0.372882">
+        <ele>1697.034</ele>
+        <time>1998-01-16T11:30:39Z</time>
+      </trkpt>
+      <trkpt lat="42.840962" lon="-0.372921">
+        <ele>1698.162</ele>
+        <time>1998-01-16T11:30:45Z</time>
+      </trkpt>
+      <trkpt lat="42.841002" lon="-0.372832">
+        <ele>1701.624</ele>
+        <time>1998-01-16T11:31:10Z</time>
+      </trkpt>
+      <trkpt lat="42.841068" lon="-0.372836">
+        <ele>1705.604</ele>
+        <time>1998-01-16T11:31:44Z</time>
+      </trkpt>
+      <trkpt lat="42.841302" lon="-0.373513">
+        <ele>1712.214</ele>
+        <time>1998-01-16T11:33:16Z</time>
+      </trkpt>
+      <trkpt lat="42.841745" lon="-0.374112">
+        <ele>1727.708</ele>
+        <time>1998-01-16T11:35:26Z</time>
+      </trkpt>
+      <trkpt lat="42.841964" lon="-0.374282">
+        <ele>1737.314</ele>
+        <time>1998-01-16T11:37:33Z</time>
+      </trkpt>
+      <trkpt lat="42.841978" lon="-0.374118">
+        <ele>1744.114</ele>
+        <time>1998-01-16T11:38:04Z</time>
+      </trkpt>
+      <trkpt lat="42.841798" lon="-0.373620">
+        <ele>1747.322</ele>
+        <time>1998-01-16T11:39:02Z</time>
+      </trkpt>
+      <trkpt lat="42.841786" lon="-0.373259">
+        <ele>1754.371</ele>
+        <time>1998-01-16T11:40:49Z</time>
+      </trkpt>
+      <trkpt lat="42.842485" lon="-0.373898">
+        <ele>1785.734</ele>
+        <time>1998-01-16T11:44:12Z</time>
+      </trkpt>
+      <trkpt lat="42.842366" lon="-0.373039">
+        <ele>1796.283</ele>
+        <time>1998-01-16T11:46:16Z</time>
+      </trkpt>
+      <trkpt lat="42.842258" lon="-0.372727">
+        <ele>1797.421</ele>
+        <time>1998-01-16T11:47:03Z</time>
+      </trkpt>
+      <trkpt lat="42.842508" lon="-0.372911">
+        <ele>1807.189</ele>
+        <time>1998-01-16T11:48:23Z</time>
+      </trkpt>
+      <trkpt lat="42.842769" lon="-0.373231">
+        <ele>1816.726</ele>
+        <time>1998-01-16T11:49:21Z</time>
+      </trkpt>
+      <trkpt lat="42.842686" lon="-0.372287">
+        <ele>1829.947</ele>
+        <time>1998-01-16T11:51:36Z</time>
+      </trkpt>
+      <trkpt lat="42.842794" lon="-0.371222">
+        <ele>1846.711</ele>
+        <time>1998-01-16T11:53:17Z</time>
+      </trkpt>
+      <trkpt lat="42.842943" lon="-0.370721">
+        <ele>1859.108</ele>
+        <time>1998-01-16T11:54:14Z</time>
+      </trkpt>
+      <trkpt lat="42.843562" lon="-0.371837">
+        <ele>1890.184</ele>
+        <time>1998-01-16T11:57:37Z</time>
+      </trkpt>
+      <trkpt lat="42.844015" lon="-0.370301">
+        <ele>1921.784</ele>
+        <time>1998-01-16T12:01:25Z</time>
+      </trkpt>
+      <trkpt lat="42.844100" lon="-0.370265">
+        <ele>1926.142</ele>
+        <time>1998-01-16T12:02:18Z</time>
+      </trkpt>
+      <trkpt lat="42.844147" lon="-0.370011">
+        <ele>1931.961</ele>
+        <time>1998-01-16T12:02:52Z</time>
+      </trkpt>
+      <trkpt lat="42.844329" lon="-0.370322">
+        <ele>1940.294</ele>
+        <time>1998-01-16T12:03:40Z</time>
+      </trkpt>
+      <trkpt lat="42.844543" lon="-0.369452">
+        <ele>1957.583</ele>
+        <time>1998-01-16T12:06:50Z</time>
+      </trkpt>
+      <trkpt lat="42.844801" lon="-0.369094">
+        <ele>1972.051</ele>
+        <time>1998-01-16T12:07:49Z</time>
+      </trkpt>
+      <trkpt lat="42.844875" lon="-0.368685">
+        <ele>1979.589</ele>
+        <time>1998-01-16T12:08:56Z</time>
+      </trkpt>
+      <trkpt lat="42.845126" lon="-0.369189">
+        <ele>1991.369</ele>
+        <time>1998-01-16T12:10:19Z</time>
+      </trkpt>
+      <trkpt lat="42.845382" lon="-0.370032">
+        <ele>2007.104</ele>
+        <time>1998-01-16T12:12:01Z</time>
+      </trkpt>
+      <trkpt lat="42.845469" lon="-0.370155">
+        <ele>2012.424</ele>
+        <time>1998-01-16T12:12:40Z</time>
+      </trkpt>
+      <trkpt lat="42.845656" lon="-0.369652">
+        <ele>2026.008</ele>
+        <time>1998-01-16T12:13:50Z</time>
+      </trkpt>
+      <trkpt lat="42.845747" lon="-0.369080">
+        <ele>2038.138</ele>
+        <time>1998-01-16T12:15:36Z</time>
+      </trkpt>
+      <trkpt lat="42.846156" lon="-0.368318">
+        <ele>2058.798</ele>
+        <time>1998-01-16T12:17:41Z</time>
+      </trkpt>
+      <trkpt lat="42.846293" lon="-0.367803">
+        <ele>2071.196</ele>
+        <time>1998-01-16T12:20:24Z</time>
+      </trkpt>
+      <trkpt lat="42.846287" lon="-0.367663">
+        <ele>2073.925</ele>
+        <time>1998-01-16T12:20:42Z</time>
+      </trkpt>
+      <trkpt lat="42.846222" lon="-0.367601">
+        <ele>2072.458</ele>
+        <time>1998-01-16T12:21:11Z</time>
+      </trkpt>
+      <trkpt lat="42.846329" lon="-0.367071">
+        <ele>2083.767</ele>
+        <time>1998-01-16T12:22:17Z</time>
+      </trkpt>
+      <trkpt lat="42.846838" lon="-0.367682">
+        <ele>2095.655</ele>
+        <time>1998-01-16T12:24:43Z</time>
+      </trkpt>
+      <trkpt lat="42.847060" lon="-0.367797">
+        <ele>2101.883</ele>
+        <time>1998-01-16T12:25:12Z</time>
+      </trkpt>
+      <trkpt lat="42.847334" lon="-0.367842">
+        <ele>2114.156</ele>
+        <time>1998-01-16T12:25:56Z</time>
+      </trkpt>
+      <trkpt lat="42.847284" lon="-0.367705">
+        <ele>2112.659</ele>
+        <time>1998-01-16T12:26:12Z</time>
+      </trkpt>
+      <trkpt lat="42.847461" lon="-0.366843">
+        <ele>2121.414</ele>
+        <time>1998-01-16T12:27:40Z</time>
+      </trkpt>
+      <trkpt lat="42.847550" lon="-0.366784">
+        <ele>2125.008</ele>
+        <time>1998-01-16T12:27:54Z</time>
+      </trkpt>
+      <trkpt lat="42.847722" lon="-0.366839">
+        <ele>2130.677</ele>
+        <time>1998-01-16T12:28:21Z</time>
+      </trkpt>
+      <trkpt lat="42.847791" lon="-0.366792">
+        <ele>2133.537</ele>
+        <time>1998-01-16T12:28:33Z</time>
+      </trkpt>
+      <trkpt lat="42.847789" lon="-0.366707">
+        <ele>2134.745</ele>
+        <time>1998-01-16T12:28:54Z</time>
+      </trkpt>
+      <trkpt lat="42.847911" lon="-0.366808">
+        <ele>2135.614</ele>
+        <time>1998-01-16T12:29:36Z</time>
+      </trkpt>
+      <trkpt lat="42.847942" lon="-0.366956">
+        <ele>2134.017</ele>
+        <time>1998-01-16T12:29:56Z</time>
+      </trkpt>
+      <trkpt lat="42.848094" lon="-0.366911">
+        <ele>2137.486</ele>
+        <time>1998-01-16T12:30:27Z</time>
+      </trkpt>
+      <trkpt lat="42.848147" lon="-0.366752">
+        <ele>2141.484</ele>
+        <time>1998-01-16T12:30:48Z</time>
+      </trkpt>
+      <trkpt lat="42.848013" lon="-0.366426">
+        <ele>2143.112</ele>
+        <time>1998-01-16T12:31:38Z</time>
+      </trkpt>
+      <trkpt lat="42.848181" lon="-0.365854">
+        <ele>2158.952</ele>
+        <time>1998-01-16T12:32:38Z</time>
+      </trkpt>
+      <trkpt lat="42.848434" lon="-0.366032">
+        <ele>2167.253</ele>
+        <time>1998-01-16T12:33:42Z</time>
+      </trkpt>
+      <trkpt lat="42.848454" lon="-0.365797">
+        <ele>2173.608</ele>
+        <time>1998-01-16T12:34:29Z</time>
+      </trkpt>
+      <trkpt lat="42.848664" lon="-0.365919">
+        <ele>2180.508</ele>
+        <time>1998-01-16T12:35:32Z</time>
+      </trkpt>
+      <trkpt lat="42.848730" lon="-0.365661">
+        <ele>2186.487</ele>
+        <time>1998-01-16T12:36:20Z</time>
+      </trkpt>
+      <trkpt lat="42.849160" lon="-0.364954">
+        <ele>2199.677</ele>
+        <time>1998-01-16T12:38:05Z</time>
+      </trkpt>
+      <trkpt lat="42.849268" lon="-0.364648">
+        <ele>2207.215</ele>
+        <time>1998-01-16T12:38:52Z</time>
+      </trkpt>
+      <trkpt lat="42.849294" lon="-0.364221">
+        <ele>2216.584</ele>
+        <time>1998-01-16T12:40:02Z</time>
+      </trkpt>
+      <trkpt lat="42.849447" lon="-0.364192">
+        <ele>2220.697</ele>
+        <time>1998-01-16T12:40:33Z</time>
+      </trkpt>
+      <trkpt lat="42.849778" lon="-0.364420">
+        <ele>2230.956</ele>
+        <time>1998-01-16T12:41:53Z</time>
+      </trkpt>
+      <trkpt lat="42.849784" lon="-0.363887">
+        <ele>2244.224</ele>
+        <time>1998-01-16T12:43:36Z</time>
+      </trkpt>
+      <trkpt lat="42.849653" lon="-0.363454">
+        <ele>2255.262</ele>
+        <time>1998-01-16T12:44:32Z</time>
+      </trkpt>
+      <trkpt lat="42.849586" lon="-0.363384">
+        <ele>2256.234</ele>
+        <time>1998-01-16T12:45:22Z</time>
+      </trkpt>
+      <trkpt lat="42.849491" lon="-0.363402">
+        <ele>2253.555</ele>
+        <time>1998-01-16T12:45:40Z</time>
+      </trkpt>
+      <trkpt lat="42.849195" lon="-0.363086">
+        <ele>2263.710</ele>
+        <time>1998-01-16T12:47:19Z</time>
+      </trkpt>
+      <trkpt lat="42.849284" lon="-0.362966">
+        <ele>2270.208</ele>
+        <time>1998-01-16T12:48:09Z</time>
+      </trkpt>
+      <trkpt lat="42.849564" lon="-0.362802">
+        <ele>2280.965</ele>
+        <time>1998-01-16T12:49:17Z</time>
+      </trkpt>
+      <trkpt lat="42.849825" lon="-0.362882">
+        <ele>2286.465</ele>
+        <time>1998-01-16T12:50:24Z</time>
+      </trkpt>
+      <trkpt lat="42.849648" lon="-0.362424">
+        <ele>2297.913</ele>
+        <time>1998-01-16T12:52:47Z</time>
+      </trkpt>
+      <trkpt lat="42.849783" lon="-0.362370">
+        <ele>2301.682</ele>
+        <time>1998-01-16T12:53:37Z</time>
+      </trkpt>
+      <trkpt lat="42.849928" lon="-0.362446">
+        <ele>2310.475</ele>
+        <time>1998-01-16T12:54:17Z</time>
+      </trkpt>
+      <trkpt lat="42.849920" lon="-0.362309">
+        <ele>2308.284</ele>
+        <time>1998-01-16T12:55:21Z</time>
+      </trkpt>
+      <trkpt lat="42.849982" lon="-0.362394">
+        <ele>2312.742</ele>
+        <time>1998-01-16T12:55:56Z</time>
+      </trkpt>
+      <trkpt lat="42.849999" lon="-0.362347">
+        <ele>2312.660</ele>
+        <time>1998-01-16T12:56:28Z</time>
+      </trkpt>
+      <trkpt lat="42.850218" lon="-0.362362">
+        <ele>2323.233</ele>
+        <time>1998-01-16T13:03:03Z</time>
+      </trkpt>
+      <trkpt lat="42.850432" lon="-0.362468">
+        <ele>2336.823</ele>
+        <time>1998-01-16T13:05:34Z</time>
+      </trkpt>
+      <trkpt lat="42.850429" lon="-0.362411">
+        <ele>2333.315</ele>
+        <time>1998-01-16T13:05:48Z</time>
+      </trkpt>
+      <trkpt lat="42.850529" lon="-0.362506">
+        <ele>2342.708</ele>
+        <time>1998-01-16T13:06:19Z</time>
+      </trkpt>
+      <trkpt lat="42.850689" lon="-0.362468">
+        <ele>2348.835</ele>
+        <time>1998-01-16T13:09:31Z</time>
+      </trkpt>
+      <trkpt lat="42.850752" lon="-0.362533">
+        <ele>2353.795</ele>
+        <time>1998-01-16T13:11:39Z</time>
+      </trkpt>
+      <trkpt lat="42.850980" lon="-0.362472">
+        <ele>2365.863</ele>
+        <time>1998-01-16T13:17:24Z</time>
+      </trkpt>
+      <trkpt lat="42.851292" lon="-0.362581">
+        <ele>2384.892</ele>
+        <time>1998-01-16T13:36:27Z</time>
+      </trkpt>
+      <trkpt lat="42.851597" lon="-0.362475">
+        <ele>2402.965</ele>
+        <time>1998-01-16T13:42:00Z</time>
+      </trkpt>
+      <trkpt lat="42.851889" lon="-0.362496">
+        <ele>2409.794</ele>
+        <time>1998-01-16T13:44:51Z</time>
+      </trkpt>
+      <trkpt lat="42.851906" lon="-0.363269">
+        <ele>2385.512</ele>
+        <time>1998-01-16T13:56:28Z</time>
+      </trkpt>
+      <trkpt lat="42.851828" lon="-0.363770">
+        <ele>2363.760</ele>
+        <time>1998-01-16T14:02:32Z</time>
+      </trkpt>
+      <trkpt lat="42.851631" lon="-0.363512">
+        <ele>2367.996</ele>
+        <time>1998-01-16T14:06:14Z</time>
+      </trkpt>
+      <trkpt lat="42.851594" lon="-0.363705">
+        <ele>2356.531</ele>
+        <time>1998-01-16T14:06:18Z</time>
+      </trkpt>
+      <trkpt lat="42.851528" lon="-0.363750">
+        <ele>2349.824</ele>
+        <time>1998-01-16T14:06:20Z</time>
+      </trkpt>
+      <trkpt lat="42.851236" lon="-0.363565">
+        <ele>2335.908</ele>
+        <time>1998-01-16T14:06:29Z</time>
+      </trkpt>
+      <trkpt lat="42.851288" lon="-0.363755">
+        <ele>2333.031</ele>
+        <time>1998-01-16T14:07:10Z</time>
+      </trkpt>
+      <trkpt lat="42.851010" lon="-0.363561">
+        <ele>2322.511</ele>
+        <time>1998-01-16T14:10:37Z</time>
+      </trkpt>
+      <trkpt lat="42.850222" lon="-0.364235">
+        <ele>2259.119</ele>
+        <time>1998-01-16T14:10:56Z</time>
+      </trkpt>
+      <trkpt lat="42.850304" lon="-0.364288">
+        <ele>2262.238</ele>
+        <time>1998-01-16T14:11:20Z</time>
+      </trkpt>
+      <trkpt lat="42.850374" lon="-0.364208">
+        <ele>2267.741</ele>
+        <time>1998-01-16T14:15:58Z</time>
+      </trkpt>
+      <trkpt lat="42.849444" lon="-0.365239">
+        <ele>2203.550</ele>
+        <time>1998-01-16T14:17:09Z</time>
+      </trkpt>
+      <trkpt lat="42.849567" lon="-0.365246">
+        <ele>2207.518</ele>
+        <time>1998-01-16T14:19:07Z</time>
+      </trkpt>
+      <trkpt lat="42.848849" lon="-0.365612">
+        <ele>2189.316</ele>
+        <time>1998-01-16T14:21:17Z</time>
+      </trkpt>
+      <trkpt lat="42.848750" lon="-0.365977">
+        <ele>2183.236</ele>
+        <time>1998-01-16T14:22:37Z</time>
+      </trkpt>
+      <trkpt lat="42.848202" lon="-0.366542">
+        <ele>2146.717</ele>
+        <time>1998-01-16T14:22:48Z</time>
+      </trkpt>
+      <trkpt lat="42.848096" lon="-0.366928">
+        <ele>2137.218</ele>
+        <time>1998-01-16T14:22:54Z</time>
+      </trkpt>
+      <trkpt lat="42.847980" lon="-0.367000">
+        <ele>2134.708</ele>
+        <time>1998-01-16T14:22:59Z</time>
+      </trkpt>
+      <trkpt lat="42.847904" lon="-0.366921">
+        <ele>2133.655</ele>
+        <time>1998-01-16T14:24:57Z</time>
+      </trkpt>
+      <trkpt lat="42.847797" lon="-0.366943">
+        <ele>2131.475</ele>
+        <time>1998-01-16T14:25:00Z</time>
+      </trkpt>
+      <trkpt lat="42.847472" lon="-0.367236">
+        <ele>2122.923</ele>
+        <time>1998-01-16T14:25:09Z</time>
+      </trkpt>
+      <trkpt lat="42.847136" lon="-0.367328">
+        <ele>2108.942</ele>
+        <time>1998-01-16T14:25:14Z</time>
+      </trkpt>
+      <trkpt lat="42.847010" lon="-0.367743">
+        <ele>2100.735</ele>
+        <time>1998-01-16T14:25:21Z</time>
+      </trkpt>
+      <trkpt lat="42.846863" lon="-0.367720">
+        <ele>2096.064</ele>
+        <time>1998-01-16T14:25:25Z</time>
+      </trkpt>
+      <trkpt lat="42.846253" lon="-0.368231">
+        <ele>2064.582</ele>
+        <time>1998-01-16T14:26:56Z</time>
+      </trkpt>
+      <trkpt lat="42.845839" lon="-0.368412">
+        <ele>2040.980</ele>
+        <time>1998-01-16T14:27:02Z</time>
+      </trkpt>
+      <trkpt lat="42.845886" lon="-0.368426">
+        <ele>2043.559</ele>
+        <time>1998-01-16T14:27:16Z</time>
+      </trkpt>
+      <trkpt lat="42.845783" lon="-0.368363">
+        <ele>2037.203</ele>
+        <time>1998-01-16T14:28:25Z</time>
+      </trkpt>
+      <trkpt lat="42.845597" lon="-0.368647">
+        <ele>2030.323</ele>
+        <time>1998-01-16T14:28:49Z</time>
+      </trkpt>
+      <trkpt lat="42.845419" lon="-0.368598">
+        <ele>2016.608</ele>
+        <time>1998-01-16T14:28:54Z</time>
+      </trkpt>
+      <trkpt lat="42.845015" lon="-0.368755">
+        <ele>1986.187</ele>
+        <time>1998-01-16T14:29:02Z</time>
+      </trkpt>
+      <trkpt lat="42.844659" lon="-0.369463">
+        <ele>1961.677</ele>
+        <time>1998-01-16T14:29:17Z</time>
+      </trkpt>
+      <trkpt lat="42.844461" lon="-0.369423">
+        <ele>1954.855</ele>
+        <time>1998-01-16T14:30:33Z</time>
+      </trkpt>
+      <trkpt lat="42.844492" lon="-0.369782">
+        <ele>1952.744</ele>
+        <time>1998-01-16T14:32:04Z</time>
+      </trkpt>
+      <trkpt lat="42.844404" lon="-0.369977">
+        <ele>1946.967</ele>
+        <time>1998-01-16T14:33:13Z</time>
+      </trkpt>
+      <trkpt lat="42.844190" lon="-0.370106">
+        <ele>1932.956</ele>
+        <time>1998-01-16T14:33:18Z</time>
+      </trkpt>
+      <trkpt lat="42.843992" lon="-0.370404">
+        <ele>1919.684</ele>
+        <time>1998-01-16T14:33:23Z</time>
+      </trkpt>
+      <trkpt lat="42.843597" lon="-0.370602">
+        <ele>1898.752</ele>
+        <time>1998-01-16T14:33:30Z</time>
+      </trkpt>
+      <trkpt lat="42.843414" lon="-0.370588">
+        <ele>1886.379</ele>
+        <time>1998-01-16T14:33:33Z</time>
+      </trkpt>
+      <trkpt lat="42.843288" lon="-0.370885">
+        <ele>1876.205</ele>
+        <time>1998-01-16T14:33:37Z</time>
+      </trkpt>
+      <trkpt lat="42.843085" lon="-0.370928">
+        <ele>1864.925</ele>
+        <time>1998-01-16T14:33:41Z</time>
+      </trkpt>
+      <trkpt lat="42.843072" lon="-0.371029">
+        <ele>1863.508</ele>
+        <time>1998-01-16T14:34:04Z</time>
+      </trkpt>
+      <trkpt lat="42.842937" lon="-0.371016">
+        <ele>1856.419</ele>
+        <time>1998-01-16T14:34:49Z</time>
+      </trkpt>
+      <trkpt lat="42.842899" lon="-0.371586">
+        <ele>1848.739</ele>
+        <time>1998-01-16T14:36:20Z</time>
+      </trkpt>
+      <trkpt lat="42.842422" lon="-0.371709">
+        <ele>1823.737</ele>
+        <time>1998-01-16T14:36:29Z</time>
+      </trkpt>
+      <trkpt lat="42.842284" lon="-0.371974">
+        <ele>1814.546</ele>
+        <time>1998-01-16T14:36:33Z</time>
+      </trkpt>
+      <trkpt lat="42.842328" lon="-0.372941">
+        <ele>1796.029</ele>
+        <time>1998-01-16T14:36:45Z</time>
+      </trkpt>
+      <trkpt lat="42.842058" lon="-0.373499">
+        <ele>1765.818</ele>
+        <time>1998-01-16T14:36:53Z</time>
+      </trkpt>
+      <trkpt lat="42.841909" lon="-0.373398">
+        <ele>1758.676</ele>
+        <time>1998-01-16T14:37:11Z</time>
+      </trkpt>
+      <trkpt lat="42.841968" lon="-0.373796">
+        <ele>1753.594</ele>
+        <time>1998-01-16T14:37:20Z</time>
+      </trkpt>
+      <trkpt lat="42.841885" lon="-0.373867">
+        <ele>1746.573</ele>
+        <time>1998-01-16T14:37:22Z</time>
+      </trkpt>
+      <trkpt lat="42.841937" lon="-0.373980">
+        <ele>1746.285</ele>
+        <time>1998-01-16T14:37:26Z</time>
+      </trkpt>
+      <trkpt lat="42.841799" lon="-0.373986">
+        <ele>1736.413</ele>
+        <time>1998-01-16T14:37:30Z</time>
+      </trkpt>
+      <trkpt lat="42.841423" lon="-0.373530">
+        <ele>1721.108</ele>
+        <time>1998-01-16T14:37:38Z</time>
+      </trkpt>
+      <trkpt lat="42.841166" lon="-0.372856">
+        <ele>1711.789</ele>
+        <time>1998-01-16T14:37:53Z</time>
+      </trkpt>
+      <trkpt lat="42.841040" lon="-0.372864">
+        <ele>1703.549</ele>
+        <time>1998-01-16T14:37:57Z</time>
+      </trkpt>
+      <trkpt lat="42.840695" lon="-0.372366">
+        <ele>1687.737</ele>
+        <time>1998-01-16T14:38:07Z</time>
+      </trkpt>
+      <trkpt lat="42.840536" lon="-0.372309">
+        <ele>1679.216</ele>
+        <time>1998-01-16T14:38:11Z</time>
+      </trkpt>
+      <trkpt lat="42.840408" lon="-0.372380">
+        <ele>1670.819</ele>
+        <time>1998-01-16T14:38:14Z</time>
+      </trkpt>
+      <trkpt lat="42.840377" lon="-0.372504">
+        <ele>1668.028</ele>
+        <time>1998-01-16T14:38:17Z</time>
+      </trkpt>
+      <trkpt lat="42.840267" lon="-0.372546">
+        <ele>1661.276</ele>
+        <time>1998-01-16T14:38:25Z</time>
+      </trkpt>
+      <trkpt lat="42.839871" lon="-0.372558">
+        <ele>1644.484</ele>
+        <time>1998-01-16T14:38:31Z</time>
+      </trkpt>
+      <trkpt lat="42.839777" lon="-0.372698">
+        <ele>1639.022</ele>
+        <time>1998-01-16T14:38:33Z</time>
+      </trkpt>
+      <trkpt lat="42.839790" lon="-0.373040">
+        <ele>1635.462</ele>
+        <time>1998-01-16T14:38:37Z</time>
+      </trkpt>
+      <trkpt lat="42.839664" lon="-0.373332">
+        <ele>1625.908</ele>
+        <time>1998-01-16T14:38:43Z</time>
+      </trkpt>
+      <trkpt lat="42.839546" lon="-0.374217">
+        <ele>1608.408</ele>
+        <time>1998-01-16T14:38:55Z</time>
+      </trkpt>
+      <trkpt lat="42.839242" lon="-0.374703">
+        <ele>1591.094</ele>
+        <time>1998-01-16T14:39:03Z</time>
+      </trkpt>
+      <trkpt lat="42.839148" lon="-0.375021">
+        <ele>1581.324</ele>
+        <time>1998-01-16T14:39:07Z</time>
+      </trkpt>
+      <trkpt lat="42.839150" lon="-0.375337">
+        <ele>1575.222</ele>
+        <time>1998-01-16T14:39:21Z</time>
+      </trkpt>
+      <trkpt lat="42.838864" lon="-0.375493">
+        <ele>1572.381</ele>
+        <time>1998-01-16T14:39:44Z</time>
+      </trkpt>
+      <trkpt lat="42.838815" lon="-0.376055">
+        <ele>1567.934</ele>
+        <time>1998-01-16T14:40:25Z</time>
+      </trkpt>
+      <trkpt lat="42.838728" lon="-0.376289">
+        <ele>1568.873</ele>
+        <time>1998-01-16T14:40:48Z</time>
+      </trkpt>
+      <trkpt lat="42.838675" lon="-0.377103">
+        <ele>1559.571</ele>
+        <time>1998-01-16T14:41:03Z</time>
+      </trkpt>
+      <trkpt lat="42.838260" lon="-0.378436">
+        <ele>1552.299</ele>
+        <time>1998-01-16T14:42:32Z</time>
+      </trkpt>
+      <trkpt lat="42.838319" lon="-0.378527">
+        <ele>1547.557</ele>
+        <time>1998-01-16T14:42:52Z</time>
+      </trkpt>
+      <trkpt lat="42.838241" lon="-0.379261">
+        <ele>1531.900</ele>
+        <time>1998-01-16T14:43:04Z</time>
+      </trkpt>
+      <trkpt lat="42.838318" lon="-0.379605">
+        <ele>1519.420</ele>
+        <time>1998-01-16T14:43:08Z</time>
+      </trkpt>
+      <trkpt lat="42.838264" lon="-0.380039">
+        <ele>1514.308</ele>
+        <time>1998-01-16T14:43:14Z</time>
+      </trkpt>
+      <trkpt lat="42.838100" lon="-0.380448">
+        <ele>1512.137</ele>
+        <time>1998-01-16T14:43:20Z</time>
+      </trkpt>
+      <trkpt lat="42.837641" lon="-0.380993">
+        <ele>1500.257</ele>
+        <time>1998-01-16T14:43:34Z</time>
+      </trkpt>
+      <trkpt lat="42.837638" lon="-0.381123">
+        <ele>1493.915</ele>
+        <time>1998-01-16T14:43:40Z</time>
+      </trkpt>
+      <trkpt lat="42.837834" lon="-0.381159">
+        <ele>1491.014</ele>
+        <time>1998-01-16T14:43:54Z</time>
+      </trkpt>
+      <trkpt lat="42.837482" lon="-0.381383">
+        <ele>1479.427</ele>
+        <time>1998-01-16T14:44:12Z</time>
+      </trkpt>
+      <trkpt lat="42.837411" lon="-0.381649">
+        <ele>1467.816</ele>
+        <time>1998-01-16T14:44:17Z</time>
+      </trkpt>
+      <trkpt lat="42.836923" lon="-0.381743">
+        <ele>1464.984</ele>
+        <time>1998-01-16T14:44:31Z</time>
+      </trkpt>
+      <trkpt lat="42.836957" lon="-0.381868">
+        <ele>1456.362</ele>
+        <time>1998-01-16T14:44:38Z</time>
+      </trkpt>
+      <trkpt lat="42.837132" lon="-0.381997">
+        <ele>1449.997</ele>
+        <time>1998-01-16T14:44:43Z</time>
+      </trkpt>
+      <trkpt lat="42.836936" lon="-0.381939">
+        <ele>1451.423</ele>
+        <time>1998-01-16T14:45:00Z</time>
+      </trkpt>
+      <trkpt lat="42.836553" lon="-0.382083">
+        <ele>1445.625</ele>
+        <time>1998-01-16T14:45:07Z</time>
+      </trkpt>
+      <trkpt lat="42.836125" lon="-0.382367">
+        <ele>1435.508</ele>
+        <time>1998-01-16T14:45:13Z</time>
+      </trkpt>
+      <trkpt lat="42.836153" lon="-0.382547">
+        <ele>1426.851</ele>
+        <time>1998-01-16T14:45:15Z</time>
+      </trkpt>
+      <trkpt lat="42.836474" lon="-0.382920">
+        <ele>1409.221</ele>
+        <time>1998-01-16T14:45:21Z</time>
+      </trkpt>
+      <trkpt lat="42.836514" lon="-0.383067">
+        <ele>1404.589</ele>
+        <time>1998-01-16T14:45:25Z</time>
+      </trkpt>
+      <trkpt lat="42.836403" lon="-0.383323">
+        <ele>1401.818</ele>
+        <time>1998-01-16T14:45:30Z</time>
+      </trkpt>
+    </trkseg>
+  </trk></gpx>
