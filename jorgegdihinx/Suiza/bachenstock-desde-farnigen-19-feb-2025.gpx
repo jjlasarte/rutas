@@ -1,0 +1,1092 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx creator="Wikiloc - https://www.wikiloc.com" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Wikiloc - Bächenstock desde Färnigen</name>
+    <link href="https://www.wikiloc.com/back-country-skiing-trails/bachenstock-desde-farnigen-202160069">
+      <text>Bächenstock desde Färnigen - Wikiloc on Wikiloc</text>
+    </link>
+    <time>2025-02-19T13:41:13Z</time>
+  </metadata>
+  <trk>
+    <name>Bächenstock desde Färnigen - Wikiloc</name>
+    <cmt></cmt>
+    <desc></desc>
+    <trkseg>
+      <trkpt lat="46.736835" lon="8.519402">
+        <ele>1515.377</ele>
+        <time>2025-02-19T08:01:08Z</time>
+      </trkpt>
+      <trkpt lat="46.737603" lon="8.517410">
+        <ele>1535.561</ele>
+        <time>2025-02-19T08:06:35Z</time>
+      </trkpt>
+      <trkpt lat="46.738675" lon="8.515753">
+        <ele>1555.527</ele>
+        <time>2025-02-19T08:09:05Z</time>
+      </trkpt>
+      <trkpt lat="46.739285" lon="8.513615">
+        <ele>1565.909</ele>
+        <time>2025-02-19T08:11:44Z</time>
+      </trkpt>
+      <trkpt lat="46.739558" lon="8.513185">
+        <ele>1567.079</ele>
+        <time>2025-02-19T08:12:28Z</time>
+      </trkpt>
+      <trkpt lat="46.739703" lon="8.513405">
+        <ele>1571.897</ele>
+        <time>2025-02-19T08:14:16Z</time>
+      </trkpt>
+      <trkpt lat="46.739697" lon="8.513998">
+        <ele>1579.969</ele>
+        <time>2025-02-19T08:15:25Z</time>
+      </trkpt>
+      <trkpt lat="46.739822" lon="8.514160">
+        <ele>1586.778</ele>
+        <time>2025-02-19T08:15:45Z</time>
+      </trkpt>
+      <trkpt lat="46.739823" lon="8.514663">
+        <ele>1596.413</ele>
+        <time>2025-02-19T08:16:27Z</time>
+      </trkpt>
+      <trkpt lat="46.739760" lon="8.514665">
+        <ele>1594.567</ele>
+        <time>2025-02-19T08:16:38Z</time>
+      </trkpt>
+      <trkpt lat="46.739640" lon="8.514975">
+        <ele>1594.187</ele>
+        <time>2025-02-19T08:17:01Z</time>
+      </trkpt>
+      <trkpt lat="46.739475" lon="8.515878">
+        <ele>1607.313</ele>
+        <time>2025-02-19T08:18:13Z</time>
+      </trkpt>
+      <trkpt lat="46.739140" lon="8.516297">
+        <ele>1604.276</ele>
+        <time>2025-02-19T08:18:51Z</time>
+      </trkpt>
+      <trkpt lat="46.738765" lon="8.517102">
+        <ele>1609.994</ele>
+        <time>2025-02-19T08:20:10Z</time>
+      </trkpt>
+      <trkpt lat="46.738695" lon="8.518283">
+        <ele>1634.757</ele>
+        <time>2025-02-19T08:23:48Z</time>
+      </trkpt>
+      <trkpt lat="46.738862" lon="8.518798">
+        <ele>1647.022</ele>
+        <time>2025-02-19T08:24:34Z</time>
+      </trkpt>
+      <trkpt lat="46.738915" lon="8.519330">
+        <ele>1645.809</ele>
+        <time>2025-02-19T08:25:35Z</time>
+      </trkpt>
+      <trkpt lat="46.739085" lon="8.519618">
+        <ele>1659.631</ele>
+        <time>2025-02-19T08:26:29Z</time>
+      </trkpt>
+      <trkpt lat="46.739142" lon="8.519515">
+        <ele>1662.849</ele>
+        <time>2025-02-19T08:27:15Z</time>
+      </trkpt>
+      <trkpt lat="46.739385" lon="8.520100">
+        <ele>1682.491</ele>
+        <time>2025-02-19T08:28:49Z</time>
+      </trkpt>
+      <trkpt lat="46.739405" lon="8.521117">
+        <ele>1692.640</ele>
+        <time>2025-02-19T08:30:30Z</time>
+      </trkpt>
+      <trkpt lat="46.739507" lon="8.521443">
+        <ele>1703.215</ele>
+        <time>2025-02-19T08:31:06Z</time>
+      </trkpt>
+      <trkpt lat="46.739520" lon="8.522007">
+        <ele>1713.869</ele>
+        <time>2025-02-19T08:31:55Z</time>
+      </trkpt>
+      <trkpt lat="46.739398" lon="8.522938">
+        <ele>1723.059</ele>
+        <time>2025-02-19T08:33:29Z</time>
+      </trkpt>
+      <trkpt lat="46.739478" lon="8.523020">
+        <ele>1730.215</ele>
+        <time>2025-02-19T08:34:10Z</time>
+      </trkpt>
+      <trkpt lat="46.739537" lon="8.523640">
+        <ele>1744.388</ele>
+        <time>2025-02-19T08:35:55Z</time>
+      </trkpt>
+      <trkpt lat="46.739245" lon="8.525973">
+        <ele>1760.537</ele>
+        <time>2025-02-19T08:38:55Z</time>
+      </trkpt>
+      <trkpt lat="46.739365" lon="8.525935">
+        <ele>1765.349</ele>
+        <time>2025-02-19T08:39:19Z</time>
+      </trkpt>
+      <trkpt lat="46.739410" lon="8.526683">
+        <ele>1781.213</ele>
+        <time>2025-02-19T08:40:55Z</time>
+      </trkpt>
+      <trkpt lat="46.739543" lon="8.527197">
+        <ele>1795.609</ele>
+        <time>2025-02-19T08:42:00Z</time>
+      </trkpt>
+      <trkpt lat="46.739825" lon="8.527192">
+        <ele>1809.535</ele>
+        <time>2025-02-19T08:43:23Z</time>
+      </trkpt>
+      <trkpt lat="46.739880" lon="8.527428">
+        <ele>1814.563</ele>
+        <time>2025-02-19T08:43:58Z</time>
+      </trkpt>
+      <trkpt lat="46.739823" lon="8.527815">
+        <ele>1819.515</ele>
+        <time>2025-02-19T08:44:47Z</time>
+      </trkpt>
+      <trkpt lat="46.739943" lon="8.527748">
+        <ele>1821.834</ele>
+        <time>2025-02-19T08:45:14Z</time>
+      </trkpt>
+      <trkpt lat="46.739993" lon="8.527918">
+        <ele>1826.349</ele>
+        <time>2025-02-19T08:46:05Z</time>
+      </trkpt>
+      <trkpt lat="46.740262" lon="8.528193">
+        <ele>1842.383</ele>
+        <time>2025-02-19T08:46:58Z</time>
+      </trkpt>
+      <trkpt lat="46.740373" lon="8.528505">
+        <ele>1849.943</ele>
+        <time>2025-02-19T08:47:35Z</time>
+      </trkpt>
+      <trkpt lat="46.740432" lon="8.528843">
+        <ele>1855.249</ele>
+        <time>2025-02-19T08:48:29Z</time>
+      </trkpt>
+      <trkpt lat="46.740310" lon="8.529122">
+        <ele>1856.772</ele>
+        <time>2025-02-19T08:48:56Z</time>
+      </trkpt>
+      <trkpt lat="46.740378" lon="8.529592">
+        <ele>1864.617</ele>
+        <time>2025-02-19T08:49:41Z</time>
+      </trkpt>
+      <trkpt lat="46.740673" lon="8.529688">
+        <ele>1872.887</ele>
+        <time>2025-02-19T08:50:23Z</time>
+      </trkpt>
+      <trkpt lat="46.740945" lon="8.529573">
+        <ele>1883.115</ele>
+        <time>2025-02-19T08:51:10Z</time>
+      </trkpt>
+      <trkpt lat="46.741027" lon="8.529958">
+        <ele>1885.809</ele>
+        <time>2025-02-19T08:52:10Z</time>
+      </trkpt>
+      <trkpt lat="46.741153" lon="8.529893">
+        <ele>1889.963</ele>
+        <time>2025-02-19T08:55:34Z</time>
+      </trkpt>
+      <trkpt lat="46.741248" lon="8.529588">
+        <ele>1899.631</ele>
+        <time>2025-02-19T08:56:21Z</time>
+      </trkpt>
+      <trkpt lat="46.741363" lon="8.529645">
+        <ele>1904.843</ele>
+        <time>2025-02-19T08:56:47Z</time>
+      </trkpt>
+      <trkpt lat="46.741445" lon="8.529437">
+        <ele>1914.252</ele>
+        <time>2025-02-19T08:57:24Z</time>
+      </trkpt>
+      <trkpt lat="46.741718" lon="8.529555">
+        <ele>1921.037</ele>
+        <time>2025-02-19T08:58:16Z</time>
+      </trkpt>
+      <trkpt lat="46.742087" lon="8.529372">
+        <ele>1929.941</ele>
+        <time>2025-02-19T08:59:26Z</time>
+      </trkpt>
+      <trkpt lat="46.742825" lon="8.528195">
+        <ele>1939.971</ele>
+        <time>2025-02-19T09:01:07Z</time>
+      </trkpt>
+      <trkpt lat="46.743223" lon="8.527892">
+        <ele>1941.477</ele>
+        <time>2025-02-19T09:01:51Z</time>
+      </trkpt>
+      <trkpt lat="46.744178" lon="8.526910">
+        <ele>1964.910</ele>
+        <time>2025-02-19T09:04:22Z</time>
+      </trkpt>
+      <trkpt lat="46.745570" lon="8.525880">
+        <ele>2019.899</ele>
+        <time>2025-02-19T09:08:58Z</time>
+      </trkpt>
+      <trkpt lat="46.745773" lon="8.525927">
+        <ele>2025.207</ele>
+        <time>2025-02-19T09:09:41Z</time>
+      </trkpt>
+      <trkpt lat="46.746057" lon="8.525665">
+        <ele>2039.427</ele>
+        <time>2025-02-19T09:10:54Z</time>
+      </trkpt>
+      <trkpt lat="46.746653" lon="8.525657">
+        <ele>2058.509</ele>
+        <time>2025-02-19T09:12:40Z</time>
+      </trkpt>
+      <trkpt lat="46.747297" lon="8.525467">
+        <ele>2072.921</ele>
+        <time>2025-02-19T09:14:25Z</time>
+      </trkpt>
+      <trkpt lat="46.748255" lon="8.526073">
+        <ele>2102.489</ele>
+        <time>2025-02-19T09:17:48Z</time>
+      </trkpt>
+      <trkpt lat="46.748593" lon="8.525837">
+        <ele>2110.781</ele>
+        <time>2025-02-19T09:18:36Z</time>
+      </trkpt>
+      <trkpt lat="46.748942" lon="8.525862">
+        <ele>2118.660</ele>
+        <time>2025-02-19T09:19:23Z</time>
+      </trkpt>
+      <trkpt lat="46.749918" lon="8.526393">
+        <ele>2136.635</ele>
+        <time>2025-02-19T09:21:51Z</time>
+      </trkpt>
+      <trkpt lat="46.751158" lon="8.527408">
+        <ele>2157.469</ele>
+        <time>2025-02-19T09:24:51Z</time>
+      </trkpt>
+      <trkpt lat="46.751580" lon="8.527530">
+        <ele>2162.819</ele>
+        <time>2025-02-19T09:25:42Z</time>
+      </trkpt>
+      <trkpt lat="46.751907" lon="8.527762">
+        <ele>2165.165</ele>
+        <time>2025-02-19T09:26:27Z</time>
+      </trkpt>
+      <trkpt lat="46.752487" lon="8.527885">
+        <ele>2179.048</ele>
+        <time>2025-02-19T09:27:51Z</time>
+      </trkpt>
+      <trkpt lat="46.753012" lon="8.528295">
+        <ele>2195.285</ele>
+        <time>2025-02-19T09:30:18Z</time>
+      </trkpt>
+      <trkpt lat="46.753080" lon="8.528295">
+        <ele>2198.889</ele>
+        <time>2025-02-19T09:30:51Z</time>
+      </trkpt>
+      <trkpt lat="46.753030" lon="8.527868">
+        <ele>2213.117</ele>
+        <time>2025-02-19T09:31:39Z</time>
+      </trkpt>
+      <trkpt lat="46.753280" lon="8.528105">
+        <ele>2217.009</ele>
+        <time>2025-02-19T09:32:24Z</time>
+      </trkpt>
+      <trkpt lat="46.753227" lon="8.527678">
+        <ele>2232.020</ele>
+        <time>2025-02-19T09:33:19Z</time>
+      </trkpt>
+      <trkpt lat="46.753417" lon="8.527840">
+        <ele>2233.638</ele>
+        <time>2025-02-19T09:34:03Z</time>
+      </trkpt>
+      <trkpt lat="46.753430" lon="8.527722">
+        <ele>2238.640</ele>
+        <time>2025-02-19T09:34:40Z</time>
+      </trkpt>
+      <trkpt lat="46.753913" lon="8.528028">
+        <ele>2247.349</ele>
+        <time>2025-02-19T09:36:34Z</time>
+      </trkpt>
+      <trkpt lat="46.753938" lon="8.527843">
+        <ele>2255.354</ele>
+        <time>2025-02-19T09:37:38Z</time>
+      </trkpt>
+      <trkpt lat="46.754458" lon="8.528450">
+        <ele>2276.958</ele>
+        <time>2025-02-19T09:39:35Z</time>
+      </trkpt>
+      <trkpt lat="46.754655" lon="8.528605">
+        <ele>2288.968</ele>
+        <time>2025-02-19T09:40:24Z</time>
+      </trkpt>
+      <trkpt lat="46.754765" lon="8.528592">
+        <ele>2296.634</ele>
+        <time>2025-02-19T09:40:58Z</time>
+      </trkpt>
+      <trkpt lat="46.755013" lon="8.529577">
+        <ele>2308.227</ele>
+        <time>2025-02-19T09:42:44Z</time>
+      </trkpt>
+      <trkpt lat="46.755307" lon="8.529975">
+        <ele>2319.738</ele>
+        <time>2025-02-19T09:43:52Z</time>
+      </trkpt>
+      <trkpt lat="46.755553" lon="8.530507">
+        <ele>2325.870</ele>
+        <time>2025-02-19T09:44:52Z</time>
+      </trkpt>
+      <trkpt lat="46.755667" lon="8.530478">
+        <ele>2329.217</ele>
+        <time>2025-02-19T09:45:18Z</time>
+      </trkpt>
+      <trkpt lat="46.756160" lon="8.531182">
+        <ele>2338.409</ele>
+        <time>2025-02-19T09:55:23Z</time>
+      </trkpt>
+      <trkpt lat="46.756947" lon="8.531462">
+        <ele>2360.365</ele>
+        <time>2025-02-19T09:57:37Z</time>
+      </trkpt>
+      <trkpt lat="46.756997" lon="8.532438">
+        <ele>2379.183</ele>
+        <time>2025-02-19T09:59:47Z</time>
+      </trkpt>
+      <trkpt lat="46.757355" lon="8.532338">
+        <ele>2389.395</ele>
+        <time>2025-02-19T10:00:51Z</time>
+      </trkpt>
+      <trkpt lat="46.757275" lon="8.532733">
+        <ele>2397.054</ele>
+        <time>2025-02-19T10:01:42Z</time>
+      </trkpt>
+      <trkpt lat="46.757490" lon="8.532747">
+        <ele>2402.059</ele>
+        <time>2025-02-19T10:02:19Z</time>
+      </trkpt>
+      <trkpt lat="46.757213" lon="8.533285">
+        <ele>2417.283</ele>
+        <time>2025-02-19T10:03:36Z</time>
+      </trkpt>
+      <trkpt lat="46.757130" lon="8.533715">
+        <ele>2430.443</ele>
+        <time>2025-02-19T10:04:34Z</time>
+      </trkpt>
+      <trkpt lat="46.757285" lon="8.533578">
+        <ele>2431.729</ele>
+        <time>2025-02-19T10:05:05Z</time>
+      </trkpt>
+      <trkpt lat="46.757257" lon="8.533823">
+        <ele>2440.792</ele>
+        <time>2025-02-19T10:05:40Z</time>
+      </trkpt>
+      <trkpt lat="46.756830" lon="8.534338">
+        <ele>2446.637</ele>
+        <time>2025-02-19T10:07:17Z</time>
+      </trkpt>
+      <trkpt lat="46.756857" lon="8.534438">
+        <ele>2453.149</ele>
+        <time>2025-02-19T10:07:48Z</time>
+      </trkpt>
+      <trkpt lat="46.757135" lon="8.534447">
+        <ele>2462.313</ele>
+        <time>2025-02-19T10:08:50Z</time>
+      </trkpt>
+      <trkpt lat="46.757012" lon="8.534632">
+        <ele>2467.009</ele>
+        <time>2025-02-19T10:09:27Z</time>
+      </trkpt>
+      <trkpt lat="46.757087" lon="8.534750">
+        <ele>2474.765</ele>
+        <time>2025-02-19T10:10:51Z</time>
+      </trkpt>
+      <trkpt lat="46.756925" lon="8.535112">
+        <ele>2485.793</ele>
+        <time>2025-02-19T10:12:06Z</time>
+      </trkpt>
+      <trkpt lat="46.757795" lon="8.534695">
+        <ele>2502.325</ele>
+        <time>2025-02-19T10:14:54Z</time>
+      </trkpt>
+      <trkpt lat="46.757445" lon="8.535550">
+        <ele>2514.964</ele>
+        <time>2025-02-19T10:17:00Z</time>
+      </trkpt>
+      <trkpt lat="46.757302" lon="8.536572">
+        <ele>2535.599</ele>
+        <time>2025-02-19T10:18:51Z</time>
+      </trkpt>
+      <trkpt lat="46.757308" lon="8.537270">
+        <ele>2553.993</ele>
+        <time>2025-02-19T10:20:12Z</time>
+      </trkpt>
+      <trkpt lat="46.757413" lon="8.537242">
+        <ele>2560.673</ele>
+        <time>2025-02-19T10:20:30Z</time>
+      </trkpt>
+      <trkpt lat="46.757927" lon="8.536550">
+        <ele>2567.229</ele>
+        <time>2025-02-19T10:22:37Z</time>
+      </trkpt>
+      <trkpt lat="46.758080" lon="8.536633">
+        <ele>2573.892</ele>
+        <time>2025-02-19T10:23:05Z</time>
+      </trkpt>
+      <trkpt lat="46.757970" lon="8.536922">
+        <ele>2581.727</ele>
+        <time>2025-02-19T10:23:45Z</time>
+      </trkpt>
+      <trkpt lat="46.758035" lon="8.536937">
+        <ele>2584.168</ele>
+        <time>2025-02-19T10:24:07Z</time>
+      </trkpt>
+      <trkpt lat="46.758003" lon="8.537137">
+        <ele>2590.314</ele>
+        <time>2025-02-19T10:26:40Z</time>
+      </trkpt>
+      <trkpt lat="46.758777" lon="8.537177">
+        <ele>2606.309</ele>
+        <time>2025-02-19T10:28:52Z</time>
+      </trkpt>
+      <trkpt lat="46.759480" lon="8.537518">
+        <ele>2626.864</ele>
+        <time>2025-02-19T10:30:17Z</time>
+      </trkpt>
+      <trkpt lat="46.760097" lon="8.538282">
+        <ele>2652.422</ele>
+        <time>2025-02-19T10:31:35Z</time>
+      </trkpt>
+      <trkpt lat="46.760918" lon="8.539928">
+        <ele>2688.084</ele>
+        <time>2025-02-19T10:33:51Z</time>
+      </trkpt>
+      <trkpt lat="46.761235" lon="8.540208">
+        <ele>2699.013</ele>
+        <time>2025-02-19T10:34:36Z</time>
+      </trkpt>
+      <trkpt lat="46.761798" lon="8.540307">
+        <ele>2713.558</ele>
+        <time>2025-02-19T10:35:54Z</time>
+      </trkpt>
+      <trkpt lat="46.762505" lon="8.540052">
+        <ele>2729.722</ele>
+        <time>2025-02-19T10:37:51Z</time>
+      </trkpt>
+      <trkpt lat="46.763170" lon="8.538948">
+        <ele>2740.522</ele>
+        <time>2025-02-19T10:40:46Z</time>
+      </trkpt>
+      <trkpt lat="46.763230" lon="8.539177">
+        <ele>2744.658</ele>
+        <time>2025-02-19T10:42:52Z</time>
+      </trkpt>
+      <trkpt lat="46.763332" lon="8.539268">
+        <ele>2749.731</ele>
+        <time>2025-02-19T10:42:56Z</time>
+      </trkpt>
+      <trkpt lat="46.763450" lon="8.539205">
+        <ele>2752.697</ele>
+        <time>2025-02-19T10:43:29Z</time>
+      </trkpt>
+      <trkpt lat="46.763715" lon="8.539735">
+        <ele>2765.023</ele>
+        <time>2025-02-19T10:47:26Z</time>
+      </trkpt>
+      <trkpt lat="46.763872" lon="8.539812">
+        <ele>2774.425</ele>
+        <time>2025-02-19T10:47:45Z</time>
+      </trkpt>
+      <trkpt lat="46.764092" lon="8.539710">
+        <ele>2778.609</ele>
+        <time>2025-02-19T10:49:08Z</time>
+      </trkpt>
+      <trkpt lat="46.764427" lon="8.539197">
+        <ele>2785.741</ele>
+        <time>2025-02-19T10:50:40Z</time>
+      </trkpt>
+      <trkpt lat="46.764602" lon="8.539275">
+        <ele>2793.579</ele>
+        <time>2025-02-19T10:51:14Z</time>
+      </trkpt>
+      <trkpt lat="46.764888" lon="8.539098">
+        <ele>2804.831</ele>
+        <time>2025-02-19T10:52:08Z</time>
+      </trkpt>
+      <trkpt lat="46.765422" lon="8.538145">
+        <ele>2824.440</ele>
+        <time>2025-02-19T10:54:13Z</time>
+      </trkpt>
+      <trkpt lat="46.765603" lon="8.537635">
+        <ele>2831.825</ele>
+        <time>2025-02-19T10:55:18Z</time>
+      </trkpt>
+      <trkpt lat="46.765643" lon="8.537123">
+        <ele>2832.729</ele>
+        <time>2025-02-19T10:56:26Z</time>
+      </trkpt>
+      <trkpt lat="46.765838" lon="8.537103">
+        <ele>2841.159</ele>
+        <time>2025-02-19T10:57:01Z</time>
+      </trkpt>
+      <trkpt lat="46.765967" lon="8.536560">
+        <ele>2850.265</ele>
+        <time>2025-02-19T10:59:38Z</time>
+      </trkpt>
+      <trkpt lat="46.766098" lon="8.536512">
+        <ele>2856.058</ele>
+        <time>2025-02-19T11:00:06Z</time>
+      </trkpt>
+      <trkpt lat="46.766308" lon="8.536815">
+        <ele>2865.936</ele>
+        <time>2025-02-19T11:01:06Z</time>
+      </trkpt>
+      <trkpt lat="46.766588" lon="8.535730">
+        <ele>2884.817</ele>
+        <time>2025-02-19T11:03:35Z</time>
+      </trkpt>
+      <trkpt lat="46.766775" lon="8.535962">
+        <ele>2891.018</ele>
+        <time>2025-02-19T11:04:16Z</time>
+      </trkpt>
+      <trkpt lat="46.766735" lon="8.535413">
+        <ele>2896.109</ele>
+        <time>2025-02-19T11:05:37Z</time>
+      </trkpt>
+      <trkpt lat="46.766408" lon="8.534870">
+        <ele>2883.445</ele>
+        <time>2025-02-19T11:07:06Z</time>
+      </trkpt>
+      <trkpt lat="46.766488" lon="8.534600">
+        <ele>2892.373</ele>
+        <time>2025-02-19T11:07:38Z</time>
+      </trkpt>
+      <trkpt lat="46.766628" lon="8.534722">
+        <ele>2897.955</ele>
+        <time>2025-02-19T11:08:09Z</time>
+      </trkpt>
+      <trkpt lat="46.766620" lon="8.534560">
+        <ele>2900.324</ele>
+        <time>2025-02-19T11:09:00Z</time>
+      </trkpt>
+      <trkpt lat="46.766725" lon="8.534637">
+        <ele>2907.719</ele>
+        <time>2025-02-19T11:14:28Z</time>
+      </trkpt>
+      <trkpt lat="46.767123" lon="8.534548">
+        <ele>2938.493</ele>
+        <time>2025-02-19T11:21:08Z</time>
+      </trkpt>
+      <trkpt lat="46.767185" lon="8.534597">
+        <ele>2941.213</ele>
+        <time>2025-02-19T11:23:37Z</time>
+      </trkpt>
+      <trkpt lat="46.767382" lon="8.535100">
+        <ele>2950.029</ele>
+        <time>2025-02-19T11:29:34Z</time>
+      </trkpt>
+      <trkpt lat="46.767437" lon="8.535493">
+        <ele>2960.292</ele>
+        <time>2025-02-19T11:30:20Z</time>
+      </trkpt>
+      <trkpt lat="46.767945" lon="8.535870">
+        <ele>2968.621</ele>
+        <time>2025-02-19T11:38:36Z</time>
+      </trkpt>
+      <trkpt lat="46.768128" lon="8.536123">
+        <ele>2972.941</ele>
+        <time>2025-02-19T11:41:36Z</time>
+      </trkpt>
+      <trkpt lat="46.768055" lon="8.536110">
+        <ele>2976.005</ele>
+        <time>2025-02-19T11:42:00Z</time>
+      </trkpt>
+      <trkpt lat="46.767930" lon="8.536360">
+        <ele>2994.609</ele>
+        <time>2025-02-19T11:44:18Z</time>
+      </trkpt>
+      <trkpt lat="46.768155" lon="8.536605">
+        <ele>2997.224</ele>
+        <time>2025-02-19T11:46:12Z</time>
+      </trkpt>
+      <trkpt lat="46.768067" lon="8.536595">
+        <ele>3001.312</ele>
+        <time>2025-02-19T11:53:18Z</time>
+      </trkpt>
+      <trkpt lat="46.767923" lon="8.536388">
+        <ele>2996.084</ele>
+        <time>2025-02-19T11:55:38Z</time>
+      </trkpt>
+      <trkpt lat="46.768082" lon="8.536053">
+        <ele>2971.033</ele>
+        <time>2025-02-19T11:57:45Z</time>
+      </trkpt>
+      <trkpt lat="46.768890" lon="8.536605">
+        <ele>2950.658</ele>
+        <time>2025-02-19T12:04:53Z</time>
+      </trkpt>
+      <trkpt lat="46.769097" lon="8.536545">
+        <ele>2946.982</ele>
+        <time>2025-02-19T12:05:40Z</time>
+      </trkpt>
+      <trkpt lat="46.769468" lon="8.536747">
+        <ele>2933.092</ele>
+        <time>2025-02-19T12:06:51Z</time>
+      </trkpt>
+      <trkpt lat="46.769710" lon="8.536692">
+        <ele>2923.598</ele>
+        <time>2025-02-19T12:08:48Z</time>
+      </trkpt>
+      <trkpt lat="46.770207" lon="8.537475">
+        <ele>2923.161</ele>
+        <time>2025-02-19T12:13:01Z</time>
+      </trkpt>
+      <trkpt lat="46.770555" lon="8.537440">
+        <ele>2917.395</ele>
+        <time>2025-02-19T12:14:58Z</time>
+      </trkpt>
+      <trkpt lat="46.771020" lon="8.537700">
+        <ele>2909.249</ele>
+        <time>2025-02-19T12:20:39Z</time>
+      </trkpt>
+      <trkpt lat="46.771478" lon="8.537707">
+        <ele>2912.623</ele>
+        <time>2025-02-19T12:21:36Z</time>
+      </trkpt>
+      <trkpt lat="46.771847" lon="8.537533">
+        <ele>2911.909</ele>
+        <time>2025-02-19T12:24:15Z</time>
+      </trkpt>
+      <trkpt lat="46.771998" lon="8.537688">
+        <ele>2916.991</ele>
+        <time>2025-02-19T12:26:02Z</time>
+      </trkpt>
+      <trkpt lat="46.772113" lon="8.537665">
+        <ele>2915.869</ele>
+        <time>2025-02-19T12:26:31Z</time>
+      </trkpt>
+      <trkpt lat="46.772393" lon="8.537807">
+        <ele>2921.531</ele>
+        <time>2025-02-19T12:27:53Z</time>
+      </trkpt>
+      <trkpt lat="46.772417" lon="8.537950">
+        <ele>2927.930</ele>
+        <time>2025-02-19T12:30:47Z</time>
+      </trkpt>
+      <trkpt lat="46.772650" lon="8.537938">
+        <ele>2922.775</ele>
+        <time>2025-02-19T12:37:04Z</time>
+      </trkpt>
+      <trkpt lat="46.773110" lon="8.538132">
+        <ele>2923.769</ele>
+        <time>2025-02-19T12:45:26Z</time>
+      </trkpt>
+      <trkpt lat="46.772957" lon="8.538222">
+        <ele>2932.369</ele>
+        <time>2025-02-19T12:46:58Z</time>
+      </trkpt>
+      <trkpt lat="46.773112" lon="8.538020">
+        <ele>2915.055</ele>
+        <time>2025-02-19T13:05:12Z</time>
+      </trkpt>
+      <trkpt lat="46.773058" lon="8.537517">
+        <ele>2880.238</ele>
+        <time>2025-02-19T13:05:45Z</time>
+      </trkpt>
+      <trkpt lat="46.772943" lon="8.537323">
+        <ele>2871.678</ele>
+        <time>2025-02-19T13:06:03Z</time>
+      </trkpt>
+      <trkpt lat="46.773007" lon="8.537122">
+        <ele>2853.933</ele>
+        <time>2025-02-19T13:06:11Z</time>
+      </trkpt>
+      <trkpt lat="46.772890" lon="8.537108">
+        <ele>2859.026</ele>
+        <time>2025-02-19T13:06:18Z</time>
+      </trkpt>
+      <trkpt lat="46.772888" lon="8.536892">
+        <ele>2843.509</ele>
+        <time>2025-02-19T13:06:34Z</time>
+      </trkpt>
+      <trkpt lat="46.772452" lon="8.536668">
+        <ele>2854.849</ele>
+        <time>2025-02-19T13:06:46Z</time>
+      </trkpt>
+      <trkpt lat="46.772427" lon="8.536312">
+        <ele>2825.717</ele>
+        <time>2025-02-19T13:07:24Z</time>
+      </trkpt>
+      <trkpt lat="46.772067" lon="8.535847">
+        <ele>2812.989</ele>
+        <time>2025-02-19T13:07:36Z</time>
+      </trkpt>
+      <trkpt lat="46.772302" lon="8.535458">
+        <ele>2779.878</ele>
+        <time>2025-02-19T13:08:38Z</time>
+      </trkpt>
+      <trkpt lat="46.772728" lon="8.534358">
+        <ele>2728.813</ele>
+        <time>2025-02-19T13:08:57Z</time>
+      </trkpt>
+      <trkpt lat="46.772907" lon="8.534382">
+        <ele>2730.247</ele>
+        <time>2025-02-19T13:09:11Z</time>
+      </trkpt>
+      <trkpt lat="46.772747" lon="8.533932">
+        <ele>2711.977</ele>
+        <time>2025-02-19T13:11:03Z</time>
+      </trkpt>
+      <trkpt lat="46.772995" lon="8.533523">
+        <ele>2695.543</ele>
+        <time>2025-02-19T13:11:10Z</time>
+      </trkpt>
+      <trkpt lat="46.772925" lon="8.532967">
+        <ele>2672.886</ele>
+        <time>2025-02-19T13:11:18Z</time>
+      </trkpt>
+      <trkpt lat="46.772795" lon="8.533035">
+        <ele>2669.995</ele>
+        <time>2025-02-19T13:11:38Z</time>
+      </trkpt>
+      <trkpt lat="46.772400" lon="8.532745">
+        <ele>2652.949</ele>
+        <time>2025-02-19T13:11:46Z</time>
+      </trkpt>
+      <trkpt lat="46.772263" lon="8.532290">
+        <ele>2635.723</ele>
+        <time>2025-02-19T13:11:54Z</time>
+      </trkpt>
+      <trkpt lat="46.771943" lon="8.531862">
+        <ele>2614.809</ele>
+        <time>2025-02-19T13:12:02Z</time>
+      </trkpt>
+      <trkpt lat="46.771393" lon="8.532052">
+        <ele>2609.031</ele>
+        <time>2025-02-19T13:12:14Z</time>
+      </trkpt>
+      <trkpt lat="46.770727" lon="8.530767">
+        <ele>2559.849</ele>
+        <time>2025-02-19T13:12:36Z</time>
+      </trkpt>
+      <trkpt lat="46.770308" lon="8.530163">
+        <ele>2533.261</ele>
+        <time>2025-02-19T13:12:44Z</time>
+      </trkpt>
+      <trkpt lat="46.769723" lon="8.529662">
+        <ele>2504.340</ele>
+        <time>2025-02-19T13:13:56Z</time>
+      </trkpt>
+      <trkpt lat="46.769103" lon="8.528483">
+        <ele>2469.715</ele>
+        <time>2025-02-19T13:14:10Z</time>
+      </trkpt>
+      <trkpt lat="46.768888" lon="8.528343">
+        <ele>2466.319</ele>
+        <time>2025-02-19T13:14:14Z</time>
+      </trkpt>
+      <trkpt lat="46.768737" lon="8.528412">
+        <ele>2466.119</ele>
+        <time>2025-02-19T13:14:17Z</time>
+      </trkpt>
+      <trkpt lat="46.768563" lon="8.528347">
+        <ele>2461.475</ele>
+        <time>2025-02-19T13:14:57Z</time>
+      </trkpt>
+      <trkpt lat="46.768452" lon="8.528235">
+        <ele>2456.348</ele>
+        <time>2025-02-19T13:15:01Z</time>
+      </trkpt>
+      <trkpt lat="46.768313" lon="8.527895">
+        <ele>2441.945</ele>
+        <time>2025-02-19T13:15:05Z</time>
+      </trkpt>
+      <trkpt lat="46.768407" lon="8.527750">
+        <ele>2436.947</ele>
+        <time>2025-02-19T13:15:07Z</time>
+      </trkpt>
+      <trkpt lat="46.768570" lon="8.527688">
+        <ele>2436.611</ele>
+        <time>2025-02-19T13:15:10Z</time>
+      </trkpt>
+      <trkpt lat="46.768175" lon="8.527467">
+        <ele>2427.309</ele>
+        <time>2025-02-19T13:15:43Z</time>
+      </trkpt>
+      <trkpt lat="46.767592" lon="8.526813">
+        <ele>2411.346</ele>
+        <time>2025-02-19T13:15:54Z</time>
+      </trkpt>
+      <trkpt lat="46.767245" lon="8.526560">
+        <ele>2404.054</ele>
+        <time>2025-02-19T13:16:02Z</time>
+      </trkpt>
+      <trkpt lat="46.767223" lon="8.526438">
+        <ele>2399.866</ele>
+        <time>2025-02-19T13:16:04Z</time>
+      </trkpt>
+      <trkpt lat="46.766992" lon="8.526300">
+        <ele>2391.615</ele>
+        <time>2025-02-19T13:16:08Z</time>
+      </trkpt>
+      <trkpt lat="46.766957" lon="8.526177">
+        <ele>2387.260</ele>
+        <time>2025-02-19T13:16:10Z</time>
+      </trkpt>
+      <trkpt lat="46.766528" lon="8.525928">
+        <ele>2381.684</ele>
+        <time>2025-02-19T13:16:15Z</time>
+      </trkpt>
+      <trkpt lat="46.765598" lon="8.523882">
+        <ele>2346.634</ele>
+        <time>2025-02-19T13:16:46Z</time>
+      </trkpt>
+      <trkpt lat="46.764705" lon="8.522737">
+        <ele>2328.910</ele>
+        <time>2025-02-19T13:17:17Z</time>
+      </trkpt>
+      <trkpt lat="46.764743" lon="8.522353">
+        <ele>2315.853</ele>
+        <time>2025-02-19T13:17:24Z</time>
+      </trkpt>
+      <trkpt lat="46.764250" lon="8.520882">
+        <ele>2290.767</ele>
+        <time>2025-02-19T13:18:29Z</time>
+      </trkpt>
+      <trkpt lat="46.763582" lon="8.519600">
+        <ele>2267.481</ele>
+        <time>2025-02-19T13:19:17Z</time>
+      </trkpt>
+      <trkpt lat="46.763013" lon="8.519018">
+        <ele>2260.019</ele>
+        <time>2025-02-19T13:20:46Z</time>
+      </trkpt>
+      <trkpt lat="46.762732" lon="8.518112">
+        <ele>2254.209</ele>
+        <time>2025-02-19T13:21:23Z</time>
+      </trkpt>
+      <trkpt lat="46.761972" lon="8.517675">
+        <ele>2245.898</ele>
+        <time>2025-02-19T13:21:47Z</time>
+      </trkpt>
+      <trkpt lat="46.761515" lon="8.517177">
+        <ele>2236.556</ele>
+        <time>2025-02-19T13:22:20Z</time>
+      </trkpt>
+      <trkpt lat="46.760823" lon="8.515445">
+        <ele>2163.528</ele>
+        <time>2025-02-19T13:22:45Z</time>
+      </trkpt>
+      <trkpt lat="46.760833" lon="8.515282">
+        <ele>2157.287</ele>
+        <time>2025-02-19T13:22:48Z</time>
+      </trkpt>
+      <trkpt lat="46.760238" lon="8.514862">
+        <ele>2140.652</ele>
+        <time>2025-02-19T13:24:49Z</time>
+      </trkpt>
+      <trkpt lat="46.759902" lon="8.514510">
+        <ele>2133.256</ele>
+        <time>2025-02-19T13:24:55Z</time>
+      </trkpt>
+      <trkpt lat="46.760100" lon="8.513152">
+        <ele>2070.096</ele>
+        <time>2025-02-19T13:25:17Z</time>
+      </trkpt>
+      <trkpt lat="46.759818" lon="8.512918">
+        <ele>2062.492</ele>
+        <time>2025-02-19T13:25:45Z</time>
+      </trkpt>
+      <trkpt lat="46.759670" lon="8.512662">
+        <ele>2052.135</ele>
+        <time>2025-02-19T13:25:50Z</time>
+      </trkpt>
+      <trkpt lat="46.759673" lon="8.512142">
+        <ele>2028.235</ele>
+        <time>2025-02-19T13:25:57Z</time>
+      </trkpt>
+      <trkpt lat="46.759372" lon="8.511532">
+        <ele>1997.786</ele>
+        <time>2025-02-19T13:26:06Z</time>
+      </trkpt>
+      <trkpt lat="46.759462" lon="8.511158">
+        <ele>1982.014</ele>
+        <time>2025-02-19T13:27:38Z</time>
+      </trkpt>
+      <trkpt lat="46.758912" lon="8.510845">
+        <ele>1967.509</ele>
+        <time>2025-02-19T13:27:48Z</time>
+      </trkpt>
+      <trkpt lat="46.758883" lon="8.510447">
+        <ele>1948.745</ele>
+        <time>2025-02-19T13:27:56Z</time>
+      </trkpt>
+      <trkpt lat="46.759023" lon="8.510313">
+        <ele>1941.833</ele>
+        <time>2025-02-19T13:28:12Z</time>
+      </trkpt>
+      <trkpt lat="46.758998" lon="8.510103">
+        <ele>1931.485</ele>
+        <time>2025-02-19T13:28:19Z</time>
+      </trkpt>
+      <trkpt lat="46.758733" lon="8.509757">
+        <ele>1915.644</ele>
+        <time>2025-02-19T13:28:59Z</time>
+      </trkpt>
+      <trkpt lat="46.758860" lon="8.509472">
+        <ele>1899.429</ele>
+        <time>2025-02-19T13:29:06Z</time>
+      </trkpt>
+      <trkpt lat="46.759142" lon="8.509245">
+        <ele>1894.043</ele>
+        <time>2025-02-19T13:29:16Z</time>
+      </trkpt>
+      <trkpt lat="46.759025" lon="8.508945">
+        <ele>1880.273</ele>
+        <time>2025-02-19T13:29:22Z</time>
+      </trkpt>
+      <trkpt lat="46.759048" lon="8.508527">
+        <ele>1864.499</ele>
+        <time>2025-02-19T13:29:29Z</time>
+      </trkpt>
+      <trkpt lat="46.758932" lon="8.507747">
+        <ele>1830.452</ele>
+        <time>2025-02-19T13:29:42Z</time>
+      </trkpt>
+      <trkpt lat="46.758827" lon="8.507660">
+        <ele>1824.971</ele>
+        <time>2025-02-19T13:29:45Z</time>
+      </trkpt>
+      <trkpt lat="46.758662" lon="8.507688">
+        <ele>1822.341</ele>
+        <time>2025-02-19T13:30:08Z</time>
+      </trkpt>
+      <trkpt lat="46.758248" lon="8.507007">
+        <ele>1780.715</ele>
+        <time>2025-02-19T13:31:12Z</time>
+      </trkpt>
+      <trkpt lat="46.758100" lon="8.506962">
+        <ele>1774.109</ele>
+        <time>2025-02-19T13:31:15Z</time>
+      </trkpt>
+      <trkpt lat="46.757837" lon="8.506695">
+        <ele>1757.999</ele>
+        <time>2025-02-19T13:31:24Z</time>
+      </trkpt>
+      <trkpt lat="46.756795" lon="8.506858">
+        <ele>1727.817</ele>
+        <time>2025-02-19T13:31:40Z</time>
+      </trkpt>
+      <trkpt lat="46.755247" lon="8.506573">
+        <ele>1712.079</ele>
+        <time>2025-02-19T13:32:05Z</time>
+      </trkpt>
+      <trkpt lat="46.754618" lon="8.506685">
+        <ele>1706.218</ele>
+        <time>2025-02-19T13:32:16Z</time>
+      </trkpt>
+      <trkpt lat="46.753455" lon="8.506673">
+        <ele>1696.823</ele>
+        <time>2025-02-19T13:32:42Z</time>
+      </trkpt>
+      <trkpt lat="46.752883" lon="8.506815">
+        <ele>1689.457</ele>
+        <time>2025-02-19T13:32:50Z</time>
+      </trkpt>
+      <trkpt lat="46.752135" lon="8.507225">
+        <ele>1676.977</ele>
+        <time>2025-02-19T13:33:02Z</time>
+      </trkpt>
+      <trkpt lat="46.751282" lon="8.507922">
+        <ele>1668.933</ele>
+        <time>2025-02-19T13:33:19Z</time>
+      </trkpt>
+      <trkpt lat="46.750448" lon="8.508107">
+        <ele>1664.736</ele>
+        <time>2025-02-19T13:33:40Z</time>
+      </trkpt>
+      <trkpt lat="46.749933" lon="8.507983">
+        <ele>1663.664</ele>
+        <time>2025-02-19T13:34:11Z</time>
+      </trkpt>
+      <trkpt lat="46.749635" lon="8.508013">
+        <ele>1664.506</ele>
+        <time>2025-02-19T13:34:24Z</time>
+      </trkpt>
+      <trkpt lat="46.748613" lon="8.508353">
+        <ele>1660.416</ele>
+        <time>2025-02-19T13:35:00Z</time>
+      </trkpt>
+      <trkpt lat="46.748202" lon="8.508682">
+        <ele>1659.309</ele>
+        <time>2025-02-19T13:35:17Z</time>
+      </trkpt>
+      <trkpt lat="46.747098" lon="8.509145">
+        <ele>1646.148</ele>
+        <time>2025-02-19T13:35:40Z</time>
+      </trkpt>
+      <trkpt lat="46.746630" lon="8.509123">
+        <ele>1639.966</ele>
+        <time>2025-02-19T13:35:48Z</time>
+      </trkpt>
+      <trkpt lat="46.745717" lon="8.508728">
+        <ele>1622.018</ele>
+        <time>2025-02-19T13:36:02Z</time>
+      </trkpt>
+      <trkpt lat="46.744900" lon="8.508713">
+        <ele>1616.127</ele>
+        <time>2025-02-19T13:36:19Z</time>
+      </trkpt>
+      <trkpt lat="46.744697" lon="8.508852">
+        <ele>1617.732</ele>
+        <time>2025-02-19T13:36:26Z</time>
+      </trkpt>
+      <trkpt lat="46.744468" lon="8.508867">
+        <ele>1616.546</ele>
+        <time>2025-02-19T13:36:34Z</time>
+      </trkpt>
+      <trkpt lat="46.744063" lon="8.508848">
+        <ele>1615.996</ele>
+        <time>2025-02-19T13:36:50Z</time>
+      </trkpt>
+      <trkpt lat="46.743707" lon="8.508713">
+        <ele>1611.022</ele>
+        <time>2025-02-19T13:37:03Z</time>
+      </trkpt>
+      <trkpt lat="46.742773" lon="8.509168">
+        <ele>1608.965</ele>
+        <time>2025-02-19T13:38:27Z</time>
+      </trkpt>
+      <trkpt lat="46.742515" lon="8.509343">
+        <ele>1607.566</ele>
+        <time>2025-02-19T13:38:31Z</time>
+      </trkpt>
+      <trkpt lat="46.741437" lon="8.510617">
+        <ele>1595.129</ele>
+        <time>2025-02-19T13:38:50Z</time>
+      </trkpt>
+      <trkpt lat="46.740875" lon="8.511147">
+        <ele>1586.621</ele>
+        <time>2025-02-19T13:38:59Z</time>
+      </trkpt>
+      <trkpt lat="46.740213" lon="8.512318">
+        <ele>1573.109</ele>
+        <time>2025-02-19T13:39:13Z</time>
+      </trkpt>
+      <trkpt lat="46.739360" lon="8.513393">
+        <ele>1566.198</ele>
+        <time>2025-02-19T13:39:29Z</time>
+      </trkpt>
+      <trkpt lat="46.738622" lon="8.515812">
+        <ele>1553.456</ele>
+        <time>2025-02-19T13:39:57Z</time>
+      </trkpt>
+      <trkpt lat="46.737393" lon="8.517807">
+        <ele>1529.948</ele>
+        <time>2025-02-19T13:40:24Z</time>
+      </trkpt>
+      <trkpt lat="46.736892" lon="8.519462">
+        <ele>1518.877</ele>
+        <time>2025-02-19T13:41:01Z</time>
+      </trkpt>
+      <trkpt lat="46.736740" lon="8.519710">
+        <ele>1514.682</ele>
+        <time>2025-02-19T13:41:13Z</time>
+      </trkpt>
+    </trkseg>
+  </trk></gpx>
